@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html[lang="ar"] body {
+    font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="en"] body {
+    font-family: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Keep Western numerals (0-9) and tabular alignment consistent */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+/* Subtle engineering blueprint grid background matching AIRONIX teal & aqua identity */
+.blueprint-grid {
+  background-color: #E7F1F3;
+  background-image:
+    linear-gradient(to right, rgba(14, 119, 127, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 119, 127, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(14, 119, 127, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 119, 127, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(137, 206, 214, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(137, 206, 214, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(137, 206, 214, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(137, 206, 214, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

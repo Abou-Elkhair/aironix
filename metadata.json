@@ -1,0 +1,6 @@
+{
+  "name": "AIRONIX for Air Technology",
+  "description": "شركة إيرونيكس لتكنولوجيا الهواء — تصنيع وتوريد دكت الصاج ومستلزمات التكييف المركزي في مصر وفقاً لمعايير SMACNA و ASHRAE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
