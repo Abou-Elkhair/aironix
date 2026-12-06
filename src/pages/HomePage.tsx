@@ -3,20 +3,15 @@ import { CONTACT, HOME } from '../content.js';
 import { COZY } from '../site/cozy.js';
 import { PROJECTS } from '../site/projects';
 import { CONSULTANTS, CLIENTS, logoUrl } from '../site/partners';
-import { ProductArt, type ArtKind } from '../components/ProductArt';
+import { ProductArt } from '../components/ProductArt';
+import { ProductCard } from '../components/ProductCard';
+import { FAMILIES as ALL_FAMILIES } from '../site/products';
 import { CountUp, Marquee } from '../components/motion';
 import { Link, Reveal, T, type Lang } from '../components/ui';
 
-const FAMILIES: { slug: string; art: ArtKind; name: { ar: string; en: string }; spec: { ar: string; en: string } }[] = [
-  { slug: '/products/rectangular-duct', art: 'rect', name: { ar: 'مجاري مستطيلة مجلفنة', en: 'Galvanized rectangular duct' }, spec: { ar: '0.7 حتى 1.2 مم · Pittsburgh · TDF', en: '0.7–1.2 mm · Pittsburgh · TDF' } },
-  { slug: '/products/spiral-duct', art: 'spiral', name: { ar: 'مجاري دائرية حلزونية', en: 'Spiral round duct' }, spec: { ar: 'Spiro Tubeformer · 3000 مم', en: 'Spiro Tubeformer · 3000 mm' } },
-  { slug: '/products/longitudinal-round', art: 'longitudinal', name: { ar: 'دائرية طولية', en: 'Longitudinal round duct' }, spec: { ar: 'تثبيت كل 152 مم · كريمب', en: 'Fastening at 152 mm · crimp' } },
-  { slug: '/products/black-steel-welded', art: 'black', name: { ar: 'أسود ملحوم — حريق', en: 'Welded black steel — fire' }, spec: { ar: '14 ga · زاوية 50×50×5', en: '14 ga · 50×50×5 angle' } },
-  { slug: '/products/kitchen-duct', art: 'kitchen', name: { ar: 'مطابخ NFPA 96', en: 'Kitchen duct, NFPA 96' }, spec: { ar: '16 ga كحد أدنى · لحام', en: '16 ga min · welded' } },
-  { slug: '/products/stainless-duct', art: 'stainless', name: { ar: 'ستانلس ستيل', en: 'Stainless steel duct' }, spec: { ar: '304/316L · لحام أرجون', en: '304/316L · argon welded' } },
-  { slug: '/products/fittings', art: 'taper', name: { ar: 'وصلات ومصنوعات', en: 'Fittings' }, spec: { ar: 'قص بلازما · جداول SMACNA', en: 'Plasma cut · SMACNA tables' } },
-  { slug: '/products/volume-control-damper', art: 'vcd', name: { ar: 'دامبرز VCD1–VCD5', en: 'VCD1–VCD5 dampers' }, spec: { ar: 'AMCA 500-D · Class II', en: 'AMCA 500-D · Class II' } },
-];
+const FEATURED = ['rectangular-duct', 'spiral-duct', 'black-steel-welded', 'volume-control-damper']
+  .map((s) => ALL_FAMILIES.find((f) => f.slug === s))
+  .filter((f): f is NonNullable<typeof f> => Boolean(f));
 
 export function HomePage({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
@@ -166,26 +161,18 @@ export function HomePage({ lang }: { lang: Lang }) {
             <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.products.title, lang)}</h2>
             <p className="t-body mt-4 max-w-[54ch] text-muted">{T(c.products.sub, lang)}</p>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {FAMILIES.map((f, i) => (
-              <Reveal key={f.slug} className={i === 0 ? 'col-span-2 md:col-span-2 md:row-span-2' : ''}>
-                <Link
-                  href={f.slug}
-                  className={`group flex h-full flex-col justify-between rounded-2xl p-4 transition-colors duration-300 md:p-5 ${
-                    i === 0 ? 'bg-brand-soft/70' : 'bg-white ring-1 ring-line hover:bg-paper'
-                  }`}
-                >
-                  <ProductArt
-                    kind={f.art}
-                    className={`w-full transition-transform duration-500 group-hover:-translate-y-1 ${i === 0 ? 'aspect-[4/3] md:aspect-[16/10] max-h-[320px]' : 'aspect-[4/3]'}`}
-                  />
-                  <div className="mt-3">
-                    <p className="text-[15px] font-semibold leading-6 text-ink">{T(f.name, lang)}</p>
-                    <p className="mt-1 text-[12px] leading-5 text-muted">{T(f.spec, lang)}</p>
-                  </div>
-                </Link>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED.map((f) => (
+              <Reveal key={f.slug}>
+                <ProductCard family={f} lang={lang} />
               </Reveal>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href="/products" className="btn btn-ghost">{ar ? 'كل العائلات' : 'All families'}</Link>
+            <Link href="/specifications" className="link-underline text-[15px] font-medium">
+              {ar ? 'الجداول الفنية كاملة' : 'The full technical tables'}
+            </Link>
           </div>
         </div>
       </section>

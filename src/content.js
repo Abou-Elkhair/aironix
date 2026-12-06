@@ -22,11 +22,11 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  { href: '/#products', label: { ar: 'المنتجات', en: 'Products' } },
+  { href: '/products', label: { ar: 'المنتجات', en: 'Products' } },
   { href: '/specifications', label: { ar: 'المواصفات', en: 'Specifications' } },
-  { href: '/#projects', label: { ar: 'المشاريع', en: 'Projects' } },
-  { href: '/#factory', label: { ar: 'التصنيع', en: 'Fabrication' } },
-  { href: '/#proof', label: { ar: 'الاعتمادات', en: 'Approvals' } },
+  { href: '/projects', label: { ar: 'المشاريع', en: 'Projects' } },
+  { href: '/technical-office', label: { ar: 'المكتب الفني', en: 'Technical office' } },
+  { href: '/approvals', label: { ar: 'الاعتمادات', en: 'Approvals' } },
 ];
 
 export const HOME = {
@@ -84,7 +84,7 @@ export const HOME = {
           ar: 'خط Spiro Tubeformer · أطوال 3000 مم · حتى ‎±10 بوصة ماء للمجلفن',
           en: 'Spiro Tubeformer line · 3000 mm standard length · up to ‎±10 in. wg, galvanized',
         },
-        href: '/specifications#round',
+        href: '/products/spiral-duct',
       },
       {
         id: 'longitudinal',
@@ -94,7 +94,7 @@ export const HOME = {
           ar: 'وصلة طولية · تثبيت ميكانيكي كل 152 مم · وصلة كريمب بحلقة',
           en: 'Longitudinal seam · mechanical fastening at 152 mm · crimp joint with bead',
         },
-        href: '/specifications#round',
+        href: '/products/longitudinal-round',
       },
       {
         id: 'black',
@@ -104,7 +104,7 @@ export const HOME = {
           ar: '14 ga (2.0 مم) لأنظمة الحريق وسحب الدخان · زاوية 50×50×5 مم ملحومة',
           en: '14 ga (2.0 mm) for fire-rated and smoke-extract systems · welded 50×50×5 mm angle',
         },
-        href: '/specifications#black-steel',
+        href: '/products/black-steel-welded',
       },
       {
         id: 'stainless',
@@ -114,7 +114,7 @@ export const HOME = {
           ar: '304/316L · وصلة طولية أو لحام أرجون · مستطيل ودائري',
           en: '304/316L · longitudinal seam or argon welded · rectangular and round',
         },
-        href: '/specifications#round',
+        href: '/products/stainless-duct',
       },
     ],
   },
@@ -599,10 +599,12 @@ export const FOOTER = {
     contact: { ar: 'التواصل', en: 'Contact' },
   },
   companyLinks: [
-    { href: '/#factory', label: { ar: 'التصنيع والجودة', en: 'Fabrication and quality' } },
-    { href: '/#projects', label: { ar: 'المشاريع', en: 'Projects' } },
-    { href: '/#proof', label: { ar: 'الاعتمادات', en: 'Approvals' } },
-    { href: '/specifications', label: { ar: 'المواصفات', en: 'Specifications' } },
+    { href: '/process', label: { ar: 'التصنيع والجودة', en: 'Fabrication and quality' } },
+    { href: '/projects', label: { ar: 'المشاريع', en: 'Projects' } },
+    { href: '/approvals', label: { ar: 'الاعتمادات', en: 'Approvals' } },
+    { href: '/technical-office', label: { ar: 'المكتب الفني', en: 'Technical office' } },
+    { href: '/about', label: { ar: 'الشركة', en: 'Company' } },
+    { href: '/contact', label: { ar: 'التواصل', en: 'Contact' } },
   ],
   rights: {
     ar: 'إيرونيكس لتكنولوجيا الهواء — القاهرة الجديدة، مصر',

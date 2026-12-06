@@ -7,7 +7,14 @@ import { FamilyPage } from './pages/FamilyPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { familyBySlug } from './site/products';
 import { SpecsPage } from './pages/SpecsPage';
+import { ProductsPage } from './pages/ProductsPage';
+import { TechnicalOfficePage } from './pages/TechnicalOfficePage';
+import { ApprovalsPage } from './pages/ApprovalsPage';
+import { ProcessPage } from './pages/ProcessPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { Link, type Lang } from './components/ui';
+import { CONTACT } from './content.js';
 
 const META: Record<string, { title: { ar: string; en: string }; desc: { ar: string; en: string } }> = {
   '/': {
@@ -40,7 +47,73 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
       en: 'Duct gauge, joint and test tables: SMACNA, AMCA 500-D, NFPA 90A/96, with the profile page reference for every table.',
     },
   },
+  '/products': {
+    title: { ar: 'المنتجات | AIRONIX', en: 'Products | AIRONIX' },
+    desc: {
+      ar: 'تمان عائلات من مجاري الهواء: مستطيل مجلفن، حلزوني، أسود ملحوم، مطابخ NFPA 96، ستانلس، وصلات، ودامبرز VCD.',
+      en: 'Eight duct families: galvanized rectangular, spiral, welded black steel, NFPA 96 kitchen, stainless, fittings and VCD dampers.',
+    },
+  },
+  '/technical-office': {
+    title: { ar: 'المكتب الفني | AIRONIX', en: 'Technical office | AIRONIX' },
+    desc: {
+      ar: 'رسومات تصنيع، جداول Duct Construction، اعتماد خامات، ومتابعة الاعتماد مع الاستشاري قبل التصنيع.',
+      en: 'Shop drawings, duct construction sheets, material approvals and submittal follow-up with the consultant before fabrication.',
+    },
+  },
+  '/approvals': {
+    title: { ar: 'الاعتمادات والاختبارات | AIRONIX', en: 'Approvals and tests | AIRONIX' },
+    desc: {
+      ar: 'قائمة موردين معتمدة من EHAF، خطاب اعتماد من ACE، شهادات ميل للموردين، واختبارات معامل مستقلة.',
+      en: 'EHAF approved vendor list, ACE approval letter, supplier mill certificates and independent laboratory tests.',
+    },
+  },
+  '/process': {
+    title: { ar: 'التصنيع والأسئلة الشائعة | AIRONIX', en: 'Fabrication and FAQ | AIRONIX' },
+    desc: {
+      ar: 'الماكينات المذكورة في الملف، خمس خطوات من الرسم للتسليم، وأسئلة المقاولين عن المواصفات والتوريد.',
+      en: 'The machines named in the profile, five steps from drawing to delivery, and the questions contractors ask.',
+    },
+  },
+  '/about': {
+    title: { ar: 'الشركة | AIRONIX', en: 'Company | AIRONIX' },
+    desc: {
+      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع مجاري هواء في التجمع الخامس منذ 2021.',
+      en: 'AIRONIX for Air Technology, a sheet-metal duct factory in Fifth Settlement since 2021.',
+    },
+  },
+  '/contact': {
+    title: { ar: 'التواصل | AIRONIX', en: 'Contact | AIRONIX' },
+    desc: {
+      ar: 'عنوان المصنع في التجمع الخامس، واتساب وتليفون وإيميل للمصنع.',
+      en: 'Factory address in Fifth Settlement, WhatsApp, phone and email.',
+    },
+  },
+  '/projects': {
+    title: { ar: 'المشاريع | AIRONIX', en: 'Projects | AIRONIX' },
+    desc: {
+      ar: '32 مشروعًا مرجعيًا بأسماء المقاول والاستشاري، و14 مشروعًا بمستند اعتماد.',
+      en: '32 reference projects with the contractor and consultant named, and 14 with approval documents.',
+    },
+  },
 };
+
+function WhatsAppFab({ lang }: { lang: Lang }) {
+  const label = lang === 'ar' ? 'كلّمنا على واتساب' : 'Message us on WhatsApp';
+  return (
+    <a
+      href={`https://wa.me/${CONTACT.whatsapp}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(12,59,58,.6)] transition-transform duration-200 hover:-translate-y-0.5 print:hidden"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.02c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.14.82.84-3.07-.2-.32a8.1 8.1 0 0 1-1.24-4.31c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.12-8.12 8.12zm4.46-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z" />
+      </svg>
+    </a>
+  );
+}
 
 export default function App() {
   const path = usePath();
@@ -76,6 +149,12 @@ export default function App() {
 
   let page;
   if (path === '/specifications') page = <SpecsPage lang={lang} />;
+  else if (path === '/products') page = <ProductsPage lang={lang} />;
+  else if (path === '/technical-office') page = <TechnicalOfficePage lang={lang} />;
+  else if (path === '/approvals') page = <ApprovalsPage lang={lang} />;
+  else if (path === '/process') page = <ProcessPage lang={lang} />;
+  else if (path === '/about') page = <AboutPage lang={lang} />;
+  else if (path === '/contact') page = <ContactPage lang={lang} />;
   else if (path === '/projects') page = <ProjectsPage lang={lang} />;
   else if (family) page = <FamilyPage family={family} lang={lang} />;
   else if (path === '/') page = <HomePage lang={lang} />;
@@ -98,6 +177,7 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-cream">
       <SiteHeader lang={lang} onToggleLang={() => setLang((l) => (l === 'ar' ? 'en' : 'ar'))} />
       <main className="flex-1">{page}</main>
+      <WhatsAppFab lang={lang} />
       <SiteFooter lang={lang} />
     </div>
   );

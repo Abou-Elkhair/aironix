@@ -73,7 +73,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'black-steel-welded',
     art: 'black',
-    name: { ar: 'مجاري أسود ملحوم — حريق وسحب دخان', en: 'Welded black steel — fire and smoke extract' },
+    name: { ar: 'مجاري أسود ملحوم للحريق وسحب الدخان', en: 'Welded black steel for fire and smoke extract' },
     kicker: { ar: 'العائلة الرابعة', en: 'Family 04' },
     intro: {
       ar: 'للأنظمة المقاومة للحريق وسحب الدخان: سماكة واحدة لكل الأحجام، زاوية ملحومة للتقوية، وحشوة حرارية معتمدة. دي العائلة اللي بيسأل عليها استشاري الحريق قبل أي حاجة.',

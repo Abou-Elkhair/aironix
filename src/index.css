@@ -59,6 +59,7 @@ p { text-wrap: pretty; }
 .t-body { font-size: 16px; line-height: 1.85; }
 .t-cap { font-size: 13px; line-height: 1.7; font-weight: 400; color: var(--color-muted); }
 .t-kicker { font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-brand); }
+html[dir="rtl"] .ltr-label { text-align: right; }
 html[lang="ar"] .t-kicker { letter-spacing: 0; text-transform: none; font-size: 13px; }
 @media (min-width: 768px) {
   .t-display { font-size: 42px; line-height: 1.26; }
