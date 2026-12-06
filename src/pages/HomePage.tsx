@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CONTACT, HOME } from '../content.js';
 import { COZY } from '../site/cozy.js';
 import { PROJECTS } from '../site/projects';
@@ -15,44 +15,74 @@ const FEATURED = ['rectangular-duct', 'spiral-duct', 'black-steel-welded', 'volu
 
 export function HomePage({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const conn = (navigator as any).connection;
+    const slow = Boolean(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+    if (mq.matches || slow) setStill(true);
+    const on = () => setStill(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const c = COZY;
   const featured = PROJECTS.filter((p) => p.contractors.length > 0 && p.consultants.length > 0).slice(0, 7);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(251,250,247,0) 72%)' }}
+      {/* Hero — full-bleed stock footage, scrim, text over it */}
+      <section className="relative isolate flex min-h-[540px] items-end overflow-hidden bg-deep md:min-h-[680px]">
+        {!still && (
+          <video
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-[18%_32%] md:object-center"
+            poster="/video/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            onError={() => setStill(true)}
+          >
+            <source src="/video/hero-720.mp4" type="video/mp4" media="(max-width: 640px)" />
+            <source src="/video/hero-1440.mp4" type="video/mp4" />
+          </video>
+        )}
+        <img
+          src="/video/hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 -z-10 h-full w-full object-cover object-[18%_32%] md:object-center ${still ? '' : 'hidden'}`}
         />
-        <div className="container-x relative grid gap-10 pb-14 pt-12 md:pb-20 md:pt-16 lg:grid-cols-[1.04fr_1fr] lg:items-center lg:gap-16">
-          <div>
-            <p className="pill bg-brand-soft text-brand-dark">{T(c.hero.kicker, lang)}</p>
-            <h1 className="t-display mt-5 max-w-[24ch]">{T(c.hero.title, lang)}</h1>
-            <p className="t-body mt-6 max-w-[50ch] text-muted">{T(c.hero.sub, lang)}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/#rfq" className="btn btn-primary">
-                {T(c.hero.cta1, lang)}
-              </Link>
-              <Link href="/#projects" className="link-underline text-[15px] font-medium text-ink">
-                {T(c.hero.cta2, lang)}
-              </Link>
-            </div>
-            <p className="t-cap mt-8 max-w-[46ch]">{T(c.hero.note, lang)}</p>
-          </div>
+        <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
 
-          <div className="relative">
-            <div className="float-slow">
-              <ProductArt kind="rect" className="aspect-[3/2] w-full drop-shadow-[0_26px_40px_rgba(12,59,58,0.16)]" />
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <span className="pill bg-blush text-accent">{T(c.hero.badge, lang)}</span>
-              <span className="t-cap text-[12px]">{ar ? 'تصنيع في التجمع الخامس' : 'Fabricated in Fifth Settlement'}</span>
-            </div>
+        <div className="container-x relative w-full pb-12 pt-24 md:pb-16 md:pt-32">
+          <p className="pill bg-white/12 text-white/85 ring-1 ring-white/20">{T(c.hero.kicker, lang)}</p>
+          <h1 className="mt-5 max-w-[19ch] text-[34px] font-semibold leading-[1.24] text-white md:text-[54px] md:leading-[1.14]">
+            {T(c.hero.title, lang)}
+          </h1>
+          <p className="mt-5 max-w-[46ch] text-[16px] leading-8 text-white/80 md:text-[17px]">{T(c.hero.sub, lang)}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/#rfq" className="btn bg-white text-deep hover:bg-white/90">
+              {T(c.hero.cta1, lang)}
+            </Link>
+            <Link href="/#projects" className="btn border border-white/40 text-white hover:bg-white/10">
+              {T(c.hero.cta2, lang)}
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="pill bg-white/10 text-[12px] text-white/80">{T(c.hero.badge, lang)}</span>
+            <span className="text-[12px] leading-6 text-white/60">{T(c.hero.note, lang)}</span>
           </div>
         </div>
+
+        <p className="absolute bottom-2 end-4 text-[10px] leading-4 text-white/45">
+          {ar ? 'خلفية: فيديو مخزّن مرخّص من ' : 'Background: licensed stock footage from '}
+          <a href="https://mixkit.co/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white/70">
+            Mixkit
+          </a>
+          {ar ? ' — مش مصنعنا.' : ' — not our factory.'}
+        </p>
       </section>
 
       {/* Proof of volume — deep block */}
@@ -190,13 +220,13 @@ export function HomePage({ lang }: { lang: Lang }) {
               <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)]">
                 <img
                   src="/site/photo_03_rectangular_duct_plant_room.webp"
-                  alt={ar ? 'مجاري مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room'}
+                  alt={ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room'}
                   className="photo-warm w-full rounded-xl object-cover"
                   style={{ aspectRatio: '1686 / 460' }}
                   loading="lazy"
                 />
                 <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
-                  {ar ? 'مجاري مستطيلة مركَّبة في غرفة ماكينات — من ملف الشركة' : 'Rectangular ductwork in a plant room — from the company profile'}
+                  {ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات — من ملف الشركة' : 'Rectangular ductwork in a plant room — from the company profile'}
                 </figcaption>
               </figure>
             </Reveal>
@@ -205,7 +235,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:-rotate-[0.6deg]">
                   <img
                     src="/site/photo_01_installed_spiral_duct_run.webp"
-                    alt={ar ? 'مسار مجاري حلزونية على سقف غرفة الماكينات' : 'Spiral duct run on a plant-room ceiling'}
+                    alt={ar ? 'مسار دكتات حلزونية على سقف غرفة الماكينات' : 'Spiral duct run on a plant-room ceiling'}
                     className="photo-warm w-full rounded-xl object-cover"
                     style={{ aspectRatio: '820 / 292' }}
                     loading="lazy"
@@ -219,13 +249,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:rotate-[0.6deg]">
                   <img
                     src="/site/photo_02_installed_spiral_duct_plant_room.webp"
-                    alt={ar ? 'مجاري حلزونية مركَّبة في غرفة ماكينات' : 'Installed spiral duct run in a plant room'}
+                    alt={ar ? 'دكتات حلزونية مركَّبة في غرفة ماكينات' : 'Installed spiral duct run in a plant room'}
                     className="photo-warm w-full rounded-xl object-cover"
                     style={{ aspectRatio: '820 / 292' }}
                     loading="lazy"
                   />
                   <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
-                    {ar ? 'مجاري حلزونية مركَّبة — مروحة ووصلة' : 'Installed spiral run — fan and connector'}
+                    {ar ? 'دكتات حلزونية مركَّبة — مروحة ووصلة' : 'Installed spiral run — fan and connector'}
                   </figcaption>
                 </figure>
               </Reveal>

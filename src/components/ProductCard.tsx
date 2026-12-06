@@ -4,9 +4,9 @@ import { Link, T, type Lang } from './ui';
 import type { Family } from '../site/products';
 
 const CHIP: Record<string, { ar: string; en: string }> = {
-  'rectangular-duct': { ar: 'مجاري هواء', en: 'HVAC duct' },
-  'spiral-duct': { ar: 'مجاري هواء', en: 'HVAC duct' },
-  'longitudinal-round': { ar: 'مجاري هواء', en: 'HVAC duct' },
+  'rectangular-duct': { ar: 'دكتات هواء', en: 'HVAC duct' },
+  'spiral-duct': { ar: 'دكتات هواء', en: 'HVAC duct' },
+  'longitudinal-round': { ar: 'دكتات هواء', en: 'HVAC duct' },
   'black-steel-welded': { ar: 'حريق ودخان', en: 'Fire and smoke' },
   'kitchen-duct': { ar: 'مطابخ', en: 'Kitchen extract' },
   'stainless-duct': { ar: 'ستانلس', en: 'Stainless' },

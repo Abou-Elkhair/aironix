@@ -19,21 +19,21 @@ import { CONTACT } from './content.js';
 const META: Record<string, { title: { ar: string; en: string }; desc: { ar: string; en: string } }> = {
   '/': {
     title: {
-      ar: 'AIRONIX | تصنيع مجاري هواء التكييف المركزي في مصر',
+      ar: 'AIRONIX | تصنيع دكتات هواء التكييف المركزي في مصر',
       en: 'AIRONIX | HVAC sheet-metal ductwork manufacturer in Egypt',
     },
     desc: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء — تصنيع وتوريد مجاري الهواء المعدنية بمواصفة SMACNA في القاهرة الجديدة، مع ملف اعتماد وشهادات ميل لكل توريدة.',
+      ar: 'إيرونيكس لتكنولوجيا الهواء — تصنيع وتوريد دكتات الهواء المعدنية بمواصفة SMACNA في القاهرة الجديدة، مع ملف اعتماد وشهادات ميل لكل توريدة.',
       en: 'AIRONIX for Air Technology — SMACNA ductwork manufactured in New Cairo, delivered with a submittal file and mill certificates.',
     },
   },
   '/products/rectangular-duct': {
     title: {
-      ar: 'مجاري مستطيلة مجلفنة | AIRONIX',
+      ar: 'دكتات مستطيلة مجلفنة | AIRONIX',
       en: 'Galvanized rectangular ductwork | AIRONIX',
     },
     desc: {
-      ar: 'جدول سماكات SMACNA للمجاري المستطيلة المجلفنة: من 0.7 مم (24 ga) إلى 1.2 مم (18 ga)، وصلة Pittsburgh وTDF.',
+      ar: 'جدول سماكات SMACNA للدكتات المستطيلة المجلفنة: من 0.7 مم (24 ga) إلى 1.2 مم (18 ga)، وصلة Pittsburgh وTDF.',
       en: 'SMACNA gauge schedule for galvanized rectangular ducts: 0.7 mm (24 ga) to 1.2 mm (18 ga), Pittsburgh seam and TDF joints.',
     },
   },
@@ -43,14 +43,14 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
       en: 'Technical specification tables | AIRONIX',
     },
     desc: {
-      ar: 'جداول سماكات ووصلات واختبارات مجاري الهواء: SMACNA، AMCA 500-D، NFPA 90A/96، وأرقام صفحات ملف الشركة لكل جدول.',
+      ar: 'جداول سماكات ووصلات واختبارات دكتات الهواء: SMACNA، AMCA 500-D، NFPA 90A/96، وأرقام صفحات ملف الشركة لكل جدول.',
       en: 'Duct gauge, joint and test tables: SMACNA, AMCA 500-D, NFPA 90A/96, with the profile page reference for every table.',
     },
   },
   '/products': {
     title: { ar: 'المنتجات | AIRONIX', en: 'Products | AIRONIX' },
     desc: {
-      ar: 'تمان عائلات من مجاري الهواء: مستطيل مجلفن، حلزوني، أسود ملحوم، مطابخ NFPA 96، ستانلس، وصلات، ودامبرز VCD.',
+      ar: 'تمان عائلات من دكتات الهواء: مستطيل مجلفن، حلزوني، أسود ملحوم، مطابخ NFPA 96، ستانلس، وصلات، ودامبرز VCD.',
       en: 'Eight duct families: galvanized rectangular, spiral, welded black steel, NFPA 96 kitchen, stainless, fittings and VCD dampers.',
     },
   },
@@ -78,7 +78,7 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
   '/about': {
     title: { ar: 'الشركة | AIRONIX', en: 'Company | AIRONIX' },
     desc: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع مجاري هواء في التجمع الخامس منذ 2021.',
+      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع دكتات هواء في التجمع الخامس منذ 2021.',
       en: 'AIRONIX for Air Technology, a sheet-metal duct factory in Fifth Settlement since 2021.',
     },
   },

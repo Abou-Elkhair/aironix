@@ -31,13 +31,13 @@ export const NAV = [
 
 export const HOME = {
   hero: {
-    kicker: { ar: 'مصنع مجاري هواء · القاهرة الجديدة · منذ 2021', en: 'Duct manufacturer · New Cairo · since 2021' },
+    kicker: { ar: 'مصنع دكتات هواء · القاهرة الجديدة · منذ 2021', en: 'Duct manufacturer · New Cairo · since 2021' },
     title: {
-      ar: 'مجاري هواء مصنّعة بمواصفة SMACNA، تُسلَّم بملف اعتماد كامل',
+      ar: 'دكتات هواء مصنّعة بمواصفة SMACNA، تُسلَّم بملف اعتماد كامل',
       en: 'Sheet-metal ductwork built to SMACNA, delivered with a complete submittal file',
     },
     sub: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء تصنّع وتورّد مجاري الهواء المعدنية بخطوط قص وتشكيل CNC، ومع كل توريدة شهادات ميل للصاج ورسومات تصنيع وملف اعتماد قبل الشحن للموقع.',
+      ar: 'إيرونيكس لتكنولوجيا الهواء تصنّع وتورّد دكتات الهواء المعدنية بخطوط قص وتشكيل CNC، ومع كل توريدة شهادات ميل للصاج ورسومات تصنيع وملف اعتماد قبل الشحن للموقع.',
       en: 'AIRONIX for Air Technology manufactures and supplies metal ductwork on CNC cutting and forming lines. Every delivery ships with mill certificates, fabrication drawings and a submittal file.',
     },
     cta1: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
@@ -60,7 +60,7 @@ export const HOME = {
   ],
   products: {
     kicker: { ar: 'المنتجات', en: 'Products' },
-    title: { ar: 'خمسة أنواع مجاري، لكل نوع جدول سماكات خاص', en: 'Five duct types, each with its own gauge schedule' },
+    title: { ar: 'خمسة أنواع دكتات، لكل نوع جدول سماكات خاص', en: 'Five duct types, each with its own gauge schedule' },
     sub: {
       ar: 'اختر النوع لتقرأ السماكات والوصلات والحدود الفنية قبل أن تطلب العرض.',
       en: 'Pick a type to read gauges, joints and technical limits before you ask for a price.',
@@ -69,7 +69,7 @@ export const HOME = {
       {
         id: 'rectangular',
         glyph: 'rect',
-        name: { ar: 'مجاري مستطيلة مجلفنة', en: 'Galvanized rectangular ducts' },
+        name: { ar: 'دكتات مستطيلة مجلفنة', en: 'Galvanized rectangular ducts' },
         spec: {
           ar: '0.7 مم (24 ga) حتى 1.2 مم (18 ga) · وصلة Pittsburgh · TDF أو رول-أون فلانج',
           en: '0.7 mm (24 ga) to 1.2 mm (18 ga) · Pittsburgh seam · TDF or roll-on flange',
@@ -79,7 +79,7 @@ export const HOME = {
       {
         id: 'spiral',
         glyph: 'spiral',
-        name: { ar: 'مجاري دائرية حلزونية', en: 'Spiral round ducts' },
+        name: { ar: 'دكتات دائرية حلزونية', en: 'Spiral round ducts' },
         spec: {
           ar: 'خط Spiro Tubeformer · أطوال 3000 مم · حتى ‎±10 بوصة ماء للمجلفن',
           en: 'Spiro Tubeformer line · 3000 mm standard length · up to ‎±10 in. wg, galvanized',
@@ -89,7 +89,7 @@ export const HOME = {
       {
         id: 'longitudinal',
         glyph: 'longitudinal',
-        name: { ar: 'مجاري دائرية طولية', en: 'Longitudinal-seam round ducts' },
+        name: { ar: 'دكتات دائرية طولية', en: 'Longitudinal-seam round ducts' },
         spec: {
           ar: 'وصلة طولية · تثبيت ميكانيكي كل 152 مم · وصلة كريمب بحلقة',
           en: 'Longitudinal seam · mechanical fastening at 152 mm · crimp joint with bead',
@@ -99,7 +99,7 @@ export const HOME = {
       {
         id: 'black',
         glyph: 'black',
-        name: { ar: 'مجاري أسود ملحوم', en: 'Welded black steel ducts' },
+        name: { ar: 'دكتات سوداء ملحومة', en: 'Welded black steel ducts' },
         spec: {
           ar: '14 ga (2.0 مم) لأنظمة الحريق وسحب الدخان · زاوية 50×50×5 مم ملحومة',
           en: '14 ga (2.0 mm) for fire-rated and smoke-extract systems · welded 50×50×5 mm angle',
@@ -109,7 +109,7 @@ export const HOME = {
       {
         id: 'stainless',
         glyph: 'stainless',
-        name: { ar: 'مجاري ستانلس ستيل', en: 'Stainless steel ducts' },
+        name: { ar: 'دكتات ستانلس ستيل', en: 'Stainless steel ducts' },
         spec: {
           ar: '304/316L · وصلة طولية أو لحام أرجون · مستطيل ودائري',
           en: '304/316L · longitudinal seam or argon welded · rectangular and round',
@@ -146,7 +146,7 @@ export const HOME = {
         no: '03',
         name: { ar: 'اللحام والإحكام', en: 'Welding and sealing' },
         body: {
-          ar: 'لحام دقيق لمجاري الصاج الأسود والستانلس، وحشوات معتمدة Superlite GP-150 للأنظمة المقاومة للحريق.',
+          ar: 'لحام دقيق لدكتات الصاج الأسود والستانلس، وحشوات معتمدة Superlite GP-150 للأنظمة المقاومة للحريق.',
           en: 'Precision welding for black steel and stainless, with approved Superlite GP-150 gasket for fire-rated systems.',
         },
       },
@@ -253,7 +253,7 @@ export const HOME = {
         label: { ar: 'خطاب اعتماد', en: 'Approval letter' },
         value: { ar: 'ACE للاستشارات الهندسية (مهندس)', en: 'ACE Consulting Engineers (Mohandes)' },
         ref: {
-          ar: '15 سبتمبر 2022 — مجاري مجلفن وأسود، دامبرز، وصلات مرنة، مخرجـات هواء',
+          ar: '15 سبتمبر 2022 — دكتات مجلفنة وسوداء، دامبرز، وصلات مرنة، مخرجـات هواء',
           en: '15 September 2022 — GI and black steel ducts, dampers, flexible connectors, air outlets',
         },
       },
@@ -292,14 +292,14 @@ export const HOME = {
     kicker: { ar: 'عرض سعر', en: 'Request a quote' },
     title: { ar: 'ابعت المقاسات، وخد عرض على واتساب', en: 'Send the sizes, get the price on WhatsApp' },
     sub: {
-      ar: 'اكتب نوع المجاري والمقاسات والسماكة المطلوبة، وهيتبعت على واتساب المصنع مباشرة.',
+      ar: 'اكتب نوع الدكت والمقاسات والسماكة المطلوبة، وهيتبعت على واتساب المصنع مباشرة.',
       en: 'Write the duct type, sizes and required gauge; it goes straight to the factory WhatsApp.',
     },
     fields: {
       name: { ar: 'الاسم', en: 'Name' },
       company: { ar: 'الشركة / المشروع', en: 'Company / project' },
       phone: { ar: 'الموبايل', en: 'Phone' },
-      note: { ar: 'نوع المجاري والمقاسات', en: 'Duct type and sizes' },
+      note: { ar: 'نوع الدكت والمقاسات', en: 'Duct type and sizes' },
     },
     submit: { ar: 'إرسال على واتساب', en: 'Send on WhatsApp' },
     mailAlt: { ar: 'أو ابعت على الإيميل', en: 'Or send an email' },
@@ -309,8 +309,8 @@ export const HOME = {
 
 export const PRODUCT = {
   breadcrumb: { ar: 'الرئيسية / المنتجات / مستطيلة مجلفنة', en: 'Home / Products / Galvanized rectangular' },
-  kicker: { ar: 'مجاري مستطيلة', en: 'Rectangular ducts' },
-  title: { ar: 'مجاري هواء مستطيلة مجلفنة', en: 'Galvanized rectangular ductwork' },
+  kicker: { ar: 'دكتات مستطيلة', en: 'Rectangular ducts' },
+  title: { ar: 'دكتات هواء مستطيلة مجلفنة', en: 'Galvanized rectangular ductwork' },
   intro: {
     ar: 'تُصنَّع من صاج مجلفن على خط Coil Line بعرض قياسي 1220 مم، بوصلة طولية Pittsburgh ووصلات عرضية TDF أو رول-أون، وتُصنَّف ضغط منخفض (حتى 500 Pa) أو ضغط متوسط (أعلى من 500 Pa) حسب SMACNA.',
     en: 'Fabricated from galvanized coil on the Coil Line at a 1220 mm standard width, with a Pittsburgh longitudinal seam and TDF or roll-on transverse joints, classified low pressure (up to 500 Pa) or medium pressure (above 500 Pa) per SMACNA.',
@@ -468,7 +468,7 @@ export const SPECS = {
     },
     {
       id: 'round',
-      title: { ar: 'مجاري دائرية — طولية وحلزونية', en: 'Round ducts — longitudinal and spiral' },
+      title: { ar: 'دكتات دائرية — طولية وحلزونية', en: 'Round ducts — longitudinal and spiral' },
       source: { ar: 'ملف الشركة ص 115 و154', en: 'Profile p-115 and p-154' },
       kind: 'list',
       items: [

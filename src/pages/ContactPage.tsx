@@ -27,7 +27,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
           <h1 className="t-display max-w-[16ch]">{ar ? 'كلّمنا' : 'Talk to us'}</h1>
           <p className="t-body mt-5 max-w-[48ch] text-muted">
             {ar
-              ? 'أسرع طريق للمصنع واتساب. اكتب نوع المجاري والمقاسات والسماكة، وأي رسومات في نفس المحادثة.'
+              ? 'أسرع طريق للمصنع واتساب. اكتب نوع الدكت والمقاسات والسماكة، وأي رسومات في نفس المحادثة.'
               : 'The fastest route to the factory is WhatsApp. Write the duct type, sizes and gauge, and send any drawings in the same conversation.'}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">

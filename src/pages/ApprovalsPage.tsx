@@ -16,7 +16,7 @@ const CONSULTANTS = [
     who: 'ACE Consulting Engineers',
     t: { ar: 'خطاب اعتماد', en: 'Approval letter' },
     d: {
-      ar: 'بتاريخ 15 سبتمبر 2022: مجاري مجلفن وأسود، دامبرز ألومنيوم، وصلة مرنة كانفاس، فتحات هواء، وأبواب كشف على المجاري.',
+      ar: 'بتاريخ 15 سبتمبر 2022: دكتات مجلفنة وسوداء، دامبرز ألومنيوم، وصلة مرنة كانفاس، فتحات هواء، وأبواب كشف على الدكتات.',
       en: 'Dated 15 September 2022: galvanized and black steel duct, aluminium volume dampers, canvas flexible connector, air outlets and duct access doors.',
     },
     src: 'p-019',

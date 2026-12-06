@@ -18,7 +18,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'rectangular-duct',
     art: 'rect',
-    name: { ar: 'مجاري مستطيلة مجلفنة', en: 'Galvanized rectangular duct' },
+    name: { ar: 'دكتات مستطيلة مجلفنة', en: 'Galvanized rectangular duct' },
     kicker: { ar: 'العائلة الأولى', en: 'Family 01' },
     intro: {
       ar: 'أساس أي شبكة تكييف مركزي. بنشكّلها على Coil Line بعرض 1220 مم، بوصلة طولية Pittsburgh ووصلة عرضية TDF أو رول-أون فلانج، وجدول سماكات من SMACNA حسب فئة الضغط وأطول ضلع.',
@@ -37,7 +37,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'spiral-duct',
     art: 'spiral',
-    name: { ar: 'مجاري دائرية حلزونية', en: 'Spiral round duct' },
+    name: { ar: 'دكتات دائرية حلزونية', en: 'Spiral round duct' },
     kicker: { ar: 'العائلة الثانية', en: 'Family 02' },
     intro: {
       ar: 'بتتصنّع على Spiro Tubeformer بطول 3000 مم، وبأطوال حسب الطلب. بتتحط في خطوط التغذية والرجوع، ولما المسار يحتاج مرونة أكتر من المستطيل.',
@@ -56,7 +56,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'longitudinal-round',
     art: 'longitudinal',
-    name: { ar: 'مجاري دائرية طولية', en: 'Longitudinal-seam round duct' },
+    name: { ar: 'دكتات دائرية طولية', en: 'Longitudinal-seam round duct' },
     kicker: { ar: 'العائلة الثالثة', en: 'Family 03' },
     intro: {
       ar: 'وصلة طولية بتثبيت ميكانيكي منتظم. للأقطار الكبيرة والضغوط اللي الحلزوني مش بيغطيها.',
@@ -73,7 +73,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'black-steel-welded',
     art: 'black',
-    name: { ar: 'مجاري أسود ملحوم للحريق وسحب الدخان', en: 'Welded black steel for fire and smoke extract' },
+    name: { ar: 'دكتات سوداء ملحومة للحريق وسحب الدخان', en: 'Welded black steel for fire and smoke extract' },
     kicker: { ar: 'العائلة الرابعة', en: 'Family 04' },
     intro: {
       ar: 'للأنظمة المقاومة للحريق وسحب الدخان: سماكة واحدة لكل الأحجام، زاوية ملحومة للتقوية، وحشوة حرارية معتمدة. دي العائلة اللي بيسأل عليها استشاري الحريق قبل أي حاجة.',
@@ -91,7 +91,7 @@ export const FAMILIES: Family[] = [
   {
     slug: 'kitchen-duct',
     art: 'kitchen',
-    name: { ar: 'مجاري مطابخ — NFPA 96', en: 'Kitchen extract duct — NFPA 96' },
+    name: { ar: 'دكتات مطابخ — NFPA 96', en: 'Kitchen extract duct — NFPA 96' },
     kicker: { ar: 'العائلة الخامسة', en: 'Family 05' },
     intro: {
       ar: 'مواصفة NFPA 96: لفائف صاج مدرفل على البارد، 16 ga كحد أدنى، وملحومة.',
@@ -108,10 +108,10 @@ export const FAMILIES: Family[] = [
   {
     slug: 'stainless-duct',
     art: 'stainless',
-    name: { ar: 'مجاري ستانلس ستيل', en: 'Stainless steel duct' },
+    name: { ar: 'دكتات ستانلس ستيل', en: 'Stainless steel duct' },
     kicker: { ar: 'العائلة السادسة', en: 'Family 06' },
     intro: {
-      ar: 'مجاري ستانلس 304 أو 316L، مستطيلة أو دائرية، بوصلة طولية أو لحام أرجون. بتتطلب في المطابخ الصناعية، المعامل، والمستشفيات، وفي أي مكان فيه رطوبة أو مواد كيميائية.',
+      ar: 'دكتات ستانلس 304 أو 316L، مستطيلة أو دائرية، بوصلة طولية أو لحام أرجون. بتتطلب في المطابخ الصناعية، المعامل، والمستشفيات، وفي أي مكان فيه رطوبة أو مواد كيميائية.',
       en: 'Stainless duct in 304 or 316L, rectangular or round, longitudinal seam or argon welded. It is specified for industrial kitchens, laboratories, hospitals and anywhere with moisture or chemicals.',
     },
     facts: [
@@ -147,7 +147,7 @@ export const FAMILIES: Family[] = [
     name: { ar: 'دامبرز التحكم في الحجم VCD1–VCD5', en: 'Volume control dampers VCD1–VCD5' },
     kicker: { ar: 'العائلة الثامنة', en: 'Family 08' },
     intro: {
-      ar: 'خمسة نماذج دامبرز، أحادي ومزدوج الجدار، لمجاري مستطيلة ودائرية، بمحرك Belimo واختبار تسريب Class II حسب AMCA 500-D.',
+      ar: 'خمسة نماذج دامبرز، أحادي ومزدوج الجدار، لدكتات مستطيلة ودائرية، بمحرك Belimo واختبار تسريب Class II حسب AMCA 500-D.',
       en: 'Five damper models, single and double skin, for rectangular and round duct, with Belimo actuators and Class II leakage tested to AMCA 500-D.',
     },
     facts: [

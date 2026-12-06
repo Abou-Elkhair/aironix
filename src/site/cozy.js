@@ -1,13 +1,13 @@
 /* Copy for the cozy home direction. Bilingual, Arabic first. No figures that the profile does not support. */
 export const COZY = {
   hero: {
-    kicker: { ar: 'مصنع مجاري هواء — التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
+    kicker: { ar: 'مصنع دكتات هواء — التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
     title: {
-      ar: 'بنصنّع المجاري اللي بتشغّل مشاريع مصر',
+      ar: 'بنصنّع دكتات الهواء اللي بتشغّل مشاريع مصر',
       en: 'We make the ductwork that runs Egypt’s projects',
     },
     sub: {
-      ar: 'مصنع مجاري صاج في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات على مشاريع العاصمة الإدارية والعلمين والمترو والمستشفيات، وبنسلّم بملف اعتماد وشهادات ميل لكل توريدة.',
+      ar: 'مصنع دكتات صاج في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات على مشاريع العاصمة الإدارية والعلمين والمترو والمستشفيات، وبنسلّم بملف اعتماد وشهادات ميل لكل توريدة.',
       en: 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors on the New Capital, Alamein, the metro and hospital projects, and deliver with a submittal file and mill certificates.',
     },
     cta1: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
@@ -74,9 +74,9 @@ export const COZY = {
       en: 'The only real photographs in the profile, black and white and low resolution.',
     },
     items: [
-      { src: '/site/photo_02_installed_spiral_duct_plant_room.webp', ar: 'مجاري حلزونية مركَّبة في غرفة ماكينات', en: 'Installed spiral duct run in a plant room' },
-      { src: '/site/photo_01_installed_spiral_duct_run.webp', ar: 'مسار مجاري حلزونية على سقف غرفة الماكينات', en: 'Spiral duct run on a plant-room ceiling' },
-      { src: '/site/photo_03_rectangular_duct_plant_room.webp', ar: 'مجاري مستطيلة مركَّبة في غرفة ماكينات', en: 'Rectangular ductwork in a plant room' },
+      { src: '/site/photo_02_installed_spiral_duct_plant_room.webp', ar: 'دكتات حلزونية مركَّبة في غرفة ماكينات', en: 'Installed spiral duct run in a plant room' },
+      { src: '/site/photo_01_installed_spiral_duct_run.webp', ar: 'مسار دكتات حلزونية على سقف غرفة الماكينات', en: 'Spiral duct run on a plant-room ceiling' },
+      { src: '/site/photo_03_rectangular_duct_plant_room.webp', ar: 'دكتات مستطيلة مركَّبة في غرفة ماكينات', en: 'Rectangular ductwork in a plant room' },
     ],
     needShot: { ar: 'محتاجة تصوير', en: 'Needs a photo shoot' },
   },
@@ -91,7 +91,7 @@ export const COZY = {
   closing: {
     title: { ar: 'ابعت المقاسات على واتساب', en: 'Send the sizes on WhatsApp' },
     sub: {
-      ar: 'اكتب نوع المجاري والمقاسات والسماكة، والرسالة تروح للمصنع على طول.',
+      ar: 'اكتب نوع الدكت والمقاسات والسماكة، والرسالة تروح للمصنع على طول.',
       en: 'Write the duct type, sizes and gauge. The message goes straight to the factory.',
     },
   },

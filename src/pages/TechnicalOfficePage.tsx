@@ -14,7 +14,7 @@ const CAPS = [
     src: { ar: 'ص 128 · 151 · 167', en: 'pp. 128 · 151 · 167' },
   },
   {
-    t: { ar: 'جداول تصنيع المجاري', en: 'Duct construction sheets' },
+    t: { ar: 'جداول تصنيع الدكتات', en: 'Duct construction sheets' },
     d: { ar: 'Duct Construction Data Sheets للمستطيل المجلفن والدائري والأسود.', en: 'Duct construction data sheets for galvanized rectangular, round and black steel.' },
     li: [
       { ar: 'سماكة ووصلة لكل فئة ضغط', en: 'Gauge and joint for each pressure class' },
@@ -47,8 +47,8 @@ const CAPS = [
 
 const FILES = [
   { t: { ar: 'ملف الشركة كامل — 196 صفحة', en: 'Company profile — 196 pages' }, m: 'PDF', src: { ar: 'الملف', en: 'Profile' } },
-  { t: { ar: 'جدول تصنيع المجاري المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF', src: { ar: 'ص 100 و102', en: 'pp. 100, 102' } },
-  { t: { ar: 'جدول المجاري الدائرية', en: 'Round duct construction sheet' }, m: 'PDF', src: { ar: 'ص 115', en: 'p. 115' } },
+  { t: { ar: 'جدول تصنيع الدكتات المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF', src: { ar: 'ص 100 و102', en: 'pp. 100, 102' } },
+  { t: { ar: 'جدول الدكتات الدائرية', en: 'Round duct construction sheet' }, m: 'PDF', src: { ar: 'ص 115', en: 'p. 115' } },
   { t: { ar: 'جدول الأسود الملحوم', en: 'Welded black steel sheet' }, m: 'PDF', src: { ar: 'ص 120', en: 'p. 120' } },
   { t: { ar: 'نماذج اعتماد ومراجعات استشاريين', en: 'Approvals and consultant returns' }, m: 'PDF', src: { ar: 'ص 20–57', en: 'pp. 20–57' } },
   { t: { ar: 'شهادات الميل والمنشأ', en: 'Mill test and origin certificates' }, m: 'PDF', src: { ar: 'ص 59–62', en: 'pp. 59–62' } },
@@ -73,7 +73,7 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
             <span>{ar ? 'المكتب الفني' : 'Technical office'}</span>
           </nav>
           <h1 className="t-display max-w-[22ch]">
-            {ar ? 'المكتب الفني بيحوّل الرسم لمجاري معتمدة' : 'The technical office turns a drawing into approved ductwork'}
+            {ar ? 'المكتب الفني بيحوّل الرسم لدكتات معتمدة' : 'The technical office turns a drawing into approved ductwork'}
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar

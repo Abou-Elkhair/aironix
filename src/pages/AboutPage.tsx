@@ -31,7 +31,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <h1 className="t-display max-w-[20ch]">{ar ? 'إيرونيكس، من 2021' : 'Aironix, since 2021'}</h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'مصنع مجاري هواء في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات، من الرسم للاعتماد للتسليم.'
+              ? 'مصنع دكتات هواء في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات، من الرسم للاعتماد للتسليم.'
               : 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors, from drawing to approval to delivery.'}
           </p>
         </div>

@@ -6,7 +6,7 @@ import { Link, Reveal, T, type Lang } from '../components/ui';
 const MACHINES = [
   {
     n: 'Coil Line',
-    t: { ar: 'المجاري المستطيلة', en: 'Rectangular duct' },
+    t: { ar: 'الدكتات المستطيلة', en: 'Rectangular duct' },
     d: { ar: 'بتفرد اللفة وتشكّل المستطيل بعرض قياسي 1220 مم.', en: 'Uncoils and forms the rectangle at a 1220 mm standard width.' },
     src: 'p-128',
   },
@@ -19,7 +19,7 @@ const MACHINES = [
   {
     n: 'Welding',
     t: { ar: 'الأسود والستانلس', en: 'Black steel and stainless' },
-    d: { ar: 'لحام المجاري المقاومة للحريق وسحب الدخان.', en: 'Welding fire-rated and smoke-extract duct.' },
+    d: { ar: 'لحام الدكتات المقاومة للحريق وسحب الدخان.', en: 'Welding fire-rated and smoke-extract duct.' },
     src: 'p-120',
   },
   {
@@ -40,7 +40,7 @@ const STEPS = [
 
 const FAQ = [
   {
-    q: { ar: 'إيه أنواع المجاري اللي بتصنّعوها؟', en: 'What duct types do you make?' },
+    q: { ar: 'إيه أنواع الدكتات اللي بتصنّعوها؟', en: 'What duct types do you make?' },
     a: {
       ar: 'تمان عائلات: مستطيل مجلفن، حلزوني دائري، دائري طولي، أسود ملحوم للحريق، مطابخ NFPA 96، ستانلس 304 و316L، وصلات ومصنوعات، ودامبرز VCD1–VCD5.',
       en: 'Eight families: galvanized rectangular, spiral round, longitudinal round, welded black steel for fire and smoke, NFPA 96 kitchen extract, 304 and 316L stainless, fittings and sheet-metal work, and VCD1–VCD5 dampers.',
@@ -84,7 +84,7 @@ const FAQ = [
   {
     q: { ar: 'أبعت المقاسات إزاي؟', en: 'How do I send sizes?' },
     a: {
-      ar: 'على واتساب على الرقم اللي في الموقع. اكتب نوع المجاري والمقاسات والسماكة، وأي رسومات أو جداول تبعتها في نفس المحادثة.',
+      ar: 'على واتساب على الرقم اللي في الموقع. اكتب نوع الدكت والمقاسات والسماكة، وأي رسومات أو جداول تبعتها في نفس المحادثة.',
       en: 'On WhatsApp, to the number on the site. Write the duct type, sizes and gauge, and send any drawings or schedules in the same conversation.',
     },
   },
