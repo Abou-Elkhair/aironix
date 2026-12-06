@@ -81,8 +81,8 @@ export const HOME = {
         glyph: 'spiral',
         name: { ar: 'مجاري دائرية حلزونية', en: 'Spiral round ducts' },
         spec: {
-          ar: 'خط Spiro Tubeformer · أطوال 3000 مم · حتى ±10 بوصة ماء للمجلفن',
-          en: 'Spiro Tubeformer line · 3000 mm standard length · up to ±10 in. wg, galvanized',
+          ar: 'خط Spiro Tubeformer · أطوال 3000 مم · حتى ‎±10 بوصة ماء للمجلفن',
+          en: 'Spiro Tubeformer line · 3000 mm standard length · up to ‎±10 in. wg, galvanized',
         },
         href: '/specifications#round',
       },
@@ -477,7 +477,7 @@ export const SPECS = {
         ['الوصلات (Fittings)', 'حسب SMACNA الطبعة الثانية 1995 — ص 3.4 و3.8'],
         ['المواسير الحلزونية', 'حسب SMACNA الطبعة الثالثة 2005 — ص 3.50'],
         ['الطول القياسي', '3000 مم، وأطوال حسب الطلب'],
-        ['الضغط', '±10 بوصة ماء مجلفن · ±10 بوصة ماء ستانلس 304/316 · ±2 بوصة ماء ألومنيوم'],
+        ['الضغط', '‎±10 بوصة ماء مجلفن · ‎±10 بوصة ماء ستانلس 304/316 · ‎±2 بوصة ماء ألومنيوم'],
       ],
       itemsEn: [
         ['Longitudinal seam', 'Lap and mechanical fastening at 152 mm max interval'],
@@ -485,7 +485,7 @@ export const SPECS = {
         ['Fittings', 'Per SMACNA 2nd edition 1995 — pp. 3.4 / 3.8'],
         ['Spiral tube', 'Per SMACNA 3rd edition 2005 — p. 3.50'],
         ['Standard length', '3000 mm, custom lengths available'],
-        ['Pressure', '±10 in. wg galvanized · ±10 in. wg stainless 304/316 · ±2 in. wg aluminum'],
+        ['Pressure', '‎±10 in. wg galvanized · ‎±10 in. wg stainless 304/316 · ‎±2 in. wg aluminum'],
       ],
     },
     {
