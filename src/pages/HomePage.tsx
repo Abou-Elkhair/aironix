@@ -52,7 +52,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <Reveal>
             <SectionHead kicker={h.products.kicker} title={h.products.title} sub={h.products.sub} lang={lang} />
           </Reveal>
-          <div className="mt-10 grid border-t border-line md:grid-cols-5">
+          <div className="mt-10 grid border-t border-line bg-[#FAF7F0] md:grid-cols-5">
             {h.products.items.map((p: any) => (
               <Link
                 key={p.id}
