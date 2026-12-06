@@ -43,7 +43,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <p className="t-cap mb-4 text-ink">{T(FOOTER.cols.contact, lang)}</p>
             <ul className="space-y-2 text-[15px]">
               <li>
-                <a href={CONTACT.phoneHref} className="link-line tnum inline-block" dir="ltr" dir="ltr">
+                <a href={CONTACT.phoneHref} className="link-line tnum inline-block" dir="ltr">
                   {CONTACT.phoneDisplay}
                 </a>
               </li>

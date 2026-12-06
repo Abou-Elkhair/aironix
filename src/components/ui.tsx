@@ -4,24 +4,27 @@ import { navigateTo } from '../router';
 export type Bi = { ar: string; en: string };
 export type Lang = 'ar' | 'en';
 
-export const T = (b: Bi, lang: Lang) => (b ? b[lang] : '');
+export const T = (b: any, lang: Lang): string => (b && b[lang] ? b[lang] : '');
 
 export function Link({
   href,
   className,
   children,
   ariaLabel,
+  onClickCapture,
 }: {
   href: string;
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
+  onClickCapture?: () => void;
 }) {
   return (
     <a
       href={href}
       className={className}
       aria-label={ariaLabel}
+      onClickCapture={onClickCapture}
       onClick={(e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
@@ -94,10 +97,9 @@ export function SpecTable({
   rows,
   note,
 }: {
-  columns: Bi[];
+  columns: string[];
   rows: string[][];
-  note?: Bi;
-  lang?: Lang;
+  note?: string;
 }) {
   return (
     <div className="mt-8 overflow-x-auto">
@@ -137,7 +139,7 @@ export function SpecTable({
   );
 }
 
-export function FactList({ items }: { items: { k: Bi; v: Bi }[]; lang?: Lang }) {
+export function FactList({ items }: { items: { k: string; v: string }[] }) {
   return (
     <dl className="divide-y divide-line border-t border-line">
       {items.map((f, i) => (

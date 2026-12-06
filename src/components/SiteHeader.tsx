@@ -77,7 +77,7 @@ export function SiteHeader({ lang, onToggleLang }: { lang: Lang; onToggleLang: (
             <Link href="/#rfq" className="btn btn-primary my-3" onClickCapture={() => setOpen(false)}>
               {ar ? 'اطلب عرض سعر' : 'Request a quote'}
             </Link>
-            <a href={CONTACT.phoneHref} className="t-cap tnum pb-3 inline-block" dir="ltr" dir="ltr">
+            <a href={CONTACT.phoneHref} className="t-cap tnum pb-3 inline-block" dir="ltr">
               {CONTACT.phoneDisplay}
             </a>
           </nav>
