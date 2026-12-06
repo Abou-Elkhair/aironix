@@ -1,29 +1,29 @@
 /* Copy for the cozy home direction. Bilingual, Arabic first. No figures that the profile does not support. */
 export const COZY = {
   hero: {
-    kicker: { ar: 'مصنع مجاري هواء · القاهرة الجديدة · منذ 2021', en: 'Duct factory · New Cairo · since 2021' },
+    kicker: { ar: 'مصنع مجاري هواء — التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
     title: {
-      ar: 'بنصنّع مجاري الهواء لمشاريع مصر الكبيرة',
-      en: 'We build the ductwork behind Egypt’s big projects',
+      ar: 'بنصنّع المجاري اللي بتشغّل مشاريع مصر',
+      en: 'We make the ductwork that runs Egypt’s projects',
     },
     sub: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء: مصنع مجاري صاج في التجمع الخامس، بنشتغل مع مكاتب استشارية وشركات مقاولات كبرى في العاصمة الإدارية والعلمين والمترو والمستشفيات، وبنتابع مع فريقك لحد التسليم. مع كل توريدة ملف اعتماد وشهادات ميل للصاج.',
-      en: 'AIRONIX for Air Technology is a sheet-metal duct factory in Fifth Settlement. We work with major consultants and contractors on the New Capital, Alamein, the metro and hospital projects, and stay with your team through handover. Every delivery comes with a submittal file and mill certificates.',
+      ar: 'مصنع مجاري صاج في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات على مشاريع العاصمة الإدارية والعلمين والمترو والمستشفيات، وبنسلّم بملف اعتماد وشهادات ميل لكل توريدة.',
+      en: 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors on the New Capital, Alamein, the metro and hospital projects, and deliver with a submittal file and mill certificates.',
     },
     cta1: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
     cta2: { ar: 'شوف المشاريع', en: 'See the projects' },
     note: {
-      ar: 'مجلفن · أسود ملحوم · ستانلس · ألومنيوم · مستطيل ودائري',
+      ar: 'مجلفن · أسود ملحوم · ستانلس · ألومنيوم',
       en: 'Galvanized · welded black steel · stainless · aluminum · rectangular and round',
     },
     badge: { ar: 'من 2021', en: 'Since 2021' },
   },
   proof: {
     kicker: { ar: 'حجم الشغل', en: 'The volume of work' },
-    title: { ar: 'مش بنقول شغالين كتير — دي الأرقام من ملف الشركة', en: 'We don’t just say we’re busy — these are the numbers from the company profile' },
+    title: { ar: 'الأرقام دي من ملف الشركة، مش من عندنا', en: 'These numbers come from the company profile, not from us' },
     sub: {
-      ar: 'كل رقم هنا مأخوذ من صفحات ملف الشركة ومكتوب جنبه مصدره. مفيش رقم مُقدَّر.',
-      en: 'Every figure here is taken from the company profile pages, with its source next to it. Nothing is estimated.',
+      ar: 'كل رقم مكتوب جنبه رقم الصفحة اللي جاي منها. مفيش رقم مُقدَّر.',
+      en: 'Every figure shows the profile page it comes from. Nothing is estimated.',
     },
     stats: [
       { n: '32', ar: 'مشروع في القائمة المرجعية', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
@@ -38,10 +38,10 @@ export const COZY = {
   },
   projects: {
     kicker: { ar: 'المشاريع', en: 'Projects' },
-    title: { ar: '٣٢ مشروع، وكل واحد باسم مقاوله واستشاريه', en: '32 projects, each with its contractor and consultant named' },
+    title: { ar: '٣٢ مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
     sub: {
-      ar: 'من القائمة المرجعية في ملف الشركة. النطاق مكتوب فقط حيث يذكره الملف.',
-      en: 'From the reference list in the company profile. Scope is shown only where the profile states it.',
+      ar: 'من القائمة المرجعية في الملف. النطاق مكتوب حيث يذكره الملف فقط.',
+      en: 'From the reference list in the profile. Scope appears only where the profile states it.',
     },
     more: { ar: 'الصفحة الكاملة للمشاريع', en: 'The full projects page' },
     contractor: { ar: 'المقاول', en: 'Contractor' },
@@ -50,28 +50,28 @@ export const COZY = {
   },
   logos: {
     kicker: { ar: 'بنشتغل مع', en: 'Who we work with' },
-    title: { ar: 'مكاتب استشارية وشركات مقاولات في مصر والخليج', en: 'Consultants and contractors across Egypt and the Gulf' },
+    title: { ar: 'مكاتب استشارية وشركات مقاولات بنشتغل معاها', en: 'The consultants and contractors we work with' },
     sub: {
-      ar: 'لوجوهات من ملف الشركة، بترتيب الحجم الأصلي. القائمة الكاملة في صفحة المشاريع.',
-      en: 'Logos from the company profile, at their original scale. The full wall is on the projects page.',
+      ar: 'لوجوهات من ملف الشركة. القائمة الكاملة في صفحة المشاريع.',
+      en: 'Logos from the profile. The full wall is on the projects page.',
     },
     consultants: { ar: 'استشاريون', en: 'Consultants' },
     clients: { ar: 'مقاولون ومطوّرون', en: 'Contractors & developers' },
   },
   products: {
     kicker: { ar: 'المنتجات', en: 'Products' },
-    title: { ar: '٨ عائلات منتجات، كل واحدة بجدولها الفني', en: '8 product families, each with its own technical table' },
+    title: { ar: '٨ عائلات، كل واحدة بجدولها الفني', en: '8 families, each with its technical table' },
     sub: {
-      ar: 'اختار العائلة واقرأ السماكات والوصلات والحدود الفنية قبل ما تطلب عرض.',
-      en: 'Pick a family and read the gauges, joints and technical limits before you ask for a quote.',
+      ar: 'اختار العائلة واقرا السماكات والوصلات قبل ما تطلب عرض.',
+      en: 'Pick a family and read the gauges and joints before you ask for a quote.',
     },
   },
   photos: {
     kicker: { ar: 'من الموقع', en: 'On site' },
     title: { ar: 'شغل مركَّب في غرف الماكينات', en: 'Installed work in plant rooms' },
     sub: {
-      ar: 'الصور الحقيقية الوحيدة في ملف الشركة — أبيض وأسود وبجودة محدودة. الصور الملوّنة أوضح مطلوبة.',
-      en: 'The only real photographs in the profile — black and white and low resolution. Colour originals are needed.',
+      ar: 'الصور الحقيقية الوحيدة في ملف الشركة، أبيض وأسود وبجودة محدودة.',
+      en: 'The only real photographs in the profile, black and white and low resolution.',
     },
     items: [
       { src: '/site/photo_02_installed_spiral_duct_plant_room.webp', ar: 'مجاري حلزونية مركَّبة في غرفة ماكينات', en: 'Installed spiral duct run in a plant room' },
@@ -82,17 +82,17 @@ export const COZY = {
   },
   process: {
     kicker: { ar: 'التصنيع', en: 'How we build it' },
-    title: { ar: 'من اللفة للاعتماد — أربع خطوات، كل واحدة لها ورقة', en: 'From coil to approval — four steps, each with a document' },
+    title: { ar: 'من اللفة للاعتماد', en: 'From coil to approval' },
     sub: {
-      ar: 'الخطوط والأجهزة دي نفسها المذكورة في ملف الشركة. مفيش أرقام طاقة إنتاجية لأنه مش معلن.',
-      en: 'The lines and machines below are the ones the profile names. No capacity figures because none are stated.',
+      ar: 'الخطوات دي بنفس الأجهزة المذكورة في الملف. مفيش أرقام طاقة إنتاجية لأنه مش معلن.',
+      en: 'These steps use the machines the profile names. No capacity figures, because none are stated.',
     },
   },
   closing: {
-    title: { ar: 'ابعت المقاسات، وخد عرض على واتساب', en: 'Send the sizes, get the price on WhatsApp' },
+    title: { ar: 'ابعت المقاسات على واتساب', en: 'Send the sizes on WhatsApp' },
     sub: {
-      ar: 'اكتب نوع المجاري والمقاسات والسماكة، والرسالة تروح على واتساب المصنع على طول.',
-      en: 'Write the duct type, sizes and gauge; the message goes straight to the factory WhatsApp.',
+      ar: 'اكتب نوع المجاري والمقاسات والسماكة، والرسالة تروح للمصنع على طول.',
+      en: 'Write the duct type, sizes and gauge. The message goes straight to the factory.',
     },
   },
 };

@@ -19,8 +19,8 @@
   --color-deep: #0C3B3A;
   --color-accent: #CF5F32;
   --color-accent-soft: #F8E4DA;
-  --font-sans: "Readex Pro", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --font-latin: "Readex Pro", "Inter", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-latin: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 
 @layer base {
@@ -32,8 +32,8 @@
     background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
   }
   html[lang="en"] body {
@@ -51,18 +51,20 @@
 }
 
 /* Type scale ------------------------------------------------------- */
-.t-display { font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
-.t-h2 { font-size: 26px; line-height: 1.3; font-weight: 700; letter-spacing: -0.005em; }
-.t-h3 { font-size: 20px; line-height: 1.5; font-weight: 600; }
-.t-body { font-size: 17px; line-height: 1.8; }
-.t-cap { font-size: 14px; line-height: 1.6; font-weight: 500; color: var(--color-muted); }
-.t-kicker { font-size: 13px; line-height: 1.6; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-brand); }
-html[lang="ar"] .t-kicker { letter-spacing: 0; text-transform: none; font-size: 14px; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.t-display { font-size: 30px; line-height: 1.34; font-weight: 600; letter-spacing: -0.005em; }
+.t-h2 { font-size: 23px; line-height: 1.42; font-weight: 600; }
+.t-h3 { font-size: 18px; line-height: 1.55; font-weight: 600; }
+.t-body { font-size: 16px; line-height: 1.85; }
+.t-cap { font-size: 13px; line-height: 1.7; font-weight: 400; color: var(--color-muted); }
+.t-kicker { font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-brand); }
+html[lang="ar"] .t-kicker { letter-spacing: 0; text-transform: none; font-size: 13px; }
 @media (min-width: 768px) {
-  .t-display { font-size: 48px; line-height: 1.17; }
-  .t-h2 { font-size: 32px; line-height: 1.25; }
-  .t-h3 { font-size: 22px; line-height: 1.45; }
-  .t-body { font-size: 18px; line-height: 1.78; }
+  .t-display { font-size: 42px; line-height: 1.26; }
+  .t-h2 { font-size: 30px; line-height: 1.36; }
+  .t-h3 { font-size: 20px; line-height: 1.5; }
+  .t-body { font-size: 17px; line-height: 1.85; }
 }
 
 /* Layout ----------------------------------------------------------- */
