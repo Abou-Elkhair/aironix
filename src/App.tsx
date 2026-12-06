@@ -3,7 +3,8 @@ import { usePath } from './router';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
-import { ProductPage } from './pages/ProductPage';
+import { FamilyPage } from './pages/FamilyPage';
+import { familyBySlug } from './site/products';
 import { SpecsPage } from './pages/SpecsPage';
 import { Link, type Lang } from './components/ui';
 
@@ -70,9 +71,11 @@ export default function App() {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.origin + path);
   }, [path, lang]);
 
+  const family = path.startsWith('/products/') ? familyBySlug(path.replace('/products/', '')) : undefined;
+
   let page;
   if (path === '/specifications') page = <SpecsPage lang={lang} />;
-  else if (path === '/products/rectangular-duct') page = <ProductPage lang={lang} />;
+  else if (family) page = <FamilyPage family={family} lang={lang} />;
   else if (path === '/') page = <HomePage lang={lang} />;
   else
     page = (
