@@ -45,8 +45,14 @@ export function ProductPage({ lang }: { lang: Lang }) {
                 </Link>
               </div>
             </div>
-            <div className="rounded border border-line bg-paper p-6">
-              <DuctSection />
+            <div className="rounded border border-line bg-white p-2">
+              {wide ? (
+                <Suspense fallback={<ProductArt kind="rect" className="w-full" />}>
+                  <Duct3D lang={lang} />
+                </Suspense>
+              ) : (
+                <ProductArt kind="rect" className="w-full" />
+              )}
             </div>
           </div>
 

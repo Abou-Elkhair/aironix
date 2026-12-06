@@ -48,7 +48,7 @@ export function SpecsPage({ lang }: { lang: Lang }) {
           <div className="container-x">
             <Reveal>
               <div className="grid gap-4 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-8">
-                <ProductArt kind={ART[b.id] || 'rect'} className="h-20 w-32 shrink-0" />
+                <ProductArt kind={ART[b.id] || 'rect'} className="h-28 w-44 shrink-0" />
                 <h2 className="t-h2 max-w-[34ch] text-[24px] md:text-[28px]">{T(b.title, lang)}</h2>
                 <p className="t-cap text-[13px]">{T(b.source, lang)}</p>
               </div>

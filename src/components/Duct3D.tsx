@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ProductArt } from './ProductArt';
 
 type Label = { key: string; text: string; pos: [number, number, number] };
 
@@ -6,10 +7,11 @@ type Label = { key: string; text: string; pos: [number, number, number] };
  * Interactive rectangular duct. Three.js is imported only when this mounts and only
  * on screens wide enough for it, so the rest of the site never pays for it.
  */
-export default function Duct3D({ onFail }: { onFail?: () => void }) {
+export default function Duct3D({ onFail, lang = 'ar' }: { onFail?: () => void; lang?: 'ar' | 'en' }) {
   const host = useRef<HTMLDivElement | null>(null);
   const [labels, setLabels] = useState<{ key: string; text: string; x: number; y: number }[]>([]);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let disposed = false;
@@ -17,13 +19,14 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
     let cleanup = () => {};
 
     (async () => {
+      try {
       const THREE: any = await import('three');
       if (disposed || !host.current) return;
 
       const el = host.current;
-      const W = 1.2;
-      const H = 0.8;
-      const L = 2.4;
+      const W = 0.95;
+      const H = 0.72;
+      const L = 2.7;
       const T = 0.022;
 
       let renderer: any;
@@ -65,11 +68,20 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
       fill.position.set(-4, 2.4, -3);
       scene.add(fill);
 
-      const steel = new THREE.MeshStandardMaterial({ color: 0xc6d0d4, metalness: 0.42, roughness: 0.38 });
-      const steelDark = new THREE.MeshStandardMaterial({ color: 0x93a0a6, metalness: 0.5, roughness: 0.42 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0x9eacb3, metalness: 0.55, roughness: 0.34 });
+      const steelDark = new THREE.MeshStandardMaterial({ color: 0x7d8b92, metalness: 0.6, roughness: 0.4 });
       const boltMat = new THREE.MeshStandardMaterial({ color: 0x6a757a, metalness: 0.7, roughness: 0.35 });
       const accent = new THREE.MeshStandardMaterial({ color: 0xe36a1e, metalness: 0.3, roughness: 0.45 });
 
+      try {
+        const { RoomEnvironment }: any = await import('three/examples/jsm/environments/RoomEnvironment.js');
+        const pm = new THREE.PMREMGenerator(renderer);
+        scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.45;
+        pm.dispose();
+      } catch {
+        /* lighting still works without the environment map */
+      }
       const duct = new THREE.Group();
       const box = (w: number, h: number, d: number, mat: any, x: number, y: number, z: number) => {
         const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -85,6 +97,13 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
       box(L, T, W, steel, 0, -H / 2, 0); // bottom
       box(L, H, T, steel, 0, 0, W / 2); // near side
       box(L, H, T, steel, 0, 0, -W / 2); // far side
+
+      // dark lining so the open ends read as the inside of a duct
+      const lining = new THREE.Mesh(
+        new THREE.BoxGeometry(L - 0.01, H - 2 * T, W - 2 * T),
+        new THREE.MeshStandardMaterial({ color: 0x3d484e, metalness: 0.2, roughness: 0.8, side: THREE.BackSide })
+      );
+      duct.add(lining);
 
       // longitudinal seam along the top
       box(L - 0.06, 0.004, 0.012, steelDark, 0, H / 2 + T / 2, W * 0.32);
@@ -115,10 +134,7 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
       };
       flangeAt(-L / 2 + 0.025);
       flangeAt(L / 2 - 0.025);
-
-      // a single accent: damper quadrant on the near face, small and orange
-      const q = box(0.02, 0.09, 0.09, accent, L / 2 - 0.2, H / 2 - 0.18, W / 2 + 0.012);
-      q.castShadow = true;
+      flangeAt(0.001);
 
       duct.position.y = 0.42;
       scene.add(duct);
@@ -159,10 +175,13 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
       };
       apply();
 
+      let dirty = true;
+      let settle = true;
       const resize = () => {
         const w = el.clientWidth || 1;
         const h = el.clientHeight || 1;
         renderer.setSize(w, h, false);
+        dirty = true;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
@@ -202,10 +221,10 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
 
       // dimension anchors in duct space
       const anchors: Label[] = [
-        { key: 'L', text: 'L  1150 mm', pos: [0, -0.42 - 0.12, W / 2 + 0.05] },
-        { key: 'W', text: 'W  1250 mm', pos: [L / 2 + 0.1, -0.42 - 0.06, 0] },
-        { key: 'H', text: 'H  400 mm', pos: [-L / 2 - 0.12, 0.02, W / 2] },
-        { key: 'g', text: '0.7 mm · 24 ga', pos: [0.15, H / 2 + 0.16, W / 2] },
+        { key: 'L', text: lang === 'ar' ? 'L · 1150 mm' : 'L · 1150 mm', pos: [0, -H / 2 - 0.12, W / 2 + 0.05] },
+        { key: 'W', text: lang === 'ar' ? 'W · حسب الطلب' : 'W · to order', pos: [L / 2 + 0.1, -H / 2 - 0.06, 0] },
+        { key: 'H', text: lang === 'ar' ? 'H · حسب الطلب' : 'H · to order', pos: [-L / 2 - 0.12, 0.02, W / 2] },
+        { key: 'g', text: lang === 'ar' ? '0.7 – 1.2 mm · 24 – 18 ga' : '0.7 – 1.2 mm · 24 – 18 ga', pos: [0.15, H / 2 + 0.16, W / 2] },
       ];
       const v = new THREE.Vector3();
       const project = () => {
@@ -222,6 +241,16 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
       let last = 0;
       const tick = (t: number) => {
         raf = requestAnimationFrame(tick);
+        const moving = Math.abs(target.az - cam.az) + Math.abs(target.el - cam.el) + Math.abs(target.r - cam.r) > 0.0005;
+        if (!moving && !dirty) {
+          if (settle) {
+            settle = false;
+            project();
+          }
+          return; // idle: no GPU work
+        }
+        settle = true;
+        dirty = false;
         cam.az += (target.az - cam.az) * 0.14;
         cam.el += (target.el - cam.el) * 0.14;
         cam.r += (target.r - cam.r) * 0.14;
@@ -253,6 +282,11 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
         renderer.dispose();
         if (cv.parentNode) cv.parentNode.removeChild(cv);
       };
+      } catch (err) {
+        console.error('[Duct3D]', err);
+        setFailed(true);
+        onFail?.();
+      }
     })();
 
     return () => {
@@ -261,6 +295,8 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  if (failed) return <ProductArt kind="rect" className="w-full" />;
 
   return (
     <div className="relative">
@@ -274,7 +310,7 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
           {labels.map((l) => (
             <span
               key={l.key}
-              className="tnum absolute -translate-x-1/2 -translate-y-1/2 rounded-sm border border-line bg-white/90 px-1.5 py-0.5 text-[11px] leading-4 text-ink"
+              dir="ltr" className="tnum absolute whitespace-nowrap -translate-x-1/2 -translate-y-1/2 rounded-sm border border-line bg-white/90 px-1.5 py-0.5 text-[11px] leading-4 text-ink"
               style={{ left: l.x, top: l.y }}
             >
               {l.text}
@@ -283,7 +319,7 @@ export default function Duct3D({ onFail }: { onFail?: () => void }) {
         </div>
       )}
       <p className="t-cap mt-2 text-[12px]">
-        اسحب للدوران · عجلة الماوس للتقريب · Drag to orbit, scroll to zoom
+        {lang === 'ar' ? 'اسحب للدوران · عجلة الماوس للتقريب' : 'Drag to orbit, scroll to zoom'}
       </p>
     </div>
   );

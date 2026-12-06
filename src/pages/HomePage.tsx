@@ -59,7 +59,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 href={p.href}
                 className="group border-b border-line p-6 transition-colors hover:bg-paper md:border-b-0 md:border-e md:last:border-e-0"
               >
-                <ProductArt kind={p.glyph} className="h-24 w-full" />
+                <ProductArt kind={p.glyph} className="h-40 w-full" />
                 <p className="mt-5 text-[16px] font-semibold leading-6 text-ink group-hover:text-brand">
                   {T(p.name, lang)}
                 </p>
