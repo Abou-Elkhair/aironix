@@ -8,9 +8,8 @@ export function SiteHeader({ lang, onToggleLang }: { lang: Lang; onToggleLang: (
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="flex shrink-0 items-baseline gap-2" ariaLabel="AIRONIX">
-          <span className="text-[19px] font-bold tracking-[0.2em] text-ink">AIRONIX</span>
-          <span className="t-cap hidden text-[12px] sm:inline">{ar ? 'لتكنولوجيا الهواء' : 'for Air Technology'}</span>
+        <Link href="/" className="flex shrink-0 items-center" ariaLabel="AIRONIX">
+          <img src="/brand/aironix-mark.webp" alt="AIRONIX" className="h-8 w-auto md:h-9" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label={ar ? 'التنقل الرئيسي' : 'Main navigation'}>

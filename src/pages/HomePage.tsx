@@ -4,6 +4,7 @@ import { COZY } from '../site/cozy.js';
 import { PROJECTS } from '../site/projects';
 import { CONSULTANTS, CLIENTS, logoUrl } from '../site/partners';
 import { ProductArt, type ArtKind } from '../components/ProductArt';
+import { CountUp, Marquee } from '../components/motion';
 import { Link, Reveal, T, type Lang } from '../components/ui';
 
 const FAMILIES: { slug: string; art: ArtKind; name: { ar: string; en: string }; spec: { ar: string; en: string } }[] = [
@@ -20,9 +21,7 @@ const FAMILIES: { slug: string; art: ArtKind; name: { ar: string; en: string }; 
 export function HomePage({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
   const c = COZY;
-  const featured = PROJECTS.filter((p) => p.contractors.length > 0 && p.consultants.length > 0).slice(0, 8);
-  const consultants = CONSULTANTS.slice(0, 12);
-  const clients = CLIENTS.slice(0, 12);
+  const featured = PROJECTS.filter((p) => p.contractors.length > 0 && p.consultants.length > 0).slice(0, 7);
 
   return (
     <>
@@ -30,158 +29,160 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-          style={{ background: 'radial-gradient(60% 100% at 50% 0%, #F6E7CE 0%, rgba(251,246,236,0) 70%)' }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[460px]"
+          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(251,250,247,0) 72%)' }}
         />
-        <div className="container-x relative grid gap-10 pb-12 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:gap-14">
+        <div className="container-x relative grid gap-10 pb-14 pt-12 md:pb-20 md:pt-16 lg:grid-cols-[1.04fr_1fr] lg:items-center lg:gap-16">
           <div>
             <p className="pill bg-brand-soft text-brand-dark">{T(c.hero.kicker, lang)}</p>
             <h1 className="t-display mt-5 max-w-[24ch]">{T(c.hero.title, lang)}</h1>
             <p className="t-body mt-6 max-w-[50ch] text-muted">{T(c.hero.sub, lang)}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/#rfq" className="btn btn-primary">
                 {T(c.hero.cta1, lang)}
               </Link>
-              <Link href="/#projects" className="btn btn-ghost">
+              <Link href="/#projects" className="link-underline text-[15px] font-medium text-ink">
                 {T(c.hero.cta2, lang)}
               </Link>
             </div>
-            <p className="t-cap mt-7 max-w-[46ch]">{T(c.hero.note, lang)}</p>
+            <p className="t-cap mt-8 max-w-[46ch]">{T(c.hero.note, lang)}</p>
           </div>
 
           <div className="relative">
-            <div className="card-soft overflow-hidden p-3 md:p-4">
-              <div
-                className="relative overflow-hidden rounded-2xl"
-                style={{ background: 'linear-gradient(160deg,#F8EDD9 0%,#EFE1C8 100%)' }}
-              >
-                <ProductArt kind="rect" className="aspect-[3/2] w-full" />
-              </div>
-              <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3">
-                <span className="pill bg-accent-soft text-accent">{T(c.hero.badge, lang)}</span>
-                <span className="t-cap text-[12px]">{ar ? 'تصنيع في التجمع الخامس' : 'Fabricated in Fifth Settlement'}</span>
-              </div>
+            <div className="float-slow">
+              <ProductArt kind="rect" className="aspect-[3/2] w-full drop-shadow-[0_26px_40px_rgba(12,59,58,0.16)]" />
+            </div>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <span className="pill bg-blush text-accent">{T(c.hero.badge, lang)}</span>
+              <span className="t-cap text-[12px]">{ar ? 'تصنيع في التجمع الخامس' : 'Fabricated in Fifth Settlement'}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Proof of volume */}
-      <section id="proof" className="pb-4">
+      {/* Proof of volume — deep block */}
+      <section id="proof" className="bg-deep py-14 text-white md:py-20">
         <div className="container-x">
           <Reveal>
-            <div className="card-soft px-6 py-8 md:px-10 md:py-10">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="t-kicker">{T(c.proof.kicker, lang)}</p>
-                  <h2 className="t-h2 mt-3 max-w-[30ch] text-[24px] md:text-[30px]">{T(c.proof.title, lang)}</h2>
-                </div>
-                <p className="t-cap max-w-[34ch] text-[13px]">{T(c.proof.sub, lang)}</p>
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-end">
+              <div>
+                <p className="text-[13px] font-medium tracking-wide text-brand-soft">{T(c.proof.kicker, lang)}</p>
+                <h2 className="t-h2 mt-3 max-w-[22ch] text-white">{T(c.proof.title, lang)}</h2>
               </div>
-              <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-                {c.proof.stats.map((s: any) => (
-                  <div key={s.n} className="rounded-2xl bg-cream p-5">
-                    <dt className="tnum text-[40px] font-semibold leading-none text-brand md:text-[52px]">{s.n}</dt>
-                    <dd className="mt-2 text-[14px] leading-6 text-ink">{T(s, lang)}</dd>
-                    <dd className="t-cap mt-1 text-[12px]" dir={ar ? 'rtl' : 'ltr'}>{T(s.src, lang)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="t-cap mt-6 text-[12px]">{T(c.proof.note, lang)}</p>
+              <p className="max-w-[46ch] text-[14px] leading-7 text-white/70">{T(c.proof.sub, lang)}</p>
             </div>
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+              {c.proof.stats.map((s: any) => (
+                <div key={s.n} className="border-t border-white/20 pt-4">
+                  <dt className="tnum text-[46px] font-semibold leading-none text-white md:text-[62px]">
+                    <CountUp to={Number(s.n)} />
+                  </dt>
+                  <dd className="mt-3 text-[14px] leading-6 text-white/85">{T(s, lang)}</dd>
+                  <dd className="mt-1 text-[12px] text-white/45">{T(s.src, lang)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 text-[12px] text-white/45">{T(c.proof.note, lang)}</p>
           </Reveal>
         </div>
       </section>
 
-      {/* Project wall */}
-      <section id="projects" className="section">
+      {/* Projects — editorial list */}
+      <section id="projects" className="py-16 md:py-24">
         <div className="container-x">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="t-kicker">{T(c.projects.kicker, lang)}</p>
                 <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.projects.title, lang)}</h2>
-                <p className="t-body mt-4 max-w-[54ch] text-muted">{T(c.projects.sub, lang)}</p>
               </div>
               <Link href="/projects" className="btn btn-ghost btn-sm">
                 {T(c.projects.more, lang)}
               </Link>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          <ul className="mt-8 border-t border-line">
             {featured.map((p) => (
-              <Reveal key={p.n}>
-                <article className="card-soft card-soft-hover flex h-full flex-col p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[16px] font-semibold leading-7 text-ink">{T(p.name, lang)}</h3>
-                    <span className="tnum pill shrink-0 bg-cream text-[12px] text-muted">{String(p.n).padStart(2, '0')}</span>
-                  </div>
-                  {p.place && <p className="t-cap mt-2 text-[13px]">{T(p.place, lang)}</p>}
-                  <dl className="mt-auto space-y-1 pt-4">
-                    <div>
-                      <dt className="t-cap text-[11px] uppercase tracking-wide">{T(c.projects.contractor, lang)}</dt>
-                      <dd className="text-[13px] leading-6 text-ink" dir="ltr">{p.contractors.join(' · ')}</dd>
-                    </div>
-                    <div>
-                      <dt className="t-cap text-[11px] uppercase tracking-wide">{T(c.projects.consultant, lang)}</dt>
-                      <dd className="text-[13px] leading-6 text-ink" dir="ltr">{p.consultants.join(' · ')}</dd>
-                    </div>
-                  </dl>
-                </article>
-              </Reveal>
+              <li key={p.n} className="group border-b border-line">
+                <Link href="/projects" className="grid grid-cols-[auto_1fr] items-baseline gap-4 py-5 md:grid-cols-[64px_1.4fr_1fr_1fr] md:gap-8 md:py-6">
+                  <span className="tnum text-[13px] font-semibold text-muted transition-colors group-hover:text-accent">
+                    {String(p.n).padStart(2, '0')}
+                  </span>
+                  <span className="text-[17px] font-semibold leading-8 text-ink transition-transform duration-300 group-hover:-translate-x-1 md:text-[19px]">
+                    {T(p.name, lang)}
+                  </span>
+                  <span className="col-span-2 flex flex-wrap gap-x-2 text-[13px] leading-6 text-muted md:col-span-1 md:block">
+                    <span className="text-[11px] uppercase tracking-wide text-muted/70">{T(c.projects.contractor, lang)}: </span>
+                    <span dir="ltr">{p.contractors.join(' · ')}</span>
+                  </span>
+                  <span className="col-span-2 flex flex-wrap gap-x-2 text-[13px] leading-6 text-muted md:col-span-1 md:block">
+                    <span className="text-[11px] uppercase tracking-wide text-muted/70">{T(c.projects.consultant, lang)}: </span>
+                    <span dir="ltr">{p.consultants.join(' · ')}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Logo marquee */}
+      <section className="bg-paper py-12 md:py-16">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="t-kicker">{T(c.logos.kicker, lang)}</p>
+              <h2 className="t-h3 mt-2 max-w-[32ch]">{T(c.logos.title, lang)}</h2>
+            </div>
+            <p className="t-cap max-w-[36ch] text-[12px]">{T(c.logos.sub, lang)}</p>
+          </div>
+        </div>
+        <div className="mt-6">
+          <Marquee speed={52}>
+            {CONSULTANTS.map((p) => (
+              <span key={p.id} className="grayscale-logos flex h-16 w-[132px] shrink-0 items-center justify-center rounded-xl bg-white px-3">
+                <img src={logoUrl(p)} alt={p.name} className="max-h-9 w-auto max-w-full object-contain" loading="lazy" />
+              </span>
+            ))}
+          </Marquee>
+          <div className="mt-3">
+            <Marquee speed={60} reverse>
+              {CLIENTS.map((p) => (
+                <span key={p.id} className="grayscale-logos flex h-16 w-[132px] shrink-0 items-center justify-center rounded-xl bg-white px-3">
+                  <img src={logoUrl(p)} alt={p.name} className="max-h-9 w-auto max-w-full object-contain" loading="lazy" />
+                </span>
+              ))}
+            </Marquee>
           </div>
         </div>
       </section>
 
-      {/* Logo strip */}
-      <section className="pb-4">
-        <div className="container-x">
-          <Reveal>
-            <div className="rounded-[24px] bg-paper px-5 py-8 md:px-10">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="t-kicker">{T(c.logos.kicker, lang)}</p>
-                  <h2 className="t-h3 mt-2 max-w-[30ch]">{T(c.logos.title, lang)}</h2>
-                </div>
-                <p className="t-cap max-w-[38ch] text-[12px]">{T(c.logos.sub, lang)}</p>
-              </div>
-              <p className="t-cap mt-6 text-[12px] font-semibold text-ink">{T(c.logos.consultants, lang)}</p>
-              <ul className="grayscale-logos mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
-                {consultants.map((p) => (
-                  <li key={p.id} className="flex h-[68px] items-center justify-center rounded-xl bg-white p-2">
-                    <img src={logoUrl(p)} alt={p.name} className="max-h-10 w-auto max-w-full object-contain" loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-              <p className="t-cap mt-6 text-[12px] font-semibold text-ink">{T(c.logos.clients, lang)}</p>
-              <ul className="grayscale-logos mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
-                {clients.map((p) => (
-                  <li key={p.id} className="flex h-[68px] items-center justify-center rounded-xl bg-white p-2">
-                    <img src={logoUrl(p)} alt={p.name} className="max-h-10 w-auto max-w-full object-contain" loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Products */}
-      <section id="products" className="section">
+      {/* Products — bento */}
+      <section id="products" className="py-16 md:py-24">
         <div className="container-x">
           <Reveal>
             <p className="t-kicker">{T(c.products.kicker, lang)}</p>
             <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.products.title, lang)}</h2>
             <p className="t-body mt-4 max-w-[54ch] text-muted">{T(c.products.sub, lang)}</p>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {FAMILIES.map((f) => (
-              <Reveal key={f.slug}>
-                <Link href={f.slug} className="card-soft card-soft-hover flex h-full flex-col p-3">
-                  <ProductArt kind={f.art} className="h-32 w-full rounded-xl md:h-40" />
-                  <p className="mt-3 px-1 text-[15px] font-semibold leading-6 text-ink">{T(f.name, lang)}</p>
-                  <p className="t-cap px-1 pb-1 pt-1 text-[12px]">{T(f.spec, lang)}</p>
+          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {FAMILIES.map((f, i) => (
+              <Reveal key={f.slug} className={i === 0 ? 'col-span-2 md:col-span-2 md:row-span-2' : ''}>
+                <Link
+                  href={f.slug}
+                  className={`group flex h-full flex-col justify-between rounded-2xl p-4 transition-colors duration-300 md:p-5 ${
+                    i === 0 ? 'bg-brand-soft/70' : 'bg-white ring-1 ring-line hover:bg-paper'
+                  }`}
+                >
+                  <ProductArt
+                    kind={f.art}
+                    className={`w-full transition-transform duration-500 group-hover:-translate-y-1 ${i === 0 ? 'aspect-[4/3] md:aspect-[16/10] max-h-[320px]' : 'aspect-[4/3]'}`}
+                  />
+                  <div className="mt-3">
+                    <p className="text-[15px] font-semibold leading-6 text-ink">{T(f.name, lang)}</p>
+                    <p className="mt-1 text-[12px] leading-5 text-muted">{T(f.spec, lang)}</p>
+                  </div>
                 </Link>
               </Reveal>
             ))}
@@ -189,17 +190,17 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Real photos */}
-      <section className="pb-4">
+      {/* Photos — blush block */}
+      <section className="bg-blush/70 py-16 md:py-24">
         <div className="container-x">
           <Reveal>
-            <p className="t-kicker">{T(c.photos.kicker, lang)}</p>
+            <p className="t-kicker text-accent">{T(c.photos.kicker, lang)}</p>
             <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.photos.title, lang)}</h2>
             <p className="t-body mt-4 max-w-[58ch] text-muted">{T(c.photos.sub, lang)}</p>
           </Reveal>
-          <div className="mt-8 grid gap-4">
+          <div className="mt-9 grid gap-4">
             <Reveal>
-              <figure className="card-soft overflow-hidden p-2">
+              <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)]">
                 <img
                   src="/site/photo_03_rectangular_duct_plant_room.webp"
                   alt={ar ? 'مجاري مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room'}
@@ -207,14 +208,14 @@ export function HomePage({ lang }: { lang: Lang }) {
                   style={{ aspectRatio: '1686 / 460' }}
                   loading="lazy"
                 />
-                <figcaption className="t-cap px-2 pb-1 pt-3 text-[12px]">
-                  {ar ? 'مجاري مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room'}
+                <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                  {ar ? 'مجاري مستطيلة مركَّبة في غرفة ماكينات — من ملف الشركة' : 'Rectangular ductwork in a plant room — from the company profile'}
                 </figcaption>
               </figure>
             </Reveal>
             <div className="grid items-start gap-4 md:grid-cols-2">
               <Reveal>
-                <figure className="card-soft overflow-hidden p-2">
+                <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:-rotate-[0.6deg]">
                   <img
                     src="/site/photo_01_installed_spiral_duct_run.webp"
                     alt={ar ? 'مسار مجاري حلزونية على سقف غرفة الماكينات' : 'Spiral duct run on a plant-room ceiling'}
@@ -222,13 +223,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                     style={{ aspectRatio: '820 / 292' }}
                     loading="lazy"
                   />
-                  <figcaption className="t-cap px-2 pb-1 pt-3 text-[12px]">
-                    {ar ? 'مسار مجاري حلزونية على سقف غرفة الماكينات' : 'Spiral duct run on a plant-room ceiling'}
+                  <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                    {ar ? 'مسار حلزوني على سقف غرفة الماكينات' : 'Spiral run on a plant-room ceiling'}
                   </figcaption>
                 </figure>
               </Reveal>
               <Reveal>
-                <figure className="card-soft overflow-hidden p-2">
+                <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:rotate-[0.6deg]">
                   <img
                     src="/site/photo_02_installed_spiral_duct_plant_room.webp"
                     alt={ar ? 'مجاري حلزونية مركَّبة في غرفة ماكينات' : 'Installed spiral duct run in a plant room'}
@@ -236,8 +237,8 @@ export function HomePage({ lang }: { lang: Lang }) {
                     style={{ aspectRatio: '820 / 292' }}
                     loading="lazy"
                   />
-                  <figcaption className="t-cap px-2 pb-1 pt-3 text-[12px]">
-                    {ar ? 'مجاري حلزونية مركَّبة في غرفة ماكينات — مروحة ووصلة' : 'Installed spiral duct run in a plant room'}
+                  <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                    {ar ? 'مجاري حلزونية مركَّبة — مروحة ووصلة' : 'Installed spiral run — fan and connector'}
                   </figcaption>
                 </figure>
               </Reveal>
@@ -246,21 +247,21 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section">
+      {/* Process — sage block */}
+      <section className="bg-paper py-16 md:py-24">
         <div className="container-x">
           <Reveal>
             <p className="t-kicker">{T(c.process.kicker, lang)}</p>
             <h2 className="t-h2 mt-3 max-w-[28ch]">{T(c.process.title, lang)}</h2>
             <p className="t-body mt-4 max-w-[56ch] text-muted">{T(c.process.sub, lang)}</p>
           </Reveal>
-          <ol className="mt-10 grid gap-4 md:grid-cols-4">
-            {HOME.process.steps.map((s: any) => (
+          <ol className="mt-10 grid gap-6 md:grid-cols-4 md:gap-4">
+            {HOME.process.steps.map((s: any, i: number) => (
               <Reveal key={s.no}>
-                <li className="card-soft flex h-full flex-col p-5">
-                  <span className="tnum pill w-fit bg-accent-soft text-[12px] font-semibold text-accent">{s.no}</span>
+                <li className={`h-full ${i % 2 ? 'md:pt-10' : ''}`}>
+                  <span className="tnum text-[34px] font-semibold leading-none text-accent/80">{s.no}</span>
                   <h3 className="mt-3 text-[16px] font-semibold text-ink">{T(s.name, lang)}</h3>
-                  <p className="t-cap mt-2 text-[13px] leading-6">{T(s.body, lang)}</p>
+                  <p className="mt-2 text-[13px] leading-6 text-muted">{T(s.body, lang)}</p>
                 </li>
               </Reveal>
             ))}
@@ -268,39 +269,37 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Quote */}
-      <section id="rfq" className="pb-16 md:pb-24">
-        <div className="container-x">
-          <div className="card-soft grid gap-10 p-6 md:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-            <div>
-              <p className="t-kicker">{T(HOME.quote.kicker, lang)}</p>
-              <h2 className="t-h2 mt-3 max-w-[22ch]">{T(c.closing.title, lang)}</h2>
-              <p className="t-body mt-4 max-w-[42ch] text-muted">{T(c.closing.sub, lang)}</p>
-              <dl className="mt-8">
-                <div className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                  <dt className="t-cap">{ar ? 'الهاتف' : 'Phone'}</dt>
-                  <dd>
-                    <a href={CONTACT.phoneHref} className="link-line tnum inline-block text-[16px] text-ink" dir="ltr">
-                      {CONTACT.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                  <dt className="t-cap">{ar ? 'الإيميل' : 'Email'}</dt>
-                  <dd>
-                    <a href={`mailto:${CONTACT.email}`} className="link-line text-[16px] text-ink" dir="ltr">
-                      {CONTACT.email}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                  <dt className="t-cap">{ar ? 'العنوان' : 'Address'}</dt>
-                  <dd className="max-w-[32ch] text-end text-[14px] leading-6 text-muted">{T(CONTACT.address, lang)}</dd>
-                </div>
-              </dl>
-            </div>
-            <QuoteForm lang={lang} />
+      {/* Quote — deep block */}
+      <section id="rfq" className="bg-deep py-16 text-white md:py-24">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-[13px] font-medium text-brand-soft">{T(HOME.quote.kicker, lang)}</p>
+            <h2 className="t-h2 mt-3 max-w-[22ch] text-white">{T(c.closing.title, lang)}</h2>
+            <p className="mt-4 max-w-[42ch] text-[15px] leading-7 text-white/70">{T(c.closing.sub, lang)}</p>
+            <dl className="mt-8">
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'الهاتف' : 'Phone'}</dt>
+                <dd>
+                  <a href={CONTACT.phoneHref} className="tnum text-[16px] text-white" dir="ltr">
+                    {CONTACT.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'الإيميل' : 'Email'}</dt>
+                <dd>
+                  <a href={`mailto:${CONTACT.email}`} className="text-[16px] text-white" dir="ltr">
+                    {CONTACT.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'العنوان' : 'Address'}</dt>
+                <dd className="max-w-[32ch] text-end text-[13px] leading-6 text-white/80">{T(CONTACT.address, lang)}</dd>
+              </div>
+            </dl>
           </div>
+          <QuoteForm lang={lang} />
         </div>
       </section>
     </>
@@ -330,37 +329,37 @@ function QuoteForm({ lang }: { lang: Lang }) {
   };
 
   const field =
-    'w-full rounded-xl border border-line bg-cream px-4 py-3 text-[15px] outline-none transition-colors focus:border-brand focus:bg-white';
+    'w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/70 focus:bg-white/15';
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl bg-cream p-5 md:p-7">
+    <form onSubmit={onSubmit} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/15 md:p-7">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="t-cap mb-2 block text-[13px]">{T(f.name, lang)}</span>
+          <span className="mb-2 block text-[12px] text-white/60">{T(f.name, lang)}</span>
           <input className={field} value={form.name} onChange={set('name')} required autoComplete="name" />
         </label>
         <label className="block">
-          <span className="t-cap mb-2 block text-[13px]">{T(f.company, lang)}</span>
+          <span className="mb-2 block text-[12px] text-white/60">{T(f.company, lang)}</span>
           <input className={field} value={form.company} onChange={set('company')} autoComplete="organization" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-cap mb-2 block text-[13px]">{T(f.phone, lang)}</span>
+          <span className="mb-2 block text-[12px] text-white/60">{T(f.phone, lang)}</span>
           <input className={field} value={form.phone} onChange={set('phone')} required inputMode="tel" autoComplete="tel" dir="ltr" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-cap mb-2 block text-[13px]">{T(f.note, lang)}</span>
-          <textarea className={`${field} min-h-[112px] resize-y`} value={form.note} onChange={set('note')} />
+          <span className="mb-2 block text-[12px] text-white/60">{T(f.note, lang)}</span>
+          <textarea className={`${field} min-h-[104px] resize-y`} value={form.note} onChange={set('note')} />
         </label>
       </div>
-      <button type="submit" className="btn btn-primary mt-6 w-full sm:w-auto">
+      <button type="submit" className="btn mt-6 w-full bg-accent text-white hover:bg-[#b9502a] sm:w-auto">
         {T(HOME.quote.submit, lang)}
       </button>
-      <p className="t-cap mt-3 text-[13px]" role="status">
+      <p className="mt-3 text-[12px] text-white/60" role="status">
         {sent ? T(HOME.quote.thanks, lang) : ''}
       </p>
-      <p className="t-cap mt-2 text-[13px]">
+      <p className="mt-2 text-[12px] text-white/60">
         {ar ? 'أو ' : 'Or '}
-        <a href={`mailto:${CONTACT.email}`} className="link-line">
+        <a href={`mailto:${CONTACT.email}`} className="text-white underline underline-offset-4">
           {T(HOME.quote.mailAlt, lang)}
         </a>
       </p>

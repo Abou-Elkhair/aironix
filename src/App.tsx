@@ -4,6 +4,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
 import { FamilyPage } from './pages/FamilyPage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { familyBySlug } from './site/products';
 import { SpecsPage } from './pages/SpecsPage';
 import { Link, type Lang } from './components/ui';
@@ -75,6 +76,7 @@ export default function App() {
 
   let page;
   if (path === '/specifications') page = <SpecsPage lang={lang} />;
+  else if (path === '/projects') page = <ProjectsPage lang={lang} />;
   else if (family) page = <FamilyPage family={family} lang={lang} />;
   else if (path === '/') page = <HomePage lang={lang} />;
   else
