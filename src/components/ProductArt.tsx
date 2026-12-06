@@ -10,10 +10,10 @@ export function ProductArt({ kind, className = '' }: { kind: ArtKind; className?
       src={`/art/${kind}.webp`}
       alt=""
       aria-hidden="true"
-      loading="lazy"
+      loading="eager"
       decoding="async"
       className={`${className} object-contain`}
-      style={{ background: '#FAF7F0' }}
+      style={{ background: 'transparent' }}
     />
   );
 }

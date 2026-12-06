@@ -90,7 +90,7 @@ export default function App() {
     );
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-cream">
       <SiteHeader lang={lang} onToggleLang={() => setLang((l) => (l === 'ar' ? 'en' : 'ar'))} />
       <main className="flex-1">{page}</main>
       <SiteFooter lang={lang} />

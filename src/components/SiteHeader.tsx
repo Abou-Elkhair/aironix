@@ -6,7 +6,7 @@ export function SiteHeader({ lang, onToggleLang }: { lang: Lang; onToggleLang: (
   const [open, setOpen] = useState(false);
   const ar = lang === 'ar';
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-baseline gap-2" ariaLabel="AIRONIX">
           <span className="text-[19px] font-bold tracking-[0.2em] text-ink">AIRONIX</span>
