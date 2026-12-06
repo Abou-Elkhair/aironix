@@ -4,7 +4,12 @@ import { navigateTo } from '../router';
 export type Bi = { ar: string; en: string };
 export type Lang = 'ar' | 'en';
 
-export const T = (b: any, lang: Lang): string => (b && b[lang] ? b[lang] : '');
+// Arabic keeps a right-to-left context, so a range like "8–13" would render as "13–8".
+// Isolating numeric ranges keeps them left-to-right inside Arabic sentences.
+const LRI = '\u2066';
+const PDI = '\u2069';
+const isoNums = (s: string) => s.replace(/(\d+(?:[–—\-]\d+)+)/g, `${LRI}$1${PDI}`);
+export const T = (b: any, lang: Lang): string => isoNums(b && b[lang] ? b[lang] : '');
 
 export function Link({
   href,

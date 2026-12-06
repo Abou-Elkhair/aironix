@@ -2,7 +2,7 @@
 /** One model set for the interactive viewer and the rendered stills. */
 export type PartKind = 'rect' | 'stainless' | 'black' | 'kitchen' | 'spiral' | 'longitudinal' | 'taper' | 'vcd' | 'flexible';
 
-export const BG = 0xfaf7f0;
+export const BG = 0xedf2ef;
 
 function spangle(THREE: any) {
   const c = document.createElement('canvas');
@@ -41,7 +41,7 @@ export function makeMaterials(THREE: any) {
     steelFlange: new THREE.MeshStandardMaterial({ color: 0xaab6bc, roughness: 0.32, metalness: 0.8 }),
     black: new THREE.MeshStandardMaterial({ color: 0x4a545a, roughness: 0.58, metalness: 0.45 }),
     blackFlange: new THREE.MeshStandardMaterial({ color: 0x353d42, roughness: 0.5, metalness: 0.5 }),
-    fabric: new THREE.MeshStandardMaterial({ color: 0xded4b8, roughness: 0.95, metalness: 0 }),
+    fabric: new THREE.MeshStandardMaterial({ color: 0xdcdad2, roughness: 0.95, metalness: 0 }),
     orange: new THREE.MeshStandardMaterial({ color: 0xe8681c, roughness: 0.42, metalness: 0.2 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x0e1316, roughness: 1, metalness: 0, side: THREE.BackSide }),
     bolt: new THREE.MeshStandardMaterial({ color: 0x6d7a80, roughness: 0.35, metalness: 0.85 }),
@@ -292,7 +292,7 @@ export function buildPart(THREE: any, kind: PartKind) {
 export function buildStudio(THREE: any, scene: any, renderer: any, size = 2048) {
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 7, 15);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe7e1d4, 0.9));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdbe4df, 0.9));
   const key = new THREE.DirectionalLight(0xfff8ee, 2.4);
   key.position.set(-2.6, 5.2, 1.4);
   key.castShadow = true;
@@ -312,7 +312,7 @@ export function buildStudio(THREE: any, scene: any, renderer: any, size = 2048) 
   const rim = new THREE.DirectionalLight(0xffffff, 0.5);
   rim.position.set(2, 3, -4);
   scene.add(rim);
-  const grid = new THREE.GridHelper(40, 80, 0xd8d2c4, 0xe3ded1);
+  const grid = new THREE.GridHelper(40, 80, 0xc9d4cf, 0xd9e2dd);
   scene.add(grid);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.3 }));
   floor.rotation.x = -Math.PI / 2;

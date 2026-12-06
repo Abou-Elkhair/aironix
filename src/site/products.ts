@@ -21,8 +21,8 @@ export const FAMILIES: Family[] = [
     name: { ar: 'مجاري مستطيلة مجلفنة', en: 'Galvanized rectangular duct' },
     kicker: { ar: 'العائلة الأولى', en: 'Family 01' },
     intro: {
-      ar: 'المجاري المستطيلة المجلفنة هي أساس أي شبكة تكييف مركزية. بنصنّعها على Coil Line بعرض قياسي 1220 مم، بوصلة طولية Pittsburgh ووصلة عرضية TDF أو رول-أون فلانج، وبجدول سماكات من SMACNA حسب الضغط وأكبر ضلع.',
-      en: 'Galvanized rectangular duct is the backbone of a central HVAC network. We form it on a Coil Line at a 1220 mm standard width, with a Pittsburgh longitudinal seam and a TDF or roll-on flange transverse joint, to the SMACNA gauge schedule for the pressure class and the longest side.',
+      ar: 'أساس أي شبكة تكييف مركزي. بنشكّلها على Coil Line بعرض 1220 مم، بوصلة طولية Pittsburgh ووصلة عرضية TDF أو رول-أون فلانج، وجدول سماكات من SMACNA حسب فئة الضغط وأطول ضلع.',
+      en: 'The backbone of any central HVAC network. Formed on a Coil Line at 1220 mm, with a Pittsburgh longitudinal seam, a TDF or roll-on flange joint, and SMACNA gauges for the pressure class and the longest side.',
     },
     facts: [
       { k: { ar: 'السماكة', en: 'Gauge' }, v: { ar: '0.7 مم (24 ga) حتى 1.2 مم (18 ga)', en: '0.7 mm (24 ga) to 1.2 mm (18 ga)' } },
@@ -40,7 +40,7 @@ export const FAMILIES: Family[] = [
     name: { ar: 'مجاري دائرية حلزونية', en: 'Spiral round duct' },
     kicker: { ar: 'العائلة الثانية', en: 'Family 02' },
     intro: {
-      ar: 'المجاري الحلزونية بتتصنّع على Spiro Tubeformer بطول قياسي 3000 مم وأطوال حسب الطلب. بتستخدم في خطوط التغذية والرجوع، وفي الأماكن اللي المساحة فيها ضيقة أو المسار محتاج مرونة أكتر من المستطيل.',
+      ar: 'بتتصنّع على Spiro Tubeformer بطول 3000 مم، وبأطوال حسب الطلب. بتتحط في خطوط التغذية والرجوع، ولما المسار يحتاج مرونة أكتر من المستطيل.',
       en: 'Spiral duct is formed on a Spiro Tubeformer at a 3000 mm standard length, with custom lengths available. It is used on supply and return runs, and where the route needs more flexibility or a tighter space than rectangular.',
     },
     facts: [
@@ -59,8 +59,8 @@ export const FAMILIES: Family[] = [
     name: { ar: 'مجاري دائرية طولية', en: 'Longitudinal-seam round duct' },
     kicker: { ar: 'العائلة الثالثة', en: 'Family 03' },
     intro: {
-      ar: 'المجاري الدائرية ذات الوصلة الطولية بتتعمل بلحام أو تثبيت ميكانيكي على مسافات منتظمة، وبتُستخدم في الأحجام الكبيرة والضغوط اللي الحلزوني مش بيغطيها.',
-      en: 'Longitudinal-seam round duct is made with a lap and mechanical fastening at a fixed interval. It covers the larger diameters and the pressures that spiral tube does not.',
+      ar: 'وصلة طولية بتثبيت ميكانيكي منتظم. للأقطار الكبيرة والضغوط اللي الحلزوني مش بيغطيها.',
+      en: 'A longitudinal seam with mechanical fastening at a fixed interval. It covers the larger diameters and the pressures spiral tube does not.',
     },
     facts: [
       { k: { ar: 'الوصلة الطولية', en: 'Longitudinal seam' }, v: { ar: 'تراكب وتثبيت ميكانيكي كل 152 مم كحد أقصى', en: 'Lap and mechanical fastening at 152 mm max interval' } },
@@ -76,7 +76,7 @@ export const FAMILIES: Family[] = [
     name: { ar: 'مجاري أسود ملحوم — حريق وسحب دخان', en: 'Welded black steel — fire and smoke extract' },
     kicker: { ar: 'العائلة الرابعة', en: 'Family 04' },
     intro: {
-      ar: 'مجاري الصاج الأسود الملحوم للأنظمة المقاومة للحريق وسحب الدخان: سماكة واحدة لكل الأحجام، زاوية ملحومة للتقوية، وحشوة حرارية معتمدة. دي العائلة اللي بيسأل عليها استشاري الحريق قبل أي حاجة.',
+      ar: 'للأنظمة المقاومة للحريق وسحب الدخان: سماكة واحدة لكل الأحجام، زاوية ملحومة للتقوية، وحشوة حرارية معتمدة. دي العائلة اللي بيسأل عليها استشاري الحريق قبل أي حاجة.',
       en: 'Welded black steel duct for fire-rated and smoke-extract systems: one gauge for all sizes, a welded angle for reinforcement, and an approved thermal gasket. This is the family a fire consultant asks about first.',
     },
     facts: [
@@ -94,7 +94,7 @@ export const FAMILIES: Family[] = [
     name: { ar: 'مجاري مطابخ — NFPA 96', en: 'Kitchen extract duct — NFPA 96' },
     kicker: { ar: 'العائلة الخامسة', en: 'Family 05' },
     intro: {
-      ar: 'مجاري سحب المطابخ اللي بتتطلب مواصفة NFPA 96: من لفائف صاج مدرفل على البارد، بسماكة 16 ga كحد أدنى، وملحومة.',
+      ar: 'مواصفة NFPA 96: لفائف صاج مدرفل على البارد، 16 ga كحد أدنى، وملحومة.',
       en: 'Kitchen extract duct to NFPA 96: made from cold-rolled steel coil, 16 ga minimum, welded.',
     },
     facts: [

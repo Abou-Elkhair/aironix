@@ -38,7 +38,7 @@ export const COZY = {
   },
   projects: {
     kicker: { ar: 'المشاريع', en: 'Projects' },
-    title: { ar: '٣٢ مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
+    title: { ar: '32 مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
     sub: {
       ar: 'من القائمة المرجعية في الملف. النطاق مكتوب حيث يذكره الملف فقط.',
       en: 'From the reference list in the profile. Scope appears only where the profile states it.',
@@ -60,7 +60,7 @@ export const COZY = {
   },
   products: {
     kicker: { ar: 'المنتجات', en: 'Products' },
-    title: { ar: '٨ عائلات، كل واحدة بجدولها الفني', en: '8 families, each with its technical table' },
+    title: { ar: '8 عائلات، كل واحدة بجدولها الفني', en: '8 families, each with its technical table' },
     sub: {
       ar: 'اختار العائلة واقرا السماكات والوصلات قبل ما تطلب عرض.',
       en: 'Pick a family and read the gauges and joints before you ask for a quote.',

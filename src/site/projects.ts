@@ -17,7 +17,7 @@ const P = (n: number, ar: string, en: string, contractors: string[], consultants
 });
 
 export const PROJECTS: Project[] = [
-  P(1, 'مباني الوزارات (٩ وزارات)', 'Ministries Buildings (9 ministries)', [], [], ['العاصمة الإدارية الجديدة', 'New Administrative Capital']),
+  P(1, 'مباني الوزارات (9 وزارات)', 'Ministries Buildings (9 ministries)', [], [], ['العاصمة الإدارية الجديدة', 'New Administrative Capital']),
   P(2, 'الأكاديمية الوطنية للتدريب (NTA)', 'National Training Academy (NTA)', ['Arab Organization for Industrialization'], ['SUBBOUR'], ['مدينة زايد', 'Zayed City']),
   P(3, 'هيئة الرقابة الإدارية', 'Administrative Control Authority', ['Concord for Engineering and Contracting'], ['ECG'], ['العاصمة الإدارية الجديدة', 'New Administrative Capital']),
   P(4, 'البنك العربي للاستثمار', 'Arab Investment Bank', ['El Soadaa Group'], ['EHAF'], ['العاصمة الإدارية الجديدة', 'New Administrative Capital']),

@@ -22,13 +22,14 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
 
   return (
     <>
+      {/* Head */}
       <section className="relative overflow-hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[320px]"
           style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(245,245,243,0) 72%)' }}
         />
-        <div className="container-x relative grid gap-10 pb-10 pt-10 md:pb-14 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
+        <div className="container-x relative grid gap-10 pb-10 pt-8 md:pb-14 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
           <div>
             <nav className="t-cap mb-5 flex items-center gap-2 text-[13px]">
               <Link href="/" className="link-line">
@@ -40,107 +41,115 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
               </Link>
             </nav>
             <p className="pill bg-brand-soft text-brand-dark">{T(family.kicker, lang)}</p>
-            <h1 className="t-display mt-4 max-w-[22ch]">{T(family.name, lang)}</h1>
-            <p className="t-body mt-5 max-w-[52ch] text-muted">{T(family.intro, lang)}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <h1 className="t-display mt-4 max-w-[20ch]">{T(family.name, lang)}</h1>
+            <p className="t-body mt-5 max-w-[48ch] text-muted">{T(family.intro, lang)}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/#rfq" className="btn btn-primary">
-                {ar ? 'اطلب عرض لهذا النوع' : 'Request a quote for this type'}
+                {ar ? 'اطلب عرض سعر' : 'Request a quote'}
               </Link>
-              <Link href="/specifications" className="btn btn-ghost">
+              <Link href="/specifications" className="link-underline text-[15px] font-medium text-ink">
                 {ar ? 'كل الجداول الفنية' : 'All technical tables'}
               </Link>
             </div>
           </div>
-          <div className="card-soft overflow-hidden p-3 md:p-4">
+          <div>
             <div
-              className="relative overflow-hidden rounded-2xl"
+              className="relative overflow-hidden rounded-[24px]"
               style={{ background: 'radial-gradient(70% 80% at 50% 40%, #E9F0EC 0%, rgba(245,245,243,0) 75%)' }}
             >
               <ProductArt kind={family.art} className="aspect-[3/2] w-full" />
             </div>
-            <p className="t-cap px-2 pb-1 pt-3 text-[12px]">{T(family.page, lang)}</p>
+            <p className="t-cap mt-3 text-[12px]">{T(family.page, lang)}</p>
           </div>
+        </div>
+      </section>
+
+      {/* Facts — plain strip, no cards */}
+      <section className="border-y border-line bg-white">
+        <div className="container-x grid grid-cols-2 gap-x-6 gap-y-7 py-8 md:grid-cols-4 md:py-10">
+          {family.facts.map((f, i) => (
+            <div key={i} className="border-t border-line pt-3">
+              <dt className="t-cap text-[12px]">{T(f.k, lang)}</dt>
+              <dd className="mt-1 text-[15px] font-medium leading-7 text-ink">{T(f.v, lang)}</dd>
+            </div>
+          ))}
         </div>
       </section>
 
       {family.slug === 'rectangular-duct' && wide && (
-        <section className="pb-10">
+        <section className="pt-10 md:pt-14">
           <div className="container-x">
-            <div className="card-soft overflow-hidden p-3 md:p-4">
+            <div className="overflow-hidden rounded-[24px] bg-paper">
               <Suspense fallback={<ProductArt kind="rect" className="aspect-[3/2] w-full" />}>
                 <Duct3D lang={lang} />
               </Suspense>
-              <p className="t-cap px-2 pb-1 pt-3 text-[12px]">
-                {ar ? 'نموذج تفاعلي للقطاع المستطيل — اسحب للدوران' : 'Interactive model of the rectangular section — drag to orbit'}
-              </p>
             </div>
           </div>
         </section>
       )}
 
-      <section className="pb-10">
-        <div className="container-x">
-          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {family.facts.map((f, i) => (
-              <div key={i} className="card-soft p-4">
-                <dt className="t-cap text-[12px]">{T(f.k, lang)}</dt>
-                <dd className="mt-1 text-[14px] leading-6 text-ink">{T(f.v, lang)}</dd>
+      {/* Spec tables — one white band, hairline between blocks */}
+      {blocks.length > 0 && (
+        <section className="mt-10 bg-white py-12 md:mt-14 md:py-16">
+          <div className="container-x space-y-12 md:space-y-16">
+            {blocks.map((b: any) => (
+              <div key={b.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+                  <h2 className="t-h2 max-w-[30ch]">{T(b.title, lang)}</h2>
+                  <p className="t-cap tnum text-[12px]">{T(b.source, lang)}</p>
+                </div>
+                {b.kind === 'table' && (
+                  <SpecTable
+                    columns={b.columns.map((c: any) => T(c, lang))}
+                    rows={ar ? b.rows : b.rowsEn}
+                    note={T(b.note, lang)}
+                  />
+                )}
+                {b.kind === 'list' && (
+                  <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {(ar ? b.items : b.itemsEn).map((row: string[], i: number) => (
+                      <div key={i}>
+                        <dt className="t-cap text-[12px]">{row[0]}</dt>
+                        <dd className="mt-1 text-[15px] leading-7 text-ink">{row[1]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             ))}
-          </dl>
-        </div>
-      </section>
-
-      {blocks.map((b: any) => (
-        <section key={b.id} className="pb-12">
-          <div className="container-x">
-            <div className="card-soft p-5 md:p-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="t-h2 text-[22px] md:text-[26px]">{T(b.title, lang)}</h2>
-                <p className="t-cap text-[12px]">{T(b.source, lang)}</p>
-              </div>
-              {b.kind === 'table' && (
-                <SpecTable
-                  columns={b.columns.map((c: any) => T(c, lang))}
-                  rows={ar ? b.rows : b.rowsEn}
-                  note={T(b.note, lang)}
-                />
-              )}
-              {b.kind === 'list' && (
-                <dl className="mt-6 grid gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {(ar ? b.items : b.itemsEn).map((row: string[], i: number) => (
-                    <div key={i}>
-                      <dt className="t-cap text-[12px]">{row[0]}</dt>
-                      <dd className="mt-1 text-[14px] leading-6 text-ink">{row[1]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
           </div>
         </section>
-      ))}
+      )}
 
       {family.uses && (
-        <section className="pb-12">
+        <section className="py-10 md:py-14">
           <div className="container-x">
-            <div className="rounded-[24px] bg-paper p-6 md:p-8">
-              <p className="t-kicker">{ar ? 'بيتطلب في' : 'Specified for'}</p>
-              <p className="mt-2 text-[17px] leading-8 text-ink">{T(family.uses, lang)}</p>
+            <div className="grid gap-3 md:grid-cols-[200px_1fr] md:gap-10">
+              <p className="t-kicker pt-1">{ar ? 'بيتطلب في' : 'Specified for'}</p>
+              <p className="t-h3 max-w-[46ch] font-medium">{T(family.uses, lang)}</p>
             </div>
           </div>
         </section>
       )}
 
-      <section className="pb-16">
+      <section className="border-t border-line py-12 md:py-16">
         <div className="container-x">
           <Reveal>
-            <p className="t-kicker">{ar ? 'عائلات تانية' : 'Other families'}</p>
-            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="t-h2">{ar ? 'عائلات تانية' : 'Other families'}</h2>
+              <Link href="/#products" className="link-underline text-[14px] font-medium">
+                {ar ? 'كل العائلات' : 'All eight'}
+              </Link>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
               {others.map((f) => (
-                <Link key={f.slug} href={`/products/${f.slug}`} className="card-soft card-soft-hover flex h-full flex-col p-3">
-                  <ProductArt kind={f.art} className="h-28 w-full rounded-xl md:h-32" />
-                  <p className="mt-2 px-1 pb-1 text-[14px] font-semibold leading-6 text-ink">{T(f.name, lang)}</p>
+                <Link key={f.slug} href={`/products/${f.slug}`} className="group block">
+                  <div className="overflow-hidden rounded-2xl bg-paper transition-transform duration-300 group-hover:-translate-y-1">
+                    <ProductArt kind={f.art} className="aspect-[4/3] w-full" />
+                  </div>
+                  <p className="mt-3 text-[15px] font-semibold leading-7 text-ink group-hover:text-brand">
+                    {T(f.name, lang)}
+                  </p>
                 </Link>
               ))}
             </div>
@@ -148,21 +157,19 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
         </div>
       </section>
 
-      <section className="pb-16">
-        <div className="container-x">
-          <div className="card-soft flex flex-wrap items-center justify-between gap-4 p-6 md:p-8">
-            <div>
-              <h2 className="t-h3">{T(COZY.closing.title, lang)}</h2>
-              <p className="t-cap mt-2">{T(COZY.closing.sub, lang)}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/#rfq" className="btn btn-primary">
-                {T(HOME.hero.cta1, lang)}
-              </Link>
-              <a href={CONTACT.phoneHref} className="btn btn-ghost tnum" dir="ltr">
-                {CONTACT.phoneDisplay}
-              </a>
-            </div>
+      <section className="bg-deep py-12 text-white md:py-16">
+        <div className="container-x flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
+            <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">{T(COZY.closing.sub, lang)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">
+              {T(HOME.hero.cta1, lang)}
+            </Link>
+            <a href={CONTACT.phoneHref} className="tnum text-[15px] text-white/80 hover:text-white" dir="ltr">
+              {CONTACT.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>
