@@ -26,7 +26,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[300px]"
-          style={{ background: 'radial-gradient(60% 100% at 50% 0%, #F6E7CE 0%, rgba(251,246,236,0) 70%)' }}
+          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(245,245,243,0) 72%)' }}
         />
         <div className="container-x relative pb-10 pt-10 md:pb-14 md:pt-14">
           <nav className="t-cap mb-5 flex items-center gap-2 text-[13px]">

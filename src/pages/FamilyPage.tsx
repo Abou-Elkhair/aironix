@@ -26,7 +26,7 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[320px]"
-          style={{ background: 'radial-gradient(60% 100% at 50% 0%, #F6E7CE 0%, rgba(251,246,236,0) 70%)' }}
+          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(245,245,243,0) 72%)' }}
         />
         <div className="container-x relative grid gap-10 pb-10 pt-10 md:pb-14 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
           <div>
@@ -54,7 +54,7 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
           <div className="card-soft overflow-hidden p-3 md:p-4">
             <div
               className="relative overflow-hidden rounded-2xl"
-              style={{ background: 'linear-gradient(160deg,#F8EDD9 0%,#EFE1C8 100%)' }}
+              style={{ background: 'radial-gradient(70% 80% at 50% 40%, #E9F0EC 0%, rgba(245,245,243,0) 75%)' }}
             >
               <ProductArt kind={family.art} className="aspect-[3/2] w-full" />
             </div>
