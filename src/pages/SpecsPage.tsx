@@ -1,5 +1,16 @@
 import { PRODUCT, SPECS } from '../content.js';
 import { Link, Reveal, SpecTable, T, type Lang } from '../components/ui';
+import { ProductArt, type ArtKind } from '../components/ProductArt';
+
+const ART: Record<string, ArtKind> = {
+  'rectangular-gi': 'rect',
+  'rectangular-low': 'rect',
+  round: 'spiral',
+  'black-steel': 'black',
+  welded: 'kitchen',
+  vcd: 'vcd',
+  flexible: 'flexible',
+};
 
 export function SpecsPage({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
@@ -36,7 +47,8 @@ export function SpecsPage({ lang }: { lang: Lang }) {
         <section key={b.id} id={b.id} className="section-tight border-b border-line">
           <div className="container-x">
             <Reveal>
-              <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-baseline md:gap-16">
+              <div className="grid gap-4 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-8">
+                <ProductArt kind={ART[b.id] || 'rect'} className="h-20 w-32 shrink-0" />
                 <h2 className="t-h2 max-w-[34ch] text-[24px] md:text-[28px]">{T(b.title, lang)}</h2>
                 <p className="t-cap text-[13px]">{T(b.source, lang)}</p>
               </div>

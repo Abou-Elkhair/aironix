@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CONTACT, HOME } from '../content.js';
-import { DuctElevation, ProductGlyph } from '../components/Drawings';
+import { DuctElevation } from '../components/Drawings';
+import { ProductArt } from '../components/ProductArt';
 import { Link, Reveal, SectionHead, SpecTable, T, type Lang } from '../components/ui';
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -58,7 +59,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 href={p.href}
                 className="group border-b border-line p-6 transition-colors hover:bg-paper md:border-b-0 md:border-e md:last:border-e-0"
               >
-                <ProductGlyph kind={p.glyph} />
+                <ProductArt kind={p.glyph} className="h-24 w-full" />
                 <p className="mt-5 text-[16px] font-semibold leading-6 text-ink group-hover:text-brand">
                   {T(p.name, lang)}
                 </p>

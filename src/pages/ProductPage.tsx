@@ -1,10 +1,23 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { HOME, PRODUCT } from '../content.js';
 import { DuctSection } from '../components/Drawings';
+import { ProductArt } from '../components/ProductArt';
+
+const Duct3D = lazy(() => import('../components/Duct3D'));
 import { Link, Reveal, SpecTable, T, type Lang } from '../components/ui';
 
 export function ProductPage({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
   const p = PRODUCT;
+  const [wide, setWide] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 900px)');
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   return (
     <>
@@ -57,6 +70,12 @@ export function ProductPage({ lang }: { lang: Lang }) {
                 <p className="t-body text-muted">{T(s.body, lang)}</p>
               </div>
             </Reveal>
+
+            {s.id === 'schedule' && (
+              <div className="mt-8 rounded border border-line bg-paper p-6">
+                <DuctSection />
+              </div>
+            )}
 
             {s.kind === 'table' && (
               <SpecTable

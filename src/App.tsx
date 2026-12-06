@@ -5,6 +5,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { SpecsPage } from './pages/SpecsPage';
+import { ArtPreview } from './pages/ArtPreview';
 import { Link, type Lang } from './components/ui';
 
 const META: Record<string, { title: { ar: string; en: string }; desc: { ar: string; en: string } }> = {
@@ -71,7 +72,8 @@ export default function App() {
   }, [path, lang]);
 
   let page;
-  if (path === '/specifications') page = <SpecsPage lang={lang} />;
+  if (path === '/art') page = <ArtPreview />;
+  else if (path === '/specifications') page = <SpecsPage lang={lang} />;
   else if (path === '/products/rectangular-duct') page = <ProductPage lang={lang} />;
   else if (path === '/') page = <HomePage lang={lang} />;
   else

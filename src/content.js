@@ -88,7 +88,7 @@ export const HOME = {
       },
       {
         id: 'longitudinal',
-        glyph: 'round',
+        glyph: 'longitudinal',
         name: { ar: 'مجاري دائرية طولية', en: 'Longitudinal-seam round ducts' },
         spec: {
           ar: 'وصلة طولية · تثبيت ميكانيكي كل 152 مم · وصلة كريمب بحلقة',
@@ -98,7 +98,7 @@ export const HOME = {
       },
       {
         id: 'black',
-        glyph: 'weld',
+        glyph: 'black',
         name: { ar: 'مجاري أسود ملحوم', en: 'Welded black steel ducts' },
         spec: {
           ar: '14 ga (2.0 مم) لأنظمة الحريق وسحب الدخان · زاوية 50×50×5 مم ملحومة',
@@ -108,7 +108,7 @@ export const HOME = {
       },
       {
         id: 'stainless',
-        glyph: 'steel',
+        glyph: 'stainless',
         name: { ar: 'مجاري ستانلس ستيل', en: 'Stainless steel ducts' },
         spec: {
           ar: '304/316L · وصلة طولية أو لحام أرجون · مستطيل ودائري',
