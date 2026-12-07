@@ -19,11 +19,11 @@ import { CONTACT } from './content.js';
 const META: Record<string, { title: { ar: string; en: string }; desc: { ar: string; en: string } }> = {
   '/': {
     title: {
-      ar: 'AIRONIX | تصنيع دكتات هواء التكييف المركزي في مصر',
+      ar: 'AIRONIX | دكتات صاج بمواصفة SMACNA، مصنع في التجمع الخامس',
       en: 'AIRONIX | HVAC sheet-metal ductwork manufacturer in Egypt',
     },
     desc: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء — تصنيع وتوريد دكتات الهواء المعدنية بمواصفة SMACNA في القاهرة الجديدة، مع ملف اعتماد وشهادات ميل لكل توريدة.',
+      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع دكتات صاج في التجمع الخامس من 2021. دكتات مستطيلة ودائرية بمواصفة SMACNA، وكل توريدة بملف اعتماد وشهادات ميل.',
       en: 'AIRONIX for Air Technology — SMACNA ductwork manufactured in New Cairo, delivered with a submittal file and mill certificates.',
     },
   },
@@ -33,9 +33,37 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
       en: 'Galvanized rectangular ductwork | AIRONIX',
     },
     desc: {
-      ar: 'جدول سماكات SMACNA للدكتات المستطيلة المجلفنة: من 0.7 مم (24 ga) إلى 1.2 مم (18 ga)، وصلة Pittsburgh وTDF.',
+      ar: 'جدول سماكات SMACNA للمستطيل المجلفن من 0.7 مم (24 ga) لـ1.2 مم (18 ga)، بوصلة Pittsburgh وTDF.',
       en: 'SMACNA gauge schedule for galvanized rectangular ducts: 0.7 mm (24 ga) to 1.2 mm (18 ga), Pittsburgh seam and TDF joints.',
     },
+  },
+  '/products/spiral-duct': {
+    title: { ar: 'دكتات دائرية حلزونية | AIRONIX', en: 'Spiral round duct | AIRONIX' },
+    desc: { ar: 'دكتات دائرية حلزونية على Spiro Tubeformer بطول 3000 مم، بضغط لحد ±10 بوصة ماء للمجلفن.', en: 'Spiral round duct formed on a Spiro Tubeformer at 3000 mm, up to ±10 in. wg galvanized.' },
+  },
+  '/products/longitudinal-round': {
+    title: { ar: 'دكتات دائرية طولية | AIRONIX', en: 'Longitudinal-seam round duct | AIRONIX' },
+    desc: { ar: 'وصلة طولية بتثبيت ميكانيكي كل 152 مم، للأقطار الكبيرة والضغوط اللي الحلزوني مش بيغطيها.', en: 'Longitudinal seam with mechanical fastening at 152 mm, for large diameters and higher pressures.' },
+  },
+  '/products/black-steel-welded': {
+    title: { ar: 'دكتات سوداء ملحومة للحريق وسحب الدخان | AIRONIX', en: 'Welded black steel duct | AIRONIX' },
+    desc: { ar: 'دكتات سوداء ملحومة للحريق وسحب الدخان، 14 ga لكل الأحجام، وحشوة Superlite GP-150.', en: 'Welded black steel duct for fire and smoke extract, 14 ga for all sizes, Superlite GP-150 gasket.' },
+  },
+  '/products/kitchen-duct': {
+    title: { ar: 'دكتات مطابخ على NFPA 96 | AIRONIX', en: 'Kitchen extract duct, NFPA 96 | AIRONIX' },
+    desc: { ar: 'دكتات شفط مطابخ على NFPA 96 من لفائف مدرفلة على البارد، 16 ga كحد أدنى.', en: 'Kitchen extract duct to NFPA 96 from cold-rolled coil, 16 ga minimum.' },
+  },
+  '/products/stainless-duct': {
+    title: { ar: 'دكتات ستانلس ستيل | AIRONIX', en: 'Stainless steel duct | AIRONIX' },
+    desc: { ar: 'دكتات ستانلس 304 و316L، مستطيل ودائري، بوصلة طولية أو لحام أرجون.', en: 'Stainless duct 304 and 316L, rectangular and round, longitudinal seam or argon welded.' },
+  },
+  '/products/fittings': {
+    title: { ar: 'وصلات ومصنوعات الصاج | AIRONIX', en: 'Fittings and sheet-metal work | AIRONIX' },
+    desc: { ar: 'أكواع ومخاريط وتحويلات وصناديق، قص بلازما على ماكينات CNC بأبعاد من جداول SMACNA.', en: 'Elbows, tapers, transitions and boxes, plasma cut on CNC machines to SMACNA tables.' },
+  },
+  '/products/volume-control-damper': {
+    title: { ar: 'دامبرز التحكم في الحجم VCD1–VCD5 | AIRONIX', en: 'Volume control dampers VCD1–VCD5 | AIRONIX' },
+    desc: { ar: 'دامبرز VCD1–VCD5، أحادي ومزدوج الجدار، تسريب Class II حسب AMCA 500-D.', en: 'VCD1–VCD5 dampers, single and double skin, Class II leakage to AMCA 500-D.' },
   },
   '/specifications': {
     title: {
@@ -43,14 +71,14 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
       en: 'Technical specification tables | AIRONIX',
     },
     desc: {
-      ar: 'جداول سماكات ووصلات واختبارات دكتات الهواء: SMACNA، AMCA 500-D، NFPA 90A/96، وأرقام صفحات ملف الشركة لكل جدول.',
+      ar: 'جداول السماكة والوصلات والاختبارات: SMACNA، AMCA 500-D، NFPA 90A و96، ورقم الصفحة جنب كل جدول.',
       en: 'Duct gauge, joint and test tables: SMACNA, AMCA 500-D, NFPA 90A/96, with the profile page reference for every table.',
     },
   },
   '/products': {
     title: { ar: 'المنتجات | AIRONIX', en: 'Products | AIRONIX' },
     desc: {
-      ar: 'تمان عائلات من دكتات الهواء: مستطيل مجلفن، حلزوني، أسود ملحوم، مطابخ NFPA 96، ستانلس، وصلات، ودامبرز VCD.',
+      ar: '8 عائلات دكتات: مستطيل مجلفن، حلزوني، دائري طولي، أسود ملحوم للحريق، مطابخ NFPA 96، ستانلس، وصلات، ودامبرز VCD.',
       en: 'Eight duct families: galvanized rectangular, spiral, welded black steel, NFPA 96 kitchen, stainless, fittings and VCD dampers.',
     },
   },
@@ -64,35 +92,35 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
   '/approvals': {
     title: { ar: 'الاعتمادات والاختبارات | AIRONIX', en: 'Approvals and tests | AIRONIX' },
     desc: {
-      ar: 'قائمة موردين معتمدة من EHAF، خطاب اعتماد من ACE، شهادات ميل للموردين، واختبارات معامل مستقلة.',
+      ar: 'قائمة موردين معتمدة من EHAF، خطاب اعتماد من ACE، شهادات ميل من موردي الصاج، واختبارات معامل مستقلة.',
       en: 'EHAF approved vendor list, ACE approval letter, supplier mill certificates and independent laboratory tests.',
     },
   },
   '/process': {
     title: { ar: 'التصنيع والأسئلة الشائعة | AIRONIX', en: 'Fabrication and FAQ | AIRONIX' },
     desc: {
-      ar: 'الماكينات المذكورة في الملف، خمس خطوات من الرسم للتسليم، وأسئلة المقاولين عن المواصفات والتوريد.',
+      ar: 'الماكينات اللي بنشتغل عليها، خمس خطوات من الرسم للتسليم، وأسئلة المقاولين عن المواصفات والتوريد.',
       en: 'The machines named in the profile, five steps from drawing to delivery, and the questions contractors ask.',
     },
   },
   '/about': {
     title: { ar: 'الشركة | AIRONIX', en: 'Company | AIRONIX' },
     desc: {
-      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع دكتات هواء في التجمع الخامس منذ 2021.',
+      ar: 'إيرونيكس لتكنولوجيا الهواء، مصنع دكتات صاج في التجمع الخامس من 2021، بيشتغل مع مكاتب استشارية وشركات مقاولات.',
       en: 'AIRONIX for Air Technology, a sheet-metal duct factory in Fifth Settlement since 2021.',
     },
   },
   '/contact': {
     title: { ar: 'التواصل | AIRONIX', en: 'Contact | AIRONIX' },
     desc: {
-      ar: 'عنوان المصنع في التجمع الخامس، واتساب وتليفون وإيميل للمصنع.',
+      ar: 'عنوان المصنع في التجمع الخامس، واتساب وتليفون وإيميل.',
       en: 'Factory address in Fifth Settlement, WhatsApp, phone and email.',
     },
   },
   '/projects': {
     title: { ar: 'المشاريع | AIRONIX', en: 'Projects | AIRONIX' },
     desc: {
-      ar: '32 مشروعًا مرجعيًا بأسماء المقاول والاستشاري، و14 مشروعًا بمستند اعتماد.',
+      ar: '32 مشروع بأسماء المقاول والاستشاري، و14 منهم بمستند اعتماد.',
       en: '32 reference projects with the contractor and consultant named, and 14 with approval documents.',
     },
   },

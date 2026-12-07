@@ -425,7 +425,7 @@ export const SPECS = {
   kicker: { ar: 'المواصفات', en: 'Specifications' },
   title: { ar: 'جداول المواصفات الفنية', en: 'Technical specification tables' },
   intro: {
-    ar: 'كل جدول هنا منقول من ملف الشركة مع رقم الصفحة. ما لم يُذكر في الملف لا يظهر هنا.',
+    ar: 'كل جدول هنا من بروفايلنا، ورقم الصفحة جنبه.',
     en: 'Every table here is taken from the company profile with its page number. Anything the profile does not state does not appear.',
   },
   blocks: [
@@ -576,7 +576,7 @@ export const SPECS = {
     },
   ],
   standards: {
-    title: { ar: 'المواصفات المذكورة في ملف الشركة', en: 'Standards named in the company profile' },
+    title: { ar: 'المعايير اللي بنشتغل بيها', en: 'Standards named in the company profile' },
     list: [
       'SMACNA — 2nd edition 1995 / 3rd edition 2005',
       'ASHRAE',
@@ -603,11 +603,11 @@ export const FOOTER = {
     { href: '/projects', label: { ar: 'المشاريع', en: 'Projects' } },
     { href: '/approvals', label: { ar: 'الاعتمادات', en: 'Approvals' } },
     { href: '/technical-office', label: { ar: 'المكتب الفني', en: 'Technical office' } },
-    { href: '/about', label: { ar: 'الشركة', en: 'Company' } },
+    { href: '/about', label: { ar: 'عن الشركة', en: 'Company' } },
     { href: '/contact', label: { ar: 'التواصل', en: 'Contact' } },
   ],
   rights: {
-    ar: 'إيرونيكس لتكنولوجيا الهواء — القاهرة الجديدة، مصر',
+    ar: 'إيرونيكس لتكنولوجيا الهواء، القاهرة الجديدة، مصر',
     en: 'AIRONIX for Air Technology — New Cairo, Egypt',
   },
 };

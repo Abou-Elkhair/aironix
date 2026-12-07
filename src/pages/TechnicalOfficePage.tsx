@@ -46,7 +46,7 @@ const CAPS = [
 ];
 
 const FILES = [
-  { t: { ar: 'ملف الشركة كامل — 196 صفحة', en: 'Company profile — 196 pages' }, m: 'PDF', src: { ar: 'الملف', en: 'Profile' } },
+  { t: { ar: 'البروفايل الكامل — 196 صفحة', en: 'Company profile — 196 pages' }, m: 'PDF', src: { ar: 'الملف', en: 'Profile' } },
   { t: { ar: 'جدول تصنيع الدكتات المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF', src: { ar: 'ص 100 و102', en: 'pp. 100, 102' } },
   { t: { ar: 'جدول الدكتات الدائرية', en: 'Round duct construction sheet' }, m: 'PDF', src: { ar: 'ص 115', en: 'p. 115' } },
   { t: { ar: 'جدول الأسود الملحوم', en: 'Welded black steel sheet' }, m: 'PDF', src: { ar: 'ص 120', en: 'p. 120' } },
@@ -77,7 +77,7 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'قبل أي قص، بنقرا الرسومات والجداول، بنعمل رسم تصنيع لكل قطعة، وبنطلّع ملف الاعتماد للاستشاري. الشغل ده مكتوب في ملف الشركة ص 128 و151 و167.'
+              ? 'قبل أي قص: بنقرا الرسومات والجداول، بنعمل رسم تصنيع لكل قطعة، وبنطلّع ملف الاعتماد للاستشاري. تفاصيل الشغل في بروفايلنا ص 128 و151 و167.'
               : 'Before anything is cut, we read the drawings and schedules, make a shop drawing for every piece, and send the submittal file to the consultant. The profile describes this on pp. 128, 151 and 167.'}
           </p>
         </div>
@@ -110,7 +110,7 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
           <h2 className="t-h2">{ar ? 'الملفات' : 'Files'}</h2>
           <p className="t-body mt-3 max-w-[56ch] text-muted">
             {ar
-              ? 'الملفات دي موجودة في ملف الشركة المطبوع. النسخ الرقمية هتتحط هنا لما تتجهز — مش هنحط ملف مش بتاعنا.'
+              ? 'الملفات اللي بنبعت منها للاستشاري. اطلب اللي محتاجه على واتساب وبنبعته مع العرض.'
               : 'These documents exist in the printed profile. The digital copies go here once they are ready. We will not post a file that is not ours.'}
           </p>
           <ul className="mt-7 border-t border-line">
@@ -119,9 +119,14 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
                 <span className="text-[15px] font-medium leading-7 text-ink">{T(f.t, lang)}</span>
                 <span className="t-cap text-[12px]">{T(f.src, lang)}</span>
                 <span className="tnum t-cap hidden text-[12px] md:block">{f.m}</span>
-                <span className="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-accent">
-                  {ar ? 'يُضاف' : 'To be added'}
-                </span>
+                <a
+                  href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${T(f.t, lang)} — ${T(f.src, lang)}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-white"
+                >
+                  {T({ ar: 'اطلبه على واتساب', en: 'Request it on WhatsApp' }, lang)}
+                </a>
               </li>
             ))}
           </ul>
@@ -130,7 +135,7 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
 
       <section className="py-10 md:py-14">
         <div className="container-x">
-          <p className="t-kicker">{ar ? 'المعايير المذكورة في الملف' : 'Standards named in the profile'}</p>
+          <p className="t-kicker">{ar ? 'المعايير اللي بنشتغل بيها' : 'Standards named in the profile'}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {STANDARDS.map((s) => (
               <li key={s} className="tnum rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-ink" dir="ltr">

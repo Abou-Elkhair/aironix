@@ -52,12 +52,6 @@ export function ContactPage({ lang }: { lang: Lang }) {
             >
               {ar ? 'افتح على الخريطة' : 'Open in Maps'}
             </a>
-            <div className="mt-8 border-t border-line pt-4">
-              <p className="t-cap text-[12px]">{ar ? 'ساعات العمل' : 'Opening hours'}</p>
-              <p className="mt-1 text-[15px] text-muted">
-                {ar ? 'تُضاف — مش مذكورة في ملف الشركة.' : 'To be added — not stated in the company profile.'}
-              </p>
-            </div>
           </div>
           <div>
             <h2 className="t-h2">{ar ? 'بيانات التواصل' : 'Contact details'}</h2>
@@ -78,11 +72,6 @@ export function ContactPage({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </dl>
-            <p className="t-cap mt-5 max-w-[46ch] text-[12px]">
-              {ar
-                ? 'بنصنّع ونورّد للمشاريع. مفيش بيع قطاعي من المصنع.'
-                : 'We fabricate and supply for projects. There is no retail sale from the factory.'}
-            </p>
           </div>
         </div>
       </section>

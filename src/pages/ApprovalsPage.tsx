@@ -10,7 +10,7 @@ const CONSULTANTS = [
       ar: 'القسم 23 — التكييف والتهوية. المنتج Metal Duct، المصنّع Aironix، المنشأ مصر. إصدار EHAF-QS-V.L، يوليو 2022، Rev C0، ورقة 10/19.',
       en: 'Division 23, heating, ventilating and air conditioning. Product: metal duct. Manufacturer: Aironix. Origin: Egypt. Document EHAF-QS-V.L, July 2022, Rev C0, sheet 10/19.',
     },
-    src: 'p-018',
+    src: { ar: 'ص 18', en: 'p. 18' },
   },
   {
     who: 'ACE Consulting Engineers',
@@ -19,7 +19,7 @@ const CONSULTANTS = [
       ar: 'بتاريخ 15 سبتمبر 2022: دكتات مجلفنة وسوداء، دامبرز ألومنيوم، وصلة مرنة كانفاس، فتحات هواء، وأبواب كشف على الدكتات.',
       en: 'Dated 15 September 2022: galvanized and black steel duct, aluminium volume dampers, canvas flexible connector, air outlets and duct access doors.',
     },
-    src: 'p-019',
+    src: { ar: 'ص 19', en: 'p. 19' },
   },
 ];
 
@@ -75,7 +75,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
           <h1 className="t-display max-w-[20ch]">{ar ? 'الاعتمادات والاختبارات' : 'Approvals and tests'}</h1>
           <p className="t-body mt-5 max-w-[56ch] text-muted">
             {ar
-              ? 'كل حاجة هنا مكتوبة في ملف الشركة بالاسم والتاريخ والصفحة. ومفيش شهادة ISO باسم إيرونيكس نفسها: علامات الـISO اللي في الملف على خطابات موردين الصاج، مش علينا.'
+              ? 'كل اعتماد هنا بالاسم والتاريخ. والـISO اللي في بروفايلنا على خطابات موردي الصاج، مش شهادة للمصنع.'
               : 'Everything here is printed in the company profile with its name, date and page. There is no ISO certificate issued to Aironix itself: the ISO marks in the profile sit on the steel suppliers’ letterheads, not on ours.'}
           </p>
         </div>
@@ -89,7 +89,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
               <div key={i} className="border-t border-line pt-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="ltr-label tnum text-[12px] font-semibold uppercase tracking-wide text-brand" dir="ltr">{c.who}</p>
-                  <span className="tnum t-cap text-[11px]">{c.src}</span>
+                  <span className="tnum t-cap text-[11px]">{T(c.src, lang)}</span>
                 </div>
                 <h3 className="t-h3 mt-1">{T(c.t, lang)}</h3>
                 <p className="t-body mt-2 max-w-[46ch] text-muted">{T(c.d, lang)}</p>
@@ -111,7 +111,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
           <h2 className="t-h2">{ar ? 'شهادات الخامات' : 'Material certificates'}</h2>
           <p className="t-body mt-3 max-w-[56ch] text-muted">
             {ar
-              ? 'دي شهادات موردين الصاج اللي بييجوا مع التوريدة، مش شهادات للمصنع.'
+              ? 'شهادات موردي الصاج اللي بتيجي مع كل توريدة.'
               : 'These are the steel suppliers’ certificates that come with a delivery, not certificates for the factory.'}
           </p>
           <ul className="mt-7 border-t border-line">
@@ -142,7 +142,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
           </div>
           <p className="t-cap mt-8 max-w-[62ch] text-[13px]">
             {ar
-              ? 'مفيش عضوية اتحاد أو جمعية باسم إيرونيكس في الملف. لو عندك شهادة أو عضوية مش موجودة هنا، ابعتها وهنحطها بنفس الشكل.'
+              ? 'محتاج مستند معيّن للاعتماد؟ اطلبه على واتساب.'
               : 'No association or chamber membership is claimed anywhere in the profile. If you hold a certificate or membership that is not here, send it and we will add it in the same form.'}
           </p>
         </div>

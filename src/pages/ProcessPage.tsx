@@ -8,25 +8,25 @@ const MACHINES = [
     n: 'Coil Line',
     t: { ar: 'الدكتات المستطيلة', en: 'Rectangular duct' },
     d: { ar: 'بتفرد اللفة وتشكّل المستطيل بعرض قياسي 1220 مم.', en: 'Uncoils and forms the rectangle at a 1220 mm standard width.' },
-    src: 'p-128',
+    src: { ar: 'ص 128', en: 'p. 128' },
   },
   {
     n: 'Plasma',
     t: { ar: 'الوصلات والمصنوعات', en: 'Fittings' },
     d: { ar: 'قص بلازما للأكواع والمخاريط والصناديق.', en: 'Plasma cutting for elbows, tapers and plenum boxes.' },
-    src: 'p-131',
+    src: { ar: 'ص 131', en: 'p. 131' },
   },
   {
     n: 'Welding',
     t: { ar: 'الأسود والستانلس', en: 'Black steel and stainless' },
     d: { ar: 'لحام الدكتات المقاومة للحريق وسحب الدخان.', en: 'Welding fire-rated and smoke-extract duct.' },
-    src: 'p-120',
+    src: { ar: 'ص 120', en: 'p. 120' },
   },
   {
     n: 'Spiro Tubeformer',
     t: { ar: 'الدائري الحلزوني', en: 'Spiral round' },
     d: { ar: 'بتلف الصاج لماسورة حلزونية بطول 3000 مم.', en: 'Rolls the strip into a spiral tube at a 3000 mm length.' },
-    src: 'p-115',
+    src: { ar: 'ص 115', en: 'p. 115' },
   },
 ];
 
@@ -40,51 +40,51 @@ const STEPS = [
 
 const FAQ = [
   {
-    q: { ar: 'إيه أنواع الدكتات اللي بتصنّعوها؟', en: 'What duct types do you make?' },
+    q: { ar: 'بتصنّعوا إيه؟', en: 'What duct types do you make?' },
     a: {
-      ar: 'تمان عائلات: مستطيل مجلفن، حلزوني دائري، دائري طولي، أسود ملحوم للحريق، مطابخ NFPA 96، ستانلس 304 و316L، وصلات ومصنوعات، ودامبرز VCD1–VCD5.',
+      ar: '8 عائلات: مستطيل مجلفن، حلزوني دائري، دائري طولي، أسود ملحوم للحريق، مطابخ NFPA 96، ستانلس 304 و316L، وصلات ومصنوعات، ودامبرز VCD1–VCD5.',
       en: 'Eight families: galvanized rectangular, spiral round, longitudinal round, welded black steel for fire and smoke, NFPA 96 kitchen extract, 304 and 316L stainless, fittings and sheet-metal work, and VCD1–VCD5 dampers.',
     },
   },
   {
     q: { ar: 'بتصنّعوا على مواصفة المشروع؟', en: 'Do you build to the project specification?' },
     a: {
-      ar: 'أيوه. المعايير المذكورة في الملف: SMACNA وASHRAE وNFPA 90A وNFPA 96 وAMCA 500-D. الجداول الفنية في صفحة المواصفات فيها رقم الصفحة لكل جدول.',
+      ar: 'أيوه. المعايير اللي بنشتغل بيها: SMACNA، ASHRAE، NFPA 90A، NFPA 96، AMCA 500-D. وكل جدول في صفحة المواصفات جنبه رقم صفحته.',
       en: 'Yes. The standards named in the profile are SMACNA, ASHRAE, NFPA 90A, NFPA 96 and AMCA 500-D. Every table on the specifications page carries its profile page number.',
     },
   },
   {
-    q: { ar: 'بتدوا شهادات خامات مع التوريدة؟', en: 'Do you supply material certificates with a delivery?' },
+    q: { ar: 'بتسلّموا شهادات خامات؟', en: 'Do you supply material certificates with a delivery?' },
     a: {
-      ar: 'شهادات ميل وشهادات منشأ من مورد الصاج، وقياسات جلفنة من معمل مستقل. الشهادات دي بتاعة الموردين، مش شهادات ISO للمصنع.',
+      ar: 'شهادات ميل ومنشأ من مورد الصاج، وقياسات جلفنة من معمل مستقل. والـISO اللي في بروفايلنا شهادات موردين، مش شهادة للمصنع.',
       en: 'Mill test certificates and certificates of origin from the steel supplier, plus zinc-coating measurements from an independent lab. Those are the suppliers’ certificates, not ISO certificates for the factory.',
     },
   },
   {
     q: { ar: 'مدة التوريد كام؟', en: 'What is the lead time?' },
     a: {
-      ar: 'مش معلنة في ملف الشركة، ومش هنجيب رقم من عندنا. المدة بتتحدد في العرض حسب المقاس والكمية، وبنكتبها في العرض نفسه.',
+      ar: 'المدة بتتحدد في العرض حسب المقاس والكمية، وبتتكتب في العرض نفسه.',
       en: 'Not stated in the company profile, and we will not make a number up. It is set in the quotation by size and quantity, and written into the quotation itself.',
     },
   },
   {
-    q: { ar: 'في حد أدنى للطلب؟', en: 'Is there a minimum order?' },
+    q: { ar: 'فيه حد أدنى للطلب؟', en: 'Is there a minimum order?' },
     a: {
-      ar: 'مش مذكور في الملف. اسأل على واتساب واكتب المقاسات، وهنرد بالتفاصيل.',
+      ar: 'ابعت المقاسات والكمية على واتساب، والرد بيوصلك بالتفاصيل.',
       en: 'Not stated in the profile. Ask on WhatsApp with the sizes and we will answer with the details.',
     },
   },
   {
-    q: { ar: 'بتوصلوا فين؟', en: 'Where do you deliver?' },
+    q: { ar: 'بتوصّلوا فين؟', en: 'Where do you deliver?' },
     a: {
-      ar: 'كل المشاريع اللي في قائمة المراجع في مصر. التوريد برّه مصر مش مذكور في الملف، فمش هنأكده من غير ما نسأل.',
+      ar: 'بنورّد لمشاريع في مصر. والتوريد برّه مصر بندرسه لكل مشروع لوحده.',
       en: 'Every project in the reference list is in Egypt. Delivery outside Egypt is not stated in the profile, so we will not confirm it without asking.',
     },
   },
   {
     q: { ar: 'أبعت المقاسات إزاي؟', en: 'How do I send sizes?' },
     a: {
-      ar: 'على واتساب على الرقم اللي في الموقع. اكتب نوع الدكت والمقاسات والسماكة، وأي رسومات أو جداول تبعتها في نفس المحادثة.',
+      ar: 'على واتساب على الرقم اللي في الموقع: نوع الدكت، المقاسات، السماكة، وأي رسومات أو جداول في نفس المحادثة.',
       en: 'On WhatsApp, to the number on the site. Write the duct type, sizes and gauge, and send any drawings or schedules in the same conversation.',
     },
   },
@@ -109,7 +109,7 @@ export function ProcessPage({ lang }: { lang: Lang }) {
           <h1 className="t-display max-w-[18ch]">{ar ? 'من اللفة للاعتماد' : 'From coil to approval'}</h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'أربع ماكينات بأسمائها في ملف الشركة، وكل قطعة بتعدّي على فحص قبل ما تتسلّم.'
+              ? 'أربع ماكينات بأسمائها، وكل قطعة بتتفحص قبل التسليم.'
               : 'Four machines named in the company profile, and every piece is inspected before it is delivered.'}
           </p>
         </div>
@@ -123,13 +123,13 @@ export function ProcessPage({ lang }: { lang: Lang }) {
                 <p className="ltr-label tnum text-[12px] font-semibold uppercase tracking-wide text-brand" dir="ltr">{m.n}</p>
                 <h2 className="t-h3 mt-1">{T(m.t, lang)}</h2>
                 <p className="mt-2 max-w-[34ch] text-[14px] leading-7 text-muted">{T(m.d, lang)}</p>
-                <p className="tnum t-cap mt-2 text-[11px]">{m.src}</p>
+                <p className="tnum t-cap mt-2 text-[11px]">{T(m.src, lang)}</p>
               </div>
             ))}
           </div>
           <p className="t-cap mt-7 max-w-[62ch] text-[13px]">
             {ar
-              ? 'وفيه برضه برامج MEP للـnesting وتسمية القطع (ص 128 و151 و167). مفيش أرقام طاقة إنتاجية في الملف، فمفيش أرقام هنا.'
+              ? 'وفيه برضه برامج MEP للـnesting وتسمية القطع.'
               : 'MEP software handles nesting and tagging (pp. 128, 151 and 167). The profile gives no capacity figures, so none appear here.'}
           </p>
         </div>
@@ -157,7 +157,7 @@ export function ProcessPage({ lang }: { lang: Lang }) {
             <h2 className="t-h2 mt-3">{ar ? 'اللي بيسأل عنه المقاول' : 'What contractors ask'}</h2>
             <p className="t-cap mt-3 max-w-[34ch] text-[13px]">
               {ar
-                ? 'الإجابات من الملف. اللي الملف ساكت عنه، مكتوب إنه مش معلن.'
+                ? 'أسئلة بتتكرر من المقاولين والاستشاريين.'
                 : 'Answers from the profile. Where the profile is silent, the answer says so.'}
             </p>
           </div>

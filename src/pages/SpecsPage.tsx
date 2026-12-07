@@ -93,11 +93,6 @@ export function SpecsPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <p className="t-cap mt-5 max-w-[62ch] text-[13px]">
-            {ar
-              ? 'المعايير دي بأسماء ملف الشركة. مفيش معيار أو شهادة مكتوبة هنا من غير مرجع صفحة.'
-              : 'These are the standards as the profile names them. No standard or certificate appears here without a page reference.'}
-          </p>
         </div>
       </section>
 
@@ -105,10 +100,14 @@ export function SpecsPage({ lang }: { lang: Lang }) {
         <div className="container-x flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
-            <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">{T(COZY.closing.sub, lang)}</p>
+            <p className="mt-3 max-w-[44ch] text-[14px] leading-7 text-white/70">
+              {T({ ar: 'ابعت المقاسات ورقم المشروع على واتساب، ونجهز ملف الاعتماد.', en: '' }, lang)}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">{T(COZY.closing.title, lang)}</Link>
+            <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">
+              {T({ ar: 'اطلب ملف الاعتماد للمشروع', en: '' }, lang)}
+            </Link>
             <a href={CONTACT.phoneHref} className="tnum text-[15px] text-white/80 hover:text-white" dir="ltr">{CONTACT.phoneDisplay}</a>
           </div>
         </div>

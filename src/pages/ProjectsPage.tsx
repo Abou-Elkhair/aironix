@@ -37,11 +37,11 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <span>{T(c.kicker, lang)}</span>
           </nav>
           <h1 className="t-display max-w-[22ch]">
-            {ar ? '32 مشروع، و14 بمستند اعتماد' : '32 projects, 14 with approval papers'}
+            {ar ? '32 مشروع، و14 منهم بمستند اعتماد' : '32 projects, 14 with approval papers'}
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'كل مشروع هنا من ملف الشركة، بالمقاول والاستشاري زي ما هما مكتوبين فيه. الـ14 الأخيرة ليها ورقة اعتماد أو مراجعة، وهي الوحيدة اللي ليها تواريخ.'
+              ? 'كل مشروع هنا بالمقاول والاستشاري اللي اشتغلوا عليه. و14 منهم عندنا ورقة اعتماد أو مراجعة مستشار، وهي الوحيدة اللي ليها تواريخ.'
               : 'Every project comes from the company profile, contractor and consultant as printed. The last fourteen carry an approval letter or review sheet, and they are the only ones with dates.'}
           </p>
           <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 md:grid-cols-4">
@@ -106,7 +106,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             ))}
           </ul>
           {list.length === 0 && (
-            <p className="t-cap mt-6">{ar ? 'مفيش مشروع بالاسم ده.' : 'No project matches that.'}</p>
+            <p className="t-cap mt-6">{ar ? 'مفيش مشروع بالاسم ده. جرّب اسم المقاول أو الاستشاري.' : 'No project matches that.'}</p>
           )}
         </div>
       </section>
@@ -116,7 +116,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
           <h2 className="t-h2">{ar ? 'بمستند اعتماد' : 'With an approval document'}</h2>
           <p className="t-body mt-3 max-w-[56ch] text-muted">
             {ar
-              ? 'الـ14 مشروع اللي في الملف لها ورقة: خطاب اعتماد، أو مراجعة مستشار، أو قائمة موردين معتمدة. التواريخ هي تواريخ المستندات نفسها.'
+              ? 'الـ14 دول عندنا ورقتهم: خطاب اعتماد، أو مراجعة مستشار، أو قائمة موردين معتمدة. والتواريخ هي تواريخ المستندات نفسها.'
               : 'The fourteen projects the profile has a paper for: an approval letter, a consultant review or an approved vendor list. The dates are the documents’ own.'}
           </p>
           <ul className="mt-8 border-t border-line">
@@ -148,7 +148,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="t-h2">{ar ? 'المكاتب الاستشارية' : 'Consultant offices'}</h2>
               <p className="tnum t-cap text-[12px]">
-                {ar ? '21 مكتبًا · ملف الشركة ص 15' : '21 offices · profile p. 15'}
+                {ar ? '21 مكتب · بروفايلنا ص 15' : '21 offices · profile p. 15'}
               </p>
             </div>
             <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-7">
@@ -168,7 +168,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="t-h2">{ar ? 'المقاولون والمطوّرون' : 'Contractors and developers'}</h2>
               <p className="tnum t-cap text-[12px]">
-                {ar ? '24 شركة · ملف الشركة ص 14' : '24 companies · profile p. 14'}
+                {ar ? '24 شركة · بروفايلنا ص 14' : '24 companies · profile p. 14'}
               </p>
             </div>
             <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
@@ -180,7 +180,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             </ul>
             <p className="t-cap mt-4 max-w-[60ch] text-[12px]">
               {ar
-                ? 'اللوجو الذهبي هو الهيئة الهندسية للقوات المسلحة، زي ما أكّدت.'
+                ? 'اللوجو الذهبي هو الهيئة الهندسية للقوات المسلحة.'
                 : 'The gold emblem is the Armed Forces Engineering Authority, as confirmed.'}
             </p>
           </Reveal>

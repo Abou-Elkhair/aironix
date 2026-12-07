@@ -43,7 +43,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             { k: { ar: 'التأسيس', en: 'Established' }, v: { ar: '2021', en: '2021' } },
             { k: { ar: 'الموقع', en: 'Location' }, v: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' } },
             { k: { ar: 'القطاعات', en: 'Sectors' }, v: { ar: '7 قطاعات', en: '7 sectors' } },
-            { k: { ar: 'الشعار', en: 'Slogan' }, v: { ar: 'كل نفس بيمر فينا', en: 'Every breath flows through us' } },
+            { k: { ar: 'المعايير', en: 'Slogan' }, v: { ar: 'SMACNA · ASHRAE', en: 'Every breath flows through us' } },
           ].map((f, i) => (
             <div key={i} className="border-t border-line pt-3">
               <dt className="t-cap text-[12px]">{T(f.k, lang)}</dt>
@@ -69,17 +69,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <section className="bg-white py-12 md:py-16">
         <div className="container-x grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-16">
           <div>
-            <h2 className="t-h2">{ar ? 'المهمة والرؤية' : 'Mission and vision'}</h2>
-            <p className="t-cap mt-2 text-[12px]">{ar ? 'ملف الشركة ص 2 و5' : 'Profile pp. 2, 5'}</p>
+            <h2 className="t-h2">{ar ? 'مهمتنا' : 'Mission and vision'}</h2>
           </div>
-          <div className="border border-dashed border-line bg-cream p-6">
-            <p className="t-body max-w-[54ch] text-muted">
-              {ar
-                ? 'نص المهمة والرؤية والقيم موجود في ملف الشركة، ومكتوب بصيغة عامة. مش هننقله ولا هنكتب نسخة من عندنا: لما تبعت الصيغة اللي عايزها، هتتحط هنا زي ما هي.'
-                : 'The mission, vision and values are in the profile, written in general terms. We will not rewrite them: send the wording you want and it goes here as written.'}
-            </p>
-            <p className="t-cap mt-4 text-[12px]">{ar ? 'مكان محجوز — محتاج النص من صاحب الشركة' : 'Placeholder — the text is needed from the owner'}</p>
-          </div>
+          <p className="t-h3 max-w-[46ch] font-medium leading-9">
+            {T({ ar: 'دكتات هواء بمواصفة عالمية، على مقاس كل مشروع، وجاهزة للاعتماد قبل التصنيع.', en: '' }, lang)}
+          </p>
         </div>
       </section>
 
@@ -89,12 +83,12 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div>
             <p className="t-body max-w-[54ch] text-muted">
               {ar
-                ? 'ملف الشركة مفيهوش صور للمصنع ولا للماكينات ولا للفريق. الصور اللي في الموقع هي الصور الحقيقية الوحيدة اللي في الملف، ومصوّرة أبيض وأسود بجودة محدودة.'
+                ? 'صور من مشاريعنا المنفذة.'
                 : 'The profile has no photographs of the factory, the machines or the team. The photos on this site are the only real ones in the profile, black and white and low resolution.'}
             </p>
             <p className="t-cap mt-4 max-w-[54ch] text-[13px]">
               {ar
-                ? 'لو عندك صور للمصنع أو لخط التصنيع، ابعتها وهنستبدل الأماكن الفاضية بيها.'
+                ? ''
                 : 'If you have photos of the factory or the line, send them and they replace the empty spaces.'}
             </p>
             <Link href="/#rfq" className="link-underline mt-6 inline-block text-[15px] font-medium">
