@@ -30,7 +30,7 @@ export function SiteHeader({ lang, onToggleLang }: { lang: Lang; onToggleLang: (
           <button
             type="button"
             onClick={onToggleLang}
-            className="rounded border border-line px-2 py-1 text-[13px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+            className="min-h-11 min-w-11 rounded border border-line px-2 py-1 text-[13px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             aria-label={ar ? 'Switch to English' : 'التبديل إلى العربية'}
           >
             {ar ? 'EN' : 'ع'}
@@ -40,7 +40,7 @@ export function SiteHeader({ lang, onToggleLang }: { lang: Lang; onToggleLang: (
           </Link>
           <button
             type="button"
-            className="lg:hidden"
+            className="grid size-11 place-items-center lg:hidden"
             aria-expanded={open}
             aria-label={ar ? 'القائمة' : 'Menu'}
             onClick={() => setOpen((v) => !v)}

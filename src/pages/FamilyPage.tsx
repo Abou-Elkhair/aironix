@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { HOME, SPECS, CONTACT } from '../content.js';
 import { COZY } from '../site/cozy.js';
 import { FAMILIES, type Family } from '../site/products';
@@ -9,14 +9,31 @@ const Duct3D = lazy(() => import('../components/Duct3D'));
 
 export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
   const ar = lang === 'ar';
-  const [wide, setWide] = useState(false);
+  const viewer = useRef<HTMLDivElement>(null);
+  const [interactive, setInteractive] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 900px)');
-    const on = () => setWide(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
+    const host = viewer.current;
+    if (!host) return;
+    const display = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    const connection = (navigator as Navigator & {
+      connection?: EventTarget & { saveData?: boolean; effectiveType?: string }
+    }).connection;
+    let nearby = false;
+    const update = () => setInteractive(nearby && display.matches && !connection?.saveData &&
+      !/2g/.test(connection?.effectiveType ?? ''));
+    const observer = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      update();
+    }, { rootMargin: '180px' });
+    observer.observe(host);
+    display.addEventListener('change', update);
+    connection?.addEventListener('change', update);
+    return () => {
+      observer.disconnect();
+      display.removeEventListener('change', update);
+      connection?.removeEventListener('change', update);
+    };
+  }, [family.slug]);
   const blocks = SPECS.blocks.filter((b: any) => family.blocks.includes(b.id));
   const others = FAMILIES.filter((f) => f.slug !== family.slug).slice(0, 4);
 
@@ -75,12 +92,12 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
         </div>
       </section>
 
-      {family.slug === 'rectangular-duct' && wide && (
+      {family.slug === 'rectangular-duct' && (
         <section className="pt-10 md:pt-14">
           <div className="container-x">
-            <div className="overflow-hidden rounded-[24px] bg-paper">
+            <div ref={viewer} className="overflow-hidden rounded-[24px] bg-paper">
               <Suspense fallback={<ProductArt kind="rect" className="aspect-[3/2] w-full" />}>
-                <Duct3D lang={lang} />
+                {interactive ? <Duct3D key={lang} lang={lang} /> : <ProductArt kind="rect" className="aspect-[3/2] w-full" />}
               </Suspense>
             </div>
           </div>

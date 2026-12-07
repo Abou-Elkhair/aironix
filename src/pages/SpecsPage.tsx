@@ -100,12 +100,12 @@ export function SpecsPage({ lang }: { lang: Lang }) {
           <div>
             <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
             <p className="mt-3 max-w-[44ch] text-[14px] leading-7 text-white/70">
-              {T({ ar: 'ابعت المقاسات ورقم المشروع على واتساب، ونجهز ملف الاعتماد.', en: '' }, lang)}
+              {T({ ar: 'ابعت المقاسات ورقم المشروع على واتساب، ونجهز ملف الاعتماد.', en: 'Send the dimensions and project reference on WhatsApp for a submittal file.' }, lang)}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">
-              {T({ ar: 'اطلب ملف الاعتماد للمشروع', en: '' }, lang)}
+              {T({ ar: 'اطلب ملف الاعتماد للمشروع', en: 'Request the project submittal' }, lang)}
             </Link>
             <a href={CONTACT.phoneHref} className="tnum text-[15px] text-white/80 hover:text-white" dir="ltr">{CONTACT.phoneDisplay}</a>
           </div>

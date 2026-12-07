@@ -141,7 +141,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
           <p className="t-cap mt-8 max-w-[62ch] text-[13px]">
             {ar
               ? 'محتاج مستند معيّن للاعتماد؟ اطلبه على واتساب.'
-              : 'No association or chamber membership is claimed anywhere in the profile. If you hold a certificate or membership that is not here, send it and we will add it in the same form.'}
+              : 'Request a specific approval document on WhatsApp.'}
           </p>
         </div>
       </section>

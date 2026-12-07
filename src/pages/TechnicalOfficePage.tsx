@@ -45,12 +45,9 @@ const CAPS = [
 ];
 
 const FILES = [
-  { t: { ar: 'البروفايل الكامل', en: 'Company profile' }, m: 'PDF' },
-  { t: { ar: 'جدول تصنيع الدكتات المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF' },
-  { t: { ar: 'جدول الدكتات الدائرية', en: 'Round duct construction sheet' }, m: 'PDF' },
-  { t: { ar: 'جدول الأسود الملحوم', en: 'Welded black steel sheet' }, m: 'PDF' },
-  { t: { ar: 'نماذج اعتماد ومراجعات استشاريين', en: 'Approvals and consultant returns' }, m: 'PDF' },
-  { t: { ar: 'شهادات الميل والمنشأ', en: 'Mill test and origin certificates' }, m: 'PDF' },
+  { t: { ar: 'بروفايل الشركة', en: 'Company profile' }, file: 'aironix-company-profile.pdf' },
+  { t: { ar: 'كتالوج الدامبرز', en: 'Damper catalogue' }, file: 'aironix-dampers-catalogue.pdf' },
+  { t: { ar: 'جداول سماكات الصاج', en: 'Sheet-metal thickness schedules' }, file: 'aironix-smacna-thickness-schedules.pdf' },
 ];
 
 const STANDARDS = ['SMACNA', 'ASHRAE', 'NFPA 90A', 'NFPA 96', 'AMCA 500-D'];
@@ -108,21 +105,21 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
           <h2 className="t-h2">{ar ? 'الملفات' : 'Files'}</h2>
           <p className="t-body mt-3 max-w-[56ch] text-muted">
             {ar
-              ? 'الملفات اللي بنبعت منها للاستشاري. اطلب اللي محتاجه على واتساب وبنبعته مع العرض.'
-              : 'These documents exist in the printed profile. The digital copies go here once they are ready. We will not post a file that is not ours.'}
+              ? 'حمّل الملف المناسب للمراجعة الفنية.'
+              : 'Download the file you need for technical review.'}
           </p>
           <ul className="mt-7 border-t border-line">
             {FILES.map((f, i) => (
               <li key={i} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 border-b border-line py-4 md:grid-cols-[1.8fr_1fr_auto_auto] md:gap-8">
                 <span className="text-[15px] font-medium leading-7 text-ink">{T(f.t, lang)}</span>
-                <span className="tnum t-cap hidden text-[12px] md:block">{f.m}</span>
+                <span className="tnum t-cap hidden text-[12px] md:block">PDF</span>
                 <a
-                  href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(T(f.t, lang))}`}
+                  href={`/downloads/${f.file}`} download
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-white"
                 >
-                  {T({ ar: 'اطلبه على واتساب', en: 'Request it on WhatsApp' }, lang)}
+                  {T({ ar: 'حمّل الملف', en: 'Download PDF' }, lang)}
                 </a>
               </li>
             ))}

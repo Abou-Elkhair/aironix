@@ -36,11 +36,13 @@ export default function Duct3D({ onFail, lang = 'ar' }: { onFail?: () => void; l
         cv.style.height = '100%';
         cv.style.display = 'block';
         cv.style.touchAction = 'none';
-        cv.setAttribute('aria-label', 'Interactive 3D rectangular duct');
+        cv.setAttribute('role', 'img');
+        cv.setAttribute('aria-label', lang === 'ar' ? 'دكت مستطيل بطول 1150 مم وسمك 0.7 مم' : 'Rectangular duct, 1150 mm long with 0.7 mm sheet');
 
         const scene = new THREE.Scene();
         buildStudio(THREE, scene, renderer, 1024);
         await addEnvironment(THREE, scene, renderer);
+        if (disposed) { scene.environment?.dispose(); renderer.dispose(); cv.remove(); return; }
         const part = buildPart(THREE, 'rect');
         scene.add(part);
         const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 80);
@@ -84,38 +86,45 @@ export default function Duct3D({ onFail, lang = 'ar' }: { onFail?: () => void; l
         const ro = new ResizeObserver(resize);
         ro.observe(el);
 
-        let dragging = false, lastX = 0, lastY = 0;
-        const onDown = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; cv.setPointerCapture?.(e.pointerId); };
-        const onMove = (e: PointerEvent) => {
-          if (!dragging) return;
-          target.az -= (e.clientX - lastX) * 0.008;
-          target.el = Math.max(0.05, Math.min(1.35, target.el + (e.clientY - lastY) * 0.006));
-          lastX = e.clientX; lastY = e.clientY;
+        const pointers = new Map<number, { x: number; y: number }>();
+        const distance = () => {
+          const [a, b] = [...pointers.values()];
+          return b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
         };
-        const onUp = () => { dragging = false; };
+        const onDown = (e: PointerEvent) => {
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          cv.setPointerCapture(e.pointerId);
+        };
+        const onMove = (e: PointerEvent) => {
+          const previous = pointers.get(e.pointerId);
+          if (!previous) return;
+          const before = distance();
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          const after = distance();
+          if (before && after) {
+            target.r = Math.max(base.dist * 0.5, Math.min(base.dist * 1.6, target.r * before / after));
+          } else {
+            target.az -= (e.clientX - previous.x) * 0.008;
+            target.el = Math.max(0.05, Math.min(1.35, target.el + (e.clientY - previous.y) * 0.006));
+          }
+        };
+        const onUp = (e: PointerEvent) => { pointers.delete(e.pointerId); };
         const onWheel = (e: WheelEvent) => {
           e.preventDefault();
           target.r = Math.max(base.dist * 0.5, Math.min(base.dist * 1.6, target.r + e.deltaY * 0.004 * base.dist * 0.2));
         };
         cv.addEventListener('pointerdown', onDown);
         cv.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        cv.addEventListener('lostpointercapture', onUp);
         cv.addEventListener('wheel', onWheel, { passive: false });
 
         const ar = lang === 'ar';
-        const anchors = [
-          { key: 'L', text: 'L · 1150 mm', pos: [0, 0.0, W / 2 + 0.06], dim: 'front' },
-          { key: 'W', text: ar ? 'W · حسب الطلب' : 'W · to order', pos: [center.x + L / 2 + 0.05, 0.0, 0] },
-          { key: 'H', text: ar ? 'H · حسب الطلب' : 'H · to order', pos: [center.x - L / 2 - 0.05, H / 2, W / 2 + 0.05] },
-          { key: 'g', text: '0.7 – 1.2 mm · 24 – 18 ga', pos: [center.x + 0.3, H + 0.08, W / 2 - 0.1] },
-        ];
-        void anchors;
         const v = new THREE.Vector3();
         const pts: [string, string, any][] = [
           ['L', 'L · 1150 mm', new THREE.Vector3(center.x, 0.0, center.z + W / 2 + 0.12)],
           ['W', ar ? 'W · حسب الطلب' : 'W · to order', new THREE.Vector3(center.x + L / 2 + 0.05, 0.0, center.z)],
           ['H', ar ? 'H · حسب الطلب' : 'H · to order', new THREE.Vector3(center.x - L / 2 - 0.1, H / 2, center.z + W / 2 + 0.1)],
-          ['g', '0.7 – 1.2 mm · 24 – 18 ga', new THREE.Vector3(center.x + 0.3, H + 0.1, center.z + W / 2 - 0.1)],
+          ['g', '0.7 mm · 24 ga', new THREE.Vector3(center.x + 0.3, H + 0.1, center.z + W / 2 - 0.1)],
         ];
         const project = () => {
           const w = el.clientWidth || 1, h = el.clientHeight || 1;
@@ -145,12 +154,13 @@ export default function Duct3D({ onFail, lang = 'ar' }: { onFail?: () => void; l
           ro.disconnect();
           cv.removeEventListener('pointerdown', onDown);
           cv.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
+          cv.removeEventListener('lostpointercapture', onUp);
           cv.removeEventListener('wheel', onWheel);
           scene.traverse((o: any) => {
             if (o.geometry) o.geometry.dispose();
             if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m: any) => m.dispose());
           });
+          scene.environment?.dispose();
           renderer.dispose();
           if (cv.parentNode) cv.parentNode.removeChild(cv);
         };
@@ -181,4 +191,4 @@ export default function Duct3D({ onFail, lang = 'ar' }: { onFail?: () => void; l
     </div>
   );
 }
-const ar0 = (l: string) => (l === 'ar' ? 'اسحب للدوران · عجلة الماوس للتقريب' : 'Drag to orbit, scroll to zoom');
+const ar0 = (l: string) => (l === 'ar' ? 'الطول 1150 مم · السماكة 0.7 مم · العرض والارتفاع حسب الرسم. اسحب للدوران وقرّب بإصبعين أو بعجلة الماوس.' : 'Length 1150 mm · gauge 0.7 mm · width and height to drawing. Drag to orbit, pinch or scroll to zoom.');

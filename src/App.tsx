@@ -120,13 +120,31 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
   '/projects': {
     title: { ar: 'المشاريع | AIRONIX', en: 'Projects | AIRONIX' },
     desc: {
-      ar: '32 مشروع بأسماء المقاول والاستشاري، و14 منهم بمستند اعتماد.',
-      en: '32 reference projects with the contractor and consultant named, and 14 with approval documents.',
+      ar: 'قائمة المشاريع بالمقاولين والاستشاريين ومراجعات المواد المتاحة.',
+      en: 'Project references, contractors, consultants and selected material reviews.',
     },
   },
 };
 
 function WhatsAppFab({ lang }: { lang: Lang }) {
+  const [raised, setRaised] = useState(false);
+  const path = usePath();
+  useEffect(() => {
+    const submit = document.querySelector<HTMLButtonElement>('form button[type="submit"]');
+    if (!submit) { setRaised(false); return; }
+    const update = () => {
+      const rect = submit.getBoundingClientRect();
+      const bottom = window.innerHeight;
+      setRaised(rect.bottom > bottom - 76 && rect.top < bottom - 12);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [path]);
   const label = lang === 'ar' ? 'كلّمنا على واتساب' : 'Message us on WhatsApp';
   return (
     <a
@@ -134,7 +152,8 @@ function WhatsAppFab({ lang }: { lang: Lang }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(12,59,58,.6)] transition-transform duration-200 hover:-translate-y-0.5 print:hidden"
+      style={raised ? { bottom: 'calc(6.5rem + env(safe-area-inset-bottom))' } : undefined}
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(12,59,58,.6)] transition-transform duration-200 hover:-translate-y-0.5 print:hidden"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.02c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.14.82.84-3.07-.2-.32a8.1 8.1 0 0 1-1.24-4.31c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.12-8.12 8.12zm4.46-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z" />
@@ -147,7 +166,7 @@ export default function App() {
   const path = usePath();
   const [lang, setLang] = useState<Lang>(() => {
     try {
-      return (localStorage.getItem('aironix-lang') as Lang) || 'ar';
+      return localStorage.getItem('aironix-lang') === 'en' ? 'en' : 'ar';
     } catch {
       return 'ar';
     }

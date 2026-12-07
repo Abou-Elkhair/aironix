@@ -3,7 +3,7 @@ import { PARTNERS } from '../site/partners';
 import { Link, T, type Lang } from './ui';
 import type { Party, ProjectCardData } from '../site/projectCards';
 
-const CHIP = { ar: 'مستند اعتماد', en: 'Approval document' };
+const CHIP = { ar: 'مراجعة فنية', en: 'Technical review' };
 
 const STOP = new Set(['for', 'and', 'of', 'the', '&', 'ltd', 'ltd.', 'co', 'co.', 's.a.', 'llc', 'inc', 'inc.']);
 const TONES = ['var(--color-brand)', 'var(--color-brand-dark)', 'var(--color-accent)'];

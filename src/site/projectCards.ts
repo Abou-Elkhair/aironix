@@ -57,17 +57,9 @@ export const HOME_PROJECT_CARDS: ProjectCardData[] = [
     alt: { ar: 'رصيف محطة مترو أنفاق حديث', en: 'Platform of a modern underground metro station' },
   },
   {
-    name: { ar: 'إيبيكو 3: مصنع المستحضرات البيولوجية (مشروع 1250)', en: 'EIPICO 3: Biologicals and Biosimilars Manufacturing Facility (Project 1250)' },
-    contractors: [{ name: 'ROWAD Modern Engineering', logo: 'client_14_rowad_modern_engineering' }],
-    consultants: [{ name: 'EHAF Consultant Engineering', logo: 'consultant_07_ehaf' }],
-    documented: true,
-    photo: 'factory',
-    alt: { ar: 'هيكل مصنع صناعي بخطوط أنابيب وصهاريج', en: 'Industrial plant structure with pipework and tanks' },
-  },
-  {
     name: { ar: 'مصنع غزل المحلة (MHL-208)', en: 'Mehalla Spinning Factory (MHL-208)' },
-    contractors: [{ name: 'Gama' }],
-    consultants: [],
+    contractors: [{ name: 'GAMA' }],
+    consultants: [{ name: 'Howeedy' }],
     documented: true,
     photo: 'factory2',
     alt: { ar: 'مبنى مصنع بهيكل صاج وأعمدة', en: 'Factory building with a steel frame and columns' },
@@ -89,13 +81,5 @@ export const HOME_PROJECT_CARDS: ProjectCardData[] = [
     consultants: [{ name: 'ECG', logo: 'consultant_06_ecg' }],
     photo: 'university',
     alt: { ar: 'مبنى جامعي بسقف معدني وزجاج', en: 'University building with a steel and glass roof' },
-  },
-  {
-    name: { ar: 'القرية الرياضية بالعاصمة الجديدة', en: 'New Capital Sportive Village' },
-    contractors: [{ name: 'Orascom Construction Egypt', logo: 'client_18_orascom_construction' }],
-    consultants: [{ name: 'Sabbour Consulting', logo: 'consultant_13_sabbour_consulting' }],
-    documented: true,
-    photo: 'sports',
-    alt: { ar: 'صالة رياضية مغطاة بأرضية ملعب ومدرجات', en: 'Indoor sports hall with a court and seating' },
   },
 ];

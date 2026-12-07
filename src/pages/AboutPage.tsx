@@ -72,7 +72,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <h2 className="t-h2">{ar ? 'مهمتنا' : 'Mission and vision'}</h2>
           </div>
           <p className="t-h3 max-w-[46ch] font-medium leading-9">
-            {T({ ar: 'دكتات هواء بمواصفة عالمية، على مقاس كل مشروع، وجاهزة للاعتماد قبل التصنيع.', en: '' }, lang)}
+            {T({ ar: 'دكتات هواء بمواصفة عالمية، على مقاس كل مشروع، وجاهزة للاعتماد قبل التصنيع.', en: 'Sheet-metal ductwork sized to project drawings and submitted for review before fabrication.' }, lang)}
           </p>
         </div>
       </section>
@@ -81,16 +81,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <div className="container-x grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-16">
           <h2 className="t-h2">{ar ? 'الصور' : 'Photographs'}</h2>
           <div>
-            <p className="t-body max-w-[54ch] text-muted">
-              {ar
-                ? 'صور من مشاريعنا المنفذة.'
-                : 'The profile has no photographs of the factory, the machines or the team. The photos on this site are the only real ones in the profile, black and white and low resolution.'}
-            </p>
-            <p className="t-cap mt-4 max-w-[54ch] text-[13px]">
-              {ar
-                ? ''
-                : 'If you have photos of the factory or the line, send them and they replace the empty spaces.'}
-            </p>
+            <figure className="mb-5">
+              <img src="/site/photo_02_installed_spiral_duct_plant_room.webp" alt={ar ? 'دكتات حلزونية في غرفة الماكينات' : 'Spiral ductwork in a plant room'} className="w-full rounded-2xl" loading="lazy" />
+            </figure>
             <Link href="/#rfq" className="link-underline mt-6 inline-block text-[15px] font-medium">
               {ar ? 'كلّمنا على واتساب' : 'Message us on WhatsApp'}
             </Link>

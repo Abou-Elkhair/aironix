@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CONTACT, HOME } from '../content.js';
 import { COZY } from '../site/cozy.js';
 import { PROJECTS, DOCUMENTED } from '../site/projects';
-import { CONSULTANTS, CLIENTS, logoUrl } from '../site/partners';
+import { CONSULTANTS, logoUrl } from '../site/partners';
 import { Link, Reveal, T, type Lang } from '../components/ui';
 
 export function ProjectsPage({ lang }: { lang: Lang }) {
@@ -13,7 +13,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
   const needle = q.trim().toLowerCase();
   const list = needle
     ? PROJECTS.filter((p) =>
-        [T(p.name, lang), p.place ? T(p.place, lang) : '', ...p.contractors, ...p.consultants]
+        [p.name.ar, p.name.en, p.place ? T(p.place, lang) : '', ...p.contractors, ...p.consultants]
           .join(' ')
           .toLowerCase()
           .includes(needle)
@@ -37,14 +37,14 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <span>{T(c.kicker, lang)}</span>
           </nav>
           <h1 className="t-display max-w-[22ch]">
-            {ar ? '32 مشروع، و14 منهم بمستند اعتماد' : '32 projects, 14 with approval papers'}
+            {ar ? '32 بند في قائمة المشاريع' : '32 project references'}
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'كل مشروع هنا بالمقاول والاستشاري اللي اشتغلوا عليه. و14 منهم عندنا ورقة اعتماد أو مراجعة مستشار، وهي الوحيدة اللي ليها تواريخ.'
-              : 'Every project comes from the company profile, contractor and consultant as printed. The last fourteen carry an approval letter or review sheet, and they are the only ones with dates.'}
+              ? 'ابحث باسم المشروع أو المقاول أو الاستشاري.'
+              : 'Search by project, contractor or consultant.'}
           </p>
-          <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 md:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 md:grid-cols-2">
             {COZY.proof.stats.map((s: any) => (
               <div key={s.n}>
                 <dt className="tnum text-[34px] font-semibold leading-none text-brand md:text-[42px]">{s.n}</dt>
@@ -112,11 +112,11 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
 
       <section className="bg-white py-12 md:py-16">
         <div className="container-x">
-          <h2 className="t-h2">{ar ? 'بمستند اعتماد' : 'With an approval document'}</h2>
+          <h2 className="t-h2">{ar ? 'مراجعات فنية مختارة' : 'Selected technical reviews'}</h2>
           <p className="t-body mt-3 max-w-[56ch] text-muted">
             {ar
-              ? 'الـ14 دول عندنا ورقتهم: خطاب اعتماد، أو مراجعة مستشار، أو قائمة موردين معتمدة. والتواريخ هي تواريخ المستندات نفسها.'
-              : 'The fourteen projects the profile has a paper for: an approval letter, a consultant review or an approved vendor list. The dates are the documents’ own.'}
+              ? 'كل مراجعة تخص الخامة أو البند الموصوف فيها.'
+              : 'Each review applies to the material or item described.'}
           </p>
           <ul className="mt-8 border-t border-line">
             {DOCUMENTED.map((d, i) => (
@@ -147,7 +147,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="t-h2">{ar ? 'المكاتب الاستشارية' : 'Consultant offices'}</h2>
               <p className="tnum t-cap text-[12px]">
-                {ar ? '21 مكتب' : '21 offices'}
+                {ar ? '21 جهة' : '21 organisations'}
               </p>
             </div>
             <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-7">
@@ -161,30 +161,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-12 md:py-16">
-        <div className="container-x">
-          <Reveal>
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="t-h2">{ar ? 'المقاولون والمطوّرون' : 'Contractors and developers'}</h2>
-              <p className="tnum t-cap text-[12px]">
-                {ar ? '24 شركة' : '24 companies'}
-              </p>
-            </div>
-            <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
-              {CLIENTS.map((p) => (
-                <li key={p.id} className="flex h-[72px] items-center justify-center rounded-xl bg-white p-2">
-                  <img src={logoUrl(p)} alt={p.name} className="max-h-11 w-auto max-w-full object-contain" loading="lazy" />
-                </li>
-              ))}
-            </ul>
-            <p className="t-cap mt-4 max-w-[60ch] text-[12px]">
-              {ar
-                ? 'اللوجو الذهبي هو الهيئة الهندسية للقوات المسلحة.'
-                : 'The gold emblem is the Armed Forces Engineering Authority, as confirmed.'}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+
 
       <section className="bg-deep py-12 text-white md:py-16">
         <div className="container-x flex flex-wrap items-end justify-between gap-6">

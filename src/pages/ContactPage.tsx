@@ -1,3 +1,4 @@
+import { QuoteForm } from '../components/QuoteForm';
 import { CONTACT } from '../content.js';
 import { Link, T, type Lang } from '../components/ui';
 
@@ -77,20 +78,18 @@ export function ContactPage({ lang }: { lang: Lang }) {
       </section>
 
       <section className="bg-deep py-12 text-white md:py-16">
-        <div className="container-x flex flex-wrap items-end justify-between gap-6">
+        <div className="container-x grid gap-8 lg:grid-cols-2">
           <div>
             <h2 className="t-h2 max-w-[24ch] text-white">
               {ar ? 'عندك رسومات جاهزة؟' : 'Have drawings ready?'}
             </h2>
             <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">
               {ar
-                ? 'ابعت الملفات على واتساب وهنرد بالعرض. مفيش فورم ومفيش رفع ملفات على الموقع.'
-                : 'Send the files on WhatsApp and we answer with a quotation. No form, no uploads on the site.'}
+                ? 'اكتب النوع والمقاسات والسماكة والكمية، وبعدها ارفق الرسومات في محادثة واتساب.'
+                : 'Enter the duct type, sizes, gauge and quantity, then attach your drawings in WhatsApp.'}
             </p>
           </div>
-          <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary bg-accent hover:bg-accent/90">
-            {ar ? 'ابعت على واتساب' : 'Send on WhatsApp'}
-          </a>
+          <QuoteForm lang={lang} />
         </div>
       </section>
     </>

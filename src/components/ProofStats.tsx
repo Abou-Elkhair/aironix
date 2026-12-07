@@ -63,7 +63,7 @@ export function ProofStats({ stats, lang }: { stats: any[]; lang: Lang }) {
   }, []);
 
   return (
-    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-9 md:mt-8 md:grid-cols-4 md:gap-x-8">
+    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-9 md:mt-8 md:grid-cols-2 md:gap-x-8">
       {stats.map((s: any, i: number) => (
         <div
           key={s.n}

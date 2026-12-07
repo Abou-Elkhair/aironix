@@ -1,4 +1,5 @@
-import { CONTACT, FOOTER, HOME, NAV } from '../content.js';
+import { FAMILIES } from '../site/products';
+import { CONTACT, FOOTER } from '../content.js';
 import { Link, T, type Lang } from './ui';
 
 export function SiteFooter({ lang }: { lang: Lang }) {
@@ -10,15 +11,14 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <div>
             <p className="text-[19px] font-bold tracking-[0.2em] text-ink">AIRONIX</p>
             <p className="t-cap mt-3 max-w-[34ch]">{T(CONTACT.brandArabic, lang)}</p>
-            <p className="mt-6 text-[13px] uppercase tracking-[0.14em] text-brand">{CONTACT.slogan}</p>
           </div>
 
           <div>
             <p className="t-cap mb-4 text-ink">{T(FOOTER.cols.products, lang)}</p>
             <ul className="space-y-2 text-[15px]">
-              {HOME.products.items.map((p: any) => (
-                <li key={p.id}>
-                  <Link href={p.href} className="link-line">
+              {FAMILIES.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/products/${p.slug}`} className="link-line">
                     {T(p.name, lang)}
                   </Link>
                 </li>

@@ -299,7 +299,7 @@ export const HOME = {
       name: { ar: 'الاسم', en: 'Name' },
       company: { ar: 'الشركة أو المشروع', en: 'Company / project' },
       phone: { ar: 'الموبايل', en: 'Phone' },
-      note: { ar: 'نوع الدكت والمقاسات', en: 'Duct type and sizes' },
+      note: { ar: 'نوع الدكت والمقاسات والسماكة والكمية', en: 'Duct type, sizes, gauge and quantity' },
     },
     submit: { ar: 'إرسال على واتساب', en: 'Send on WhatsApp' },
     mailAlt: { ar: 'أو ابعت على الإيميل', en: 'Or send an email' },

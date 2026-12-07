@@ -56,7 +56,7 @@ export function ProductCard({ family, lang }: { family: Family; lang: Lang }) {
             className="btn btn-sm bg-ink text-white hover:bg-brand"
           >
             <span aria-hidden className="text-[15px] leading-none">+</span>
-            {ar ? 'أطلب عرض' : 'Add to quote'}
+            {ar ? 'أطلب عرض' : 'Request a quote'}
           </a>
         </div>
       </div>

@@ -4,32 +4,30 @@ export const COZY = {
     kicker: { ar: 'مصنع دكتات صاج · التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
     title: {
       ar: 'بنصنّع دكتات الصاج على مواصفة SMACNA',
-      en: 'We make the ductwork that runs Egypt’s projects',
+      en: 'Sheet-metal ductwork built to SMACNA',
     },
     sub: {
       ar: 'بنصنّع ونورّد دكتات مستطيلة ودائريّة، وكل توريدة بملف اعتماد وشهادات ميل قبل الشحن.',
-      en: 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors on the New Capital, Alamein, the metro and hospital projects, and deliver with a submittal file and mill certificates.',
+      en: 'Rectangular and round ductwork, supplied with a submittal file and mill certificates.',
     },
     cta1: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
     cta2: { ar: 'شوف المشاريع', en: 'See the projects' },
     note: {
       ar: 'مجلفن · أسود ملحوم · ستانلس — مستطيل ودائري',
-      en: 'Galvanized · welded black steel · stainless · aluminum · rectangular and round',
+      en: 'Galvanized · welded black steel · stainless · rectangular and round',
     },
     badge: { ar: 'من 2021', en: 'Since 2021' },
   },
   proof: {
     kicker: { ar: '', en: '' },
-    title: { ar: 'مشاريعنا بالأرقام', en: 'These numbers come from the company profile, not from us' },
+    title: { ar: 'قائمة المشاريع والاستشاريين', en: 'Projects and consultants' },
     sub: {
       ar: '',
       en: '',
     },
     stats: [
-      { n: '32', ar: 'مشروع اشتغلنا عليه', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
-      { n: '14', ar: 'مشروع بمستند اعتماد', en: 'projects with a formal approval document' },
-      { n: '21', ar: 'مكتب استشاري', en: 'accredited consultant offices', src: { ar: 'ص 15', en: 'p. 15' } },
-      { n: '24', ar: 'شركة مقاولات ومطوّر', en: 'contractors and developers', src: { ar: 'ص 14', en: 'p. 14' } },
+      { n: '32', ar: 'بند في قائمة المشاريع', en: 'project references' },
+      { n: '21', ar: 'جهة في قائمة الاستشاريين', en: 'organisations in the consultant list' },
     ],
     note: {
       ar: '',
@@ -38,10 +36,10 @@ export const COZY = {
   },
   projects: {
     kicker: { ar: 'المشاريع', en: 'Projects' },
-    title: { ar: '32 مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
+    title: { ar: 'من قائمة المشاريع', en: 'Selected project references' },
     sub: {
-      ar: 'مشاريع من قائمتنا، بالمقاول والاستشاري اللي اشتغلوا عليها.',
-      en: '',
+      ar: 'المقاول والاستشاري لكل مشروع حسب البيانات المتاحة.',
+      en: 'Contractors and consultants are shown where identified.',
     },
     more: { ar: 'كل المشاريع', en: 'The full projects page' },
     contractor: { ar: 'المقاول', en: 'Contractor' },
@@ -49,10 +47,10 @@ export const COZY = {
     notStated: { ar: 'مش معلن', en: 'Not stated in the profile' },
   },
   logos: {
-    kicker: { ar: 'بنشتغل مع', en: 'Who we work with' },
-    title: { ar: 'المكاتب والشركات اللي بنشتغل معاها', en: 'The consultants and contractors we work with' },
+    kicker: { ar: 'الاستشاريون', en: 'Consultants' },
+    title: { ar: 'المكاتب والشركات اللي الاستشاريوناها', en: 'Organisations in the consultant list' },
     sub: {
-      ar: 'مكاتب وشركات من مشاريعنا. القائمة الكاملة في صفحة المشاريع.',
+      ar: 'القائمة الكاملة متاحة في صفحة المشاريع.',
       en: 'Logos from the profile. The full wall is on the projects page.',
     },
     consultants: { ar: 'استشاريون', en: 'Consultants' },
@@ -71,7 +69,7 @@ export const COZY = {
     title: { ar: 'شغل مركّب في غرف الماكينات', en: 'Installed work in plant rooms' },
     sub: {
       ar: 'صور من مشاريعنا المنفذة.',
-      en: 'The only real photographs in the profile, black and white and low resolution.',
+      en: 'Installed rectangular and spiral ductwork.',
     },
     items: [
       { src: '/site/photo_02_installed_spiral_duct_plant_room.webp', ar: 'دكتات حلزونية مركَّبة في غرفة ماكينات', en: 'Installed spiral duct run in a plant room' },
@@ -85,7 +83,7 @@ export const COZY = {
     title: { ar: 'من اللفة للاعتماد', en: 'From coil to approval' },
     sub: {
       ar: 'أربع مراحل، وكل مرحلة بماكينتها.',
-      en: 'These steps use the machines the profile names. No capacity figures, because none are stated.',
+      en: 'Four stages from cutting the sheet to marking parts for delivery.',
     },
   },
   closing: {

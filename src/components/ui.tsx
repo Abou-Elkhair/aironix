@@ -111,8 +111,8 @@ export function SpecTable({
   note?: string;
 }) {
   return (
-    <div className="mt-8 overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse text-start text-[15px]">
+    <div className="mt-8">
+      <table className="hidden w-full md:table border-collapse text-start text-[15px]">
         <thead>
           <tr>
             {columns.map((c, i) => (
@@ -143,6 +143,15 @@ export function SpecTable({
           ))}
         </tbody>
       </table>
+      <div className="space-y-4 md:hidden">
+        {rows.map((row, i) => (
+          <dl key={i} className="grid gap-3 rounded-2xl bg-paper p-4">
+            {row.map((value, j) => (
+              <div key={j}><dt className="t-cap">{columns[j]}</dt><dd className="tnum">{value}</dd></div>
+            ))}
+          </dl>
+        ))}
+      </div>
       {note && <p className="t-cap mt-4 max-w-[62ch]">{note}</p>}
     </div>
   );
