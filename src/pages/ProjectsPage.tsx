@@ -49,7 +49,6 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
               <div key={s.n}>
                 <dt className="tnum text-[34px] font-semibold leading-none text-brand md:text-[42px]">{s.n}</dt>
                 <dd className="mt-2 text-[13px] leading-6 text-ink">{T(s, lang)}</dd>
-                <dd className="tnum mt-1 text-[11px] text-muted">{T(s.src, lang)}</dd>
               </div>
             ))}
           </dl>
@@ -133,7 +132,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
                     </span>
                   )}
                   <p className="t-cap col-span-2 order-4 text-[12px] md:col-span-3">
-                    {T(d.doc, lang)} · <span className="tnum">{d.page}</span>
+                    {T(d.doc, lang)}
                   </p>
                 </div>
               </li>
@@ -148,7 +147,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="t-h2">{ar ? 'المكاتب الاستشارية' : 'Consultant offices'}</h2>
               <p className="tnum t-cap text-[12px]">
-                {ar ? '21 مكتب · بروفايلنا ص 15' : '21 offices · profile p. 15'}
+                {ar ? '21 مكتب' : '21 offices'}
               </p>
             </div>
             <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-7">
@@ -168,7 +167,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="t-h2">{ar ? 'المقاولون والمطوّرون' : 'Contractors and developers'}</h2>
               <p className="tnum t-cap text-[12px]">
-                {ar ? '24 شركة · بروفايلنا ص 14' : '24 companies · profile p. 14'}
+                {ar ? '24 شركة' : '24 companies'}
               </p>
             </div>
             <ul className="grayscale-logos mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">

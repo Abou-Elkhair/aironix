@@ -55,7 +55,6 @@ export function SpecsPage({ lang }: { lang: Lang }) {
                   <ProductArt kind={ART[b.id] || 'rect'} className="hidden h-16 w-24 shrink-0 sm:block" />
                   <div>
                     <h2 className="t-h2 max-w-[32ch]">{T(b.title, lang)}</h2>
-                    <p className="t-cap tnum mt-1 text-[12px]">{T(b.source, lang)}</p>
                   </div>
                 </div>
               </Reveal>

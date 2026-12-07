@@ -10,7 +10,7 @@ const CONSULTANTS = [
       ar: 'القسم 23 — التكييف والتهوية. المنتج Metal Duct، المصنّع Aironix، المنشأ مصر. إصدار EHAF-QS-V.L، يوليو 2022، Rev C0، ورقة 10/19.',
       en: 'Division 23, heating, ventilating and air conditioning. Product: metal duct. Manufacturer: Aironix. Origin: Egypt. Document EHAF-QS-V.L, July 2022, Rev C0, sheet 10/19.',
     },
-    src: { ar: 'ص 18', en: 'p. 18' },
+    src: { ar: '', en: '' },
   },
   {
     who: 'ACE Consulting Engineers',
@@ -19,7 +19,7 @@ const CONSULTANTS = [
       ar: 'بتاريخ 15 سبتمبر 2022: دكتات مجلفنة وسوداء، دامبرز ألومنيوم، وصلة مرنة كانفاس، فتحات هواء، وأبواب كشف على الدكتات.',
       en: 'Dated 15 September 2022: galvanized and black steel duct, aluminium volume dampers, canvas flexible connector, air outlets and duct access doors.',
     },
-    src: { ar: 'ص 19', en: 'p. 19' },
+    src: { ar: '', en: '' },
   },
 ];
 
@@ -28,25 +28,25 @@ const TESTS = [
     lab: { ar: 'جامعة القاهرة — هندسة', en: 'Cairo University — Engineering' },
     t: { ar: 'قياس سماكة الجلفنة', en: 'Zinc coating thickness' },
     d: { ar: 'قياسات بالميكرون: 29 و25 و54 في تقرير، و20 و22.8 و42.8 في تقرير تاني.', en: 'Micron readings: 29, 25 and 54 on one report; 20, 22.8 and 42.8 on another.' },
-    src: { ar: 'ص 63–64', en: 'pp. 63–64' },
+    src: { ar: '', en: '' },
   },
   {
     lab: { ar: 'مركز تطوير البحث — DRTPC', en: 'DRTPC, Cairo University' },
     t: { ar: 'اختبارات حريق', en: 'Fire tests' },
     d: { ar: 'BS 476 جزء 4 وجزء 24، وISO 5658-2:2006 لانتشار اللهب، واختبار على AMCA 500-D-2012.', en: 'BS 476 parts 4 and 24, ISO 5658-2:2006 for flame spread, and a test to AMCA 500-D-2012.' },
-    src: { ar: 'ص 65–79', en: 'pp. 65–79' },
+    src: { ar: '', en: '' },
   },
   {
     lab: { ar: 'SGS', en: 'SGS' },
     t: { ar: 'UL 94 تصنيف V-0', en: 'UL 94, V-0' },
     d: { ar: 'تقرير GZIN1911059431PS بتاريخ 2 ديسمبر 2019، تصنيف V-0 على عينة 0.40–0.45 مم.', en: 'Report GZIN1911059431PS dated 2 December 2019, V-0 on a 0.40–0.45 mm specimen.' },
-    src: { ar: 'ص 80–86', en: 'pp. 80–86' },
+    src: { ar: '', en: '' },
   },
   {
     lab: { ar: 'SGS', en: 'SGS' },
     t: { ar: 'مقاومة القطع والشد', en: 'Tear and tensile strength' },
     d: { ar: 'تقرير GZIN1911059435PS بتاريخ 12 نوفمبر 2019: ISO 6383-1:2015 وISO 527-2 و527-3 على عينة 0.42 مم.', en: 'Report GZIN1911059435PS dated 12 November 2019: ISO 6383-1:2015 and ISO 527-2 / 527-3 on a 0.42 mm specimen.' },
-    src: { ar: 'ص 87–98', en: 'pp. 87–98' },
+    src: { ar: '', en: '' },
   },
 ];
 
@@ -75,7 +75,7 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
           <h1 className="t-display max-w-[20ch]">{ar ? 'الاعتمادات والاختبارات' : 'Approvals and tests'}</h1>
           <p className="t-body mt-5 max-w-[56ch] text-muted">
             {ar
-              ? 'كل اعتماد هنا بالاسم والتاريخ. والـISO اللي في بروفايلنا على خطابات موردي الصاج، مش شهادة للمصنع.'
+              ? 'كل اعتماد هنا بالاسم والتاريخ. والـISO على خطابات موردي الصاج، مش شهادة للمصنع.'
               : 'Everything here is printed in the company profile with its name, date and page. There is no ISO certificate issued to Aironix itself: the ISO marks in the profile sit on the steel suppliers’ letterheads, not on ours.'}
           </p>
         </div>
@@ -89,7 +89,6 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
               <div key={i} className="border-t border-line pt-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="ltr-label tnum text-[12px] font-semibold uppercase tracking-wide text-brand" dir="ltr">{c.who}</p>
-                  <span className="tnum t-cap text-[11px]">{T(c.src, lang)}</span>
                 </div>
                 <h3 className="t-h3 mt-1">{T(c.t, lang)}</h3>
                 <p className="t-body mt-2 max-w-[46ch] text-muted">{T(c.d, lang)}</p>
@@ -100,8 +99,8 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
         <div className="container-x">
           <p className="t-cap mt-6 max-w-[70ch] text-[13px]">
             {ar
-              ? 'وفي مراجعات واعتمادات على المشاريع من ص 20 لـ 57: EHAF، ECG، Khatib & Alami، Sabbour، Kafrawy، Diaa، Associated Consultant.'
-              : 'Submittal returns and approvals across the projects fill pp. 20–57: EHAF, ECG, Khatib & Alami, Sabbour, Kafrawy, Diaa and Associated Consultant.'}
+              ? 'وفي مراجعات واعتمادات على المشاريع من EHAF، ECG، Khatib & Alami، Sabbour، Kafrawy، Diaa، Associated Consultant.'
+              : 'Submittal returns and approvals across the projects come from EHAF, ECG, Khatib & Alami, Sabbour, Kafrawy, Diaa and Associated Consultant.'}
           </p>
         </div>
       </section>
@@ -133,7 +132,6 @@ export function ApprovalsPage({ lang }: { lang: Lang }) {
               <div key={i} className="border-t border-line pt-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="ltr-label tnum text-[12px] font-semibold uppercase tracking-wide text-brand" dir="ltr">{T(t.lab, lang)}</p>
-                  <span className="tnum t-cap text-[11px]">{T(t.src, lang)}</span>
                 </div>
                 <h3 className="t-h3 mt-1">{T(t.t, lang)}</h3>
                 <p className="mt-2 max-w-[44ch] text-[14px] leading-7 text-muted">{T(t.d, lang)}</p>

@@ -26,7 +26,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
               ? 'اختار العائلة واقرا السماكة والوصلة والتقوية قبل ما تطلب عرض. وكل رقم على الكارت له جدول كامل في صفحة المواصفات.'
-              : 'Pick a family and read the gauge, joint and reinforcement before asking for a quote. Every figure on a card has a full table on the specifications page, with its profile page beside it.'}
+              : 'Pick a family and read the gauge, joint and reinforcement before asking for a quote. Every figure on a card has a full table on the specifications page.'}
           </p>
         </div>
       </section>

@@ -59,7 +59,6 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
             >
               <ProductArt kind={family.art} className="aspect-[3/2] w-full" />
             </div>
-            <p className="t-cap mt-3 text-[12px]">{T(family.page, lang)}</p>
           </div>
         </div>
       </section>
@@ -99,7 +98,6 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
               <div key={b.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
                   <h2 className="t-h2 max-w-[30ch]">{T(b.title, lang)}</h2>
-                  <p className="t-cap tnum text-[12px]">{T(b.source, lang)}</p>
                 </div>
                 {b.kind === 'table' && (
                   <SpecTable

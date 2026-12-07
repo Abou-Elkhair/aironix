@@ -11,7 +11,7 @@ const CAPS = [
       { ar: 'أبعاد حسب الرسم المعتمد', en: 'Dimensions to the approved drawing' },
       { ar: 'تسمية كل قطعة قبل الشحن', en: 'Every piece tagged before dispatch' },
     ],
-    src: { ar: 'ص 128 · 151 · 167', en: 'pp. 128 · 151 · 167' },
+    src: { ar: '', en: '' },
   },
   {
     t: { ar: 'جداول تصنيع الدكتات', en: 'Duct construction sheets' },
@@ -19,9 +19,8 @@ const CAPS = [
     li: [
       { ar: 'سماكة ووصلة لكل فئة ضغط', en: 'Gauge and joint for each pressure class' },
       { ar: 'تقوية حسب أطول ضلع', en: 'Reinforcement by longest side' },
-      { ar: 'رقم الصفحة على كل جدول', en: 'Page reference on every table' },
     ],
-    src: { ar: 'ص 99 · 114 · 119', en: 'pp. 99 · 114 · 119' },
+    src: { ar: '', en: '' },
   },
   {
     t: { ar: 'اعتماد الخامات', en: 'Material approvals' },
@@ -31,7 +30,7 @@ const CAPS = [
       { ar: 'قياس سماكة الجلفنة — جامعة القاهرة', en: 'Zinc thickness — Cairo University' },
       { ar: 'شهادة منشأ لكل توريدة', en: 'Certificate of origin per delivery' },
     ],
-    src: { ar: 'ص 59 · 62 · 63', en: 'pp. 59 · 62 · 63' },
+    src: { ar: '', en: '' },
   },
   {
     t: { ar: 'متابعة الاعتماد', en: 'Approval follow-up' },
@@ -41,17 +40,17 @@ const CAPS = [
       { ar: 'خطاب اعتماد — ACE', en: 'Approval letter — ACE' },
       { ar: 'مراجعات عبر المشاريع', en: 'Submittal returns across projects' },
     ],
-    src: { ar: 'ص 18 · 19 · 20–57', en: 'pp. 18 · 19 · 20–57' },
+    src: { ar: '', en: '' },
   },
 ];
 
 const FILES = [
-  { t: { ar: 'البروفايل الكامل — 196 صفحة', en: 'Company profile — 196 pages' }, m: 'PDF', src: { ar: 'الملف', en: 'Profile' } },
-  { t: { ar: 'جدول تصنيع الدكتات المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF', src: { ar: 'ص 100 و102', en: 'pp. 100, 102' } },
-  { t: { ar: 'جدول الدكتات الدائرية', en: 'Round duct construction sheet' }, m: 'PDF', src: { ar: 'ص 115', en: 'p. 115' } },
-  { t: { ar: 'جدول الأسود الملحوم', en: 'Welded black steel sheet' }, m: 'PDF', src: { ar: 'ص 120', en: 'p. 120' } },
-  { t: { ar: 'نماذج اعتماد ومراجعات استشاريين', en: 'Approvals and consultant returns' }, m: 'PDF', src: { ar: 'ص 20–57', en: 'pp. 20–57' } },
-  { t: { ar: 'شهادات الميل والمنشأ', en: 'Mill test and origin certificates' }, m: 'PDF', src: { ar: 'ص 59–62', en: 'pp. 59–62' } },
+  { t: { ar: 'البروفايل الكامل', en: 'Company profile' }, m: 'PDF' },
+  { t: { ar: 'جدول تصنيع الدكتات المجلفن', en: 'Galvanized duct construction sheet' }, m: 'PDF' },
+  { t: { ar: 'جدول الدكتات الدائرية', en: 'Round duct construction sheet' }, m: 'PDF' },
+  { t: { ar: 'جدول الأسود الملحوم', en: 'Welded black steel sheet' }, m: 'PDF' },
+  { t: { ar: 'نماذج اعتماد ومراجعات استشاريين', en: 'Approvals and consultant returns' }, m: 'PDF' },
+  { t: { ar: 'شهادات الميل والمنشأ', en: 'Mill test and origin certificates' }, m: 'PDF' },
 ];
 
 const STANDARDS = ['SMACNA', 'ASHRAE', 'NFPA 90A', 'NFPA 96', 'AMCA 500-D'];
@@ -77,8 +76,8 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'قبل أي قص: بنقرا الرسومات والجداول، بنعمل رسم تصنيع لكل قطعة، وبنطلّع ملف الاعتماد للاستشاري. تفاصيل الشغل في بروفايلنا ص 128 و151 و167.'
-              : 'Before anything is cut, we read the drawings and schedules, make a shop drawing for every piece, and send the submittal file to the consultant. The profile describes this on pp. 128, 151 and 167.'}
+              ? 'قبل أي قص: بنقرا الرسومات والجداول، بنعمل رسم تصنيع لكل قطعة، وبنطلّع ملف الاعتماد للاستشاري.'
+              : 'Before anything is cut, we read the drawings and schedules, make a shop drawing for every piece, and send the submittal file to the consultant.'}
           </p>
         </div>
       </section>
@@ -89,7 +88,6 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
             <div key={i} className="border-t border-line pt-5">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="t-h3">{T(c.t, lang)}</h2>
-                <span className="tnum t-cap text-[11px]">{T(c.src, lang)}</span>
               </div>
               <p className="t-body mt-2 max-w-[46ch] text-muted">{T(c.d, lang)}</p>
               <ul className="mt-3 space-y-1">
@@ -117,10 +115,9 @@ export function TechnicalOfficePage({ lang }: { lang: Lang }) {
             {FILES.map((f, i) => (
               <li key={i} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 border-b border-line py-4 md:grid-cols-[1.8fr_1fr_auto_auto] md:gap-8">
                 <span className="text-[15px] font-medium leading-7 text-ink">{T(f.t, lang)}</span>
-                <span className="t-cap text-[12px]">{T(f.src, lang)}</span>
                 <span className="tnum t-cap hidden text-[12px] md:block">{f.m}</span>
                 <a
-                  href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${T(f.t, lang)} — ${T(f.src, lang)}`)}`}
+                  href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(T(f.t, lang))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-white"

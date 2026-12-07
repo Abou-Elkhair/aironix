@@ -164,8 +164,8 @@ export const HOME = {
     kicker: { ar: 'المواصفات', en: 'Specifications' },
     title: { ar: 'جدول السماكة يبدأ من أقصى ضلع', en: 'The gauge schedule starts from the longest side' },
     sub: {
-      ar: 'مجلفن مستطيل، ضغط متوسط أعلى من 500 Pa، حسب SMACNA — كما في ملف الشركة ص 100.',
-      en: 'Galvanized rectangular, medium pressure above 500 Pa, per SMACNA — as printed in the profile, p-100.',
+      ar: 'مجلفن مستطيل، ضغط متوسط أعلى من 500 Pa، حسب SMACNA.',
+      en: 'Galvanized rectangular, medium pressure above 500 Pa, per SMACNA.',
     },
     columns: [
       { ar: 'أقصى ضلع', en: 'Longest side' },
@@ -328,8 +328,8 @@ export const PRODUCT = {
       id: 'schedule',
       title: { ar: 'جدول السماكات — ضغط متوسط أعلى من 500 Pa', en: 'Gauge schedule — medium pressure, above 500 Pa' },
       body: {
-        ar: 'حسب SMACNA كما في ملف الشركة ص 100. الأحجام الكبيرة تحتاج تقوية زاوية 40×40×4 مم.',
-        en: 'Per SMACNA as printed in the profile, p-100. Large sizes need 40×40×4 mm angle reinforcement.',
+        ar: 'حسب SMACNA. الأحجام الكبيرة تحتاج تقوية زاوية 40×40×4 مم.',
+        en: 'Per SMACNA. Large sizes need 40×40×4 mm angle reinforcement.',
       },
       kind: 'table',
     },
@@ -337,8 +337,8 @@ export const PRODUCT = {
       id: 'low',
       title: { ar: 'ضغط منخفض — حتى 500 Pa', en: 'Low pressure — up to 500 Pa' },
       body: {
-        ar: 'ملف الشركة ص 102: عرض لفّة 1250 مم، سماكة 0.7 مم، وصلة عرضية T-25 a/b بارتفاع فلانج 36 مم، وطول نهائي 1150 مم، بتقوية خرزات.',
-        en: 'Profile p-102: 1250 mm coil width, 0.7 mm gauge, T-25 a/b transverse joint with a 36 mm flange height, 1150 mm finished length, bead reinforcement.',
+        ar: 'عرض لفّة 1250 مم، سماكة 0.7 مم، وصلة عرضية T-25 a/b بارتفاع فلانج 36 مم، وطول نهائي 1150 مم، بتقوية خرزات.',
+        en: '1250 mm coil width, 0.7 mm gauge, T-25 a/b transverse joint with a 36 mm flange height, 1150 mm finished length, bead reinforcement.',
       },
       kind: 'list',
       items: [
@@ -362,8 +362,8 @@ export const PRODUCT = {
       id: 'fire',
       title: { ar: 'أسود ملحوم — أنظمة الحريق وسحب الدخان', en: 'Welded black steel — fire and smoke extract' },
       body: {
-        ar: 'ملف الشركة ص 120: سماكة 14 ga (2.0 مم) لكل الأحجام، زاوية 50×50×5 مم ملحومة، مسامير 8 مم، حشوة Superlite GP-150، وعرض صاج 1250 مم.',
-        en: 'Profile p-120: 14 ga (2.0 mm) for all sizes, welded 50×50×5 mm angle, 8 mm bolts, Superlite GP-150 gasket, 1250 mm sheet width.',
+        ar: 'سماكة 14 ga (2.0 مم) لكل الأحجام، زاوية 50×50×5 مم ملحومة، مسامير 8 مم، حشوة Superlite GP-150، وعرض صاج 1250 مم.',
+        en: '14 ga (2.0 mm) for all sizes, welded 50×50×5 mm angle, 8 mm bolts, Superlite GP-150 gasket, 1250 mm sheet width.',
       },
       kind: 'list',
       items: [
@@ -385,8 +385,8 @@ export const PRODUCT = {
       id: 'kitchen',
       title: { ar: 'أسود ملحوم — مطابخ وتهوية الشفط', en: 'Welded black steel — kitchen ventilation' },
       body: {
-        ar: 'ملف الشركة ص 166: من لفائف صاج مدرفل على البارد، بسماكة لا تقل عن 16 ga، ومطابق لـ NFPA 96.',
-        en: 'Profile p-166: from cold-rolled coil, minimum 16 gauge, compliant with NFPA 96.',
+        ar: 'من لفائف صاج مدرفل على البارد، بسماكة لا تقل عن 16 ga، ومطابق لـ NFPA 96.',
+        en: 'From cold-rolled coil, minimum 16 gauge, compliant with NFPA 96.',
       },
       kind: 'list',
       items: [
@@ -425,7 +425,7 @@ export const SPECS = {
   kicker: { ar: 'المواصفات', en: 'Specifications' },
   title: { ar: 'جداول المواصفات الفنية', en: 'Technical specification tables' },
   intro: {
-    ar: 'كل جدول هنا من بروفايلنا، ورقم الصفحة جنبه.',
+    ar: 'جداول السماكة والوصلات والضغط لكل عائلة، تقراها قبل ما تطلب عرض.',
     en: 'Every table here is taken from the company profile with its page number. Anything the profile does not state does not appear.',
   },
   blocks: [
@@ -474,16 +474,16 @@ export const SPECS = {
       items: [
         ['الوصلة الطولية', 'تراكب وتثبيت ميكانيكي كل 152 مم كحد أقصى'],
         ['الوصلة', 'كريمب بحلقة، تراكب 25 مم'],
-        ['الوصلات (Fittings)', 'حسب SMACNA الطبعة الثانية 1995 — ص 3.4 و3.8'],
-        ['المواسير الحلزونية', 'حسب SMACNA الطبعة الثالثة 2005 — ص 3.50'],
+        ['الوصلات (Fittings)', 'حسب SMACNA الطبعة الثانية 1995'],
+        ['المواسير الحلزونية', 'حسب SMACNA الطبعة الثالثة 2005'],
         ['الطول القياسي', '3000 مم، وأطوال حسب الطلب'],
         ['الضغط', '‎±10 بوصة ماء مجلفن · ‎±10 بوصة ماء ستانلس 304/316 · ‎±2 بوصة ماء ألومنيوم'],
       ],
       itemsEn: [
         ['Longitudinal seam', 'Lap and mechanical fastening at 152 mm max interval'],
         ['Joint', 'Crimp joint with bead, 25 mm overlap'],
-        ['Fittings', 'Per SMACNA 2nd edition 1995 — pp. 3.4 / 3.8'],
-        ['Spiral tube', 'Per SMACNA 3rd edition 2005 — p. 3.50'],
+        ['Fittings', 'Per SMACNA 2nd edition 1995'],
+        ['Spiral tube', 'Per SMACNA 3rd edition 2005'],
         ['Standard length', '3000 mm, custom lengths available'],
         ['Pressure', '‎±10 in. wg galvanized · ‎±10 in. wg stainless 304/316 · ‎±2 in. wg aluminum'],
       ],

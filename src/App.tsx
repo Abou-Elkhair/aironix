@@ -71,7 +71,7 @@ const META: Record<string, { title: { ar: string; en: string }; desc: { ar: stri
       en: 'Technical specification tables | AIRONIX',
     },
     desc: {
-      ar: 'جداول السماكة والوصلات والاختبارات: SMACNA، AMCA 500-D، NFPA 90A و96، ورقم الصفحة جنب كل جدول.',
+      ar: 'جداول السماكة والوصلات والاختبارات: SMACNA، AMCA 500-D، NFPA 90A و96.',
       en: 'Duct gauge, joint and test tables: SMACNA, AMCA 500-D, NFPA 90A/96, with the profile page reference for every table.',
     },
   },

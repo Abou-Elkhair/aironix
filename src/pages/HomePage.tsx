@@ -80,7 +80,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Proof of volume — deep block */}
-      <section id="proof" className="relative isolate overflow-hidden bg-deep py-14 text-white md:py-20">
+      <section id="proof" className="relative isolate overflow-hidden bg-deep py-12 text-white md:py-16">
         <div className="proof-bg" aria-hidden="true">
           <div className="proof-grid" />
           <div className="proof-glow" />
@@ -90,7 +90,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-end">
               <div>
                 <p className="text-[13px] font-medium tracking-wide text-brand-soft">{T(c.proof.kicker, lang)}</p>
-                <h2 className="t-h2 mt-3 max-w-[22ch] text-white">{T(c.proof.title, lang)}</h2>
+                <h2 className="t-h2 mt-3 max-w-[22ch] text-white md:text-[30px] md:leading-[1.3]">{T(c.proof.title, lang)}</h2>
               </div>
               <p className="max-w-[46ch] text-[14px] leading-7 text-white/70">{T(c.proof.sub, lang)}</p>
             </div>

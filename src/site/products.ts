@@ -56,8 +56,8 @@ export const FAMILIES: Family[] = [
     facts: [
       { k: { ar: 'الطول القياسي', en: 'Standard length' }, v: { ar: '3000 مم، وأطوال حسب الطلب', en: '3000 mm, custom lengths available' } },
       { k: { ar: 'الضغط', en: 'Pressure' }, v: { ar: 'حتى ±10 بوصة ماء مجلفن، ±2 بوصة ماء ألومنيوم', en: 'Up to ±10 in. wg galvanized, ±2 in. wg aluminum' } },
-      { k: { ar: 'المواسير', en: 'Tube' }, v: { ar: 'حسب SMACNA الطبعة الثالثة 2005 — ص 3.50', en: 'Per SMACNA 3rd edition 2005 — p. 3.50' } },
-      { k: { ar: 'الوصلات', en: 'Fittings' }, v: { ar: 'حسب SMACNA الطبعة الثانية 1995 — ص 3.4 و3.8', en: 'Per SMACNA 2nd edition 1995 — pp. 3.4 / 3.8' } },
+      { k: { ar: 'المواسير', en: 'Tube' }, v: { ar: 'حسب SMACNA الطبعة الثالثة 2005', en: 'Per SMACNA 3rd edition 2005' } },
+      { k: { ar: 'الوصلات', en: 'Fittings' }, v: { ar: 'حسب SMACNA الطبعة الثانية 1995', en: 'Per SMACNA 2nd edition 1995' } },
     ],
     blocks: ['round'],
     uses: { ar: 'خطوط التغذية والرجوع، غرف الماكينات، المصانع', en: 'Supply and return runs, plant rooms, factories' },
@@ -163,7 +163,7 @@ export const FAMILIES: Family[] = [
     },
     facts: [
       { k: { ar: 'القطع', en: 'Cutting' }, v: { ar: 'بلازما CNC', en: 'CNC plasma' } },
-      { k: { ar: 'الأبعاد', en: 'Dimensions' }, v: { ar: 'جداول SMACNA للوصلات — ص 131', en: 'SMACNA fitting dimension tables — p-131' } },
+      { k: { ar: 'الأبعاد', en: 'Dimensions' }, v: { ar: 'جداول SMACNA للوصلات', en: 'SMACNA fitting dimension tables' } },
       { k: { ar: 'الأنواع', en: 'Types' }, v: { ar: 'كوع، كوع طويل، كوع متوسط، Drop cheek، Mitre، مخروط', en: 'Radius bend, long radius, medium radius, drop cheek, mitre, taper' } },
       { k: { ar: 'الخامات', en: 'Materials' }, v: { ar: 'مجلفن، أسود، ستانلس، ألومنيوم', en: 'Galvanized, black steel, stainless, aluminum' } },
     ],

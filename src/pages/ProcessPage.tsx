@@ -8,25 +8,25 @@ const MACHINES = [
     n: 'Coil Line',
     t: { ar: 'الدكتات المستطيلة', en: 'Rectangular duct' },
     d: { ar: 'بتفرد اللفة وتشكّل المستطيل بعرض قياسي 1220 مم.', en: 'Uncoils and forms the rectangle at a 1220 mm standard width.' },
-    src: { ar: 'ص 128', en: 'p. 128' },
+    src: { ar: '', en: '' },
   },
   {
     n: 'Plasma',
     t: { ar: 'الوصلات والمصنوعات', en: 'Fittings' },
     d: { ar: 'قص بلازما للأكواع والمخاريط والصناديق.', en: 'Plasma cutting for elbows, tapers and plenum boxes.' },
-    src: { ar: 'ص 131', en: 'p. 131' },
+    src: { ar: '', en: '' },
   },
   {
     n: 'Welding',
     t: { ar: 'الأسود والستانلس', en: 'Black steel and stainless' },
     d: { ar: 'لحام الدكتات المقاومة للحريق وسحب الدخان.', en: 'Welding fire-rated and smoke-extract duct.' },
-    src: { ar: 'ص 120', en: 'p. 120' },
+    src: { ar: '', en: '' },
   },
   {
     n: 'Spiro Tubeformer',
     t: { ar: 'الدائري الحلزوني', en: 'Spiral round' },
     d: { ar: 'بتلف الصاج لماسورة حلزونية بطول 3000 مم.', en: 'Rolls the strip into a spiral tube at a 3000 mm length.' },
-    src: { ar: 'ص 115', en: 'p. 115' },
+    src: { ar: '', en: '' },
   },
 ];
 
@@ -49,14 +49,14 @@ const FAQ = [
   {
     q: { ar: 'بتصنّعوا على مواصفة المشروع؟', en: 'Do you build to the project specification?' },
     a: {
-      ar: 'أيوه. المعايير اللي بنشتغل بيها: SMACNA، ASHRAE، NFPA 90A، NFPA 96، AMCA 500-D. وكل جدول في صفحة المواصفات جنبه رقم صفحته.',
-      en: 'Yes. The standards named in the profile are SMACNA, ASHRAE, NFPA 90A, NFPA 96 and AMCA 500-D. Every table on the specifications page carries its profile page number.',
+      ar: 'أيوه. المعايير اللي بنشتغل بيها: SMACNA، ASHRAE، NFPA 90A، NFPA 96، AMCA 500-D. والجداول كلها في صفحة المواصفات.',
+      en: 'Yes. The standards named in the profile are SMACNA, ASHRAE, NFPA 90A, NFPA 96 and AMCA 500-D. The tables are all on the specifications page.',
     },
   },
   {
     q: { ar: 'بتسلّموا شهادات خامات؟', en: 'Do you supply material certificates with a delivery?' },
     a: {
-      ar: 'شهادات ميل ومنشأ من مورد الصاج، وقياسات جلفنة من معمل مستقل. والـISO اللي في بروفايلنا شهادات موردين، مش شهادة للمصنع.',
+      ar: 'شهادات ميل ومنشأ من مورد الصاج، وقياسات جلفنة من معمل مستقل. والـISO على شهادات موردين الصاج، مش شهادة للمصنع.',
       en: 'Mill test certificates and certificates of origin from the steel supplier, plus zinc-coating measurements from an independent lab. Those are the suppliers’ certificates, not ISO certificates for the factory.',
     },
   },
@@ -123,14 +123,13 @@ export function ProcessPage({ lang }: { lang: Lang }) {
                 <p className="ltr-label tnum text-[12px] font-semibold uppercase tracking-wide text-brand" dir="ltr">{m.n}</p>
                 <h2 className="t-h3 mt-1">{T(m.t, lang)}</h2>
                 <p className="mt-2 max-w-[34ch] text-[14px] leading-7 text-muted">{T(m.d, lang)}</p>
-                <p className="tnum t-cap mt-2 text-[11px]">{T(m.src, lang)}</p>
               </div>
             ))}
           </div>
           <p className="t-cap mt-7 max-w-[62ch] text-[13px]">
             {ar
               ? 'وفيه برضه برامج MEP للـnesting وتسمية القطع.'
-              : 'MEP software handles nesting and tagging (pp. 128, 151 and 167). The profile gives no capacity figures, so none appear here.'}
+              : 'MEP software handles nesting and tagging .'}
           </p>
         </div>
       </section>

@@ -63,7 +63,7 @@ export function ProofStats({ stats, lang }: { stats: any[]; lang: Lang }) {
   }, []);
 
   return (
-    <dl ref={ref} className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 md:gap-x-8">
+    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-9 md:mt-8 md:grid-cols-4 md:gap-x-8">
       {stats.map((s: any, i: number) => (
         <div
           key={s.n}
@@ -82,7 +82,6 @@ export function ProofStats({ stats, lang }: { stats: any[]; lang: Lang }) {
             <CountUp to={Number(s.n)} delay={i * 110} />
           </dt>
           <dd className="mt-3 text-[14px] leading-6 text-white/85">{T(s, lang)}</dd>
-          <dd className="mt-1 text-[12px] text-white/45">{T(s.src, lang)}</dd>
         </div>
       ))}
     </dl>

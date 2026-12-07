@@ -19,16 +19,16 @@ export const COZY = {
     badge: { ar: 'من 2021', en: 'Since 2021' },
   },
   proof: {
-    kicker: { ar: 'حجم الشغل', en: 'The volume of work' },
-    title: { ar: '32 مشروع، و14 منهم بمستند اعتماد', en: 'These numbers come from the company profile, not from us' },
+    kicker: { ar: '', en: '' },
+    title: { ar: 'مشاريعنا بالأرقام', en: 'These numbers come from the company profile, not from us' },
     sub: {
-      ar: 'أرقام مشاريعنا، وجنب كل رقم صفحته في بروفايلنا.',
-      en: 'Every figure shows the profile page it comes from. Nothing is estimated.',
+      ar: '',
+      en: '',
     },
     stats: [
-      { n: '32', ar: 'مشروع في قائمتنا', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
-      { n: '14', ar: 'مشروع بمستند اعتماد', en: 'projects with a formal approval document', src: { ar: 'ص 20–57', en: 'pp. 20–57' } },
-      { n: '21', ar: 'مكتب استشاري اشتغلنا معاه', en: 'accredited consultant offices', src: { ar: 'ص 15', en: 'p. 15' } },
+      { n: '32', ar: 'مشروع اشتغلنا عليه', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
+      { n: '14', ar: 'مشروع بمستند اعتماد', en: 'projects with a formal approval document' },
+      { n: '21', ar: 'مكتب استشاري', en: 'accredited consultant offices', src: { ar: 'ص 15', en: 'p. 15' } },
       { n: '24', ar: 'شركة مقاولات ومطوّر', en: 'contractors and developers', src: { ar: 'ص 14', en: 'p. 14' } },
     ],
     note: {
@@ -41,7 +41,7 @@ export const COZY = {
     title: { ar: '32 مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
     sub: {
       ar: 'مشاريع من قائمتنا، بالمقاول والاستشاري اللي اشتغلوا عليها.',
-      en: 'From the reference list in the profile. Scope appears only where the profile states it.',
+      en: '',
     },
     more: { ar: 'كل المشاريع', en: 'The full projects page' },
     contractor: { ar: 'المقاول', en: 'Contractor' },
