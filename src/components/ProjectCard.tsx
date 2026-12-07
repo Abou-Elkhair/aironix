@@ -1,11 +1,86 @@
 import { COZY } from '../site/cozy.js';
+import { PARTNERS } from '../site/partners';
 import { Link, T, type Lang } from './ui';
-import type { ProjectCardData } from '../site/projectCards';
+import type { Party, ProjectCardData } from '../site/projectCards';
 
 const CHIP = { ar: 'مستند اعتماد', en: 'Approval document' };
 
+const STOP = new Set(['for', 'and', 'of', 'the', '&', 'ltd', 'ltd.', 'co', 'co.', 's.a.', 'llc', 'inc', 'inc.']);
+const TONES = ['var(--color-brand)', 'var(--color-brand-dark)', 'var(--color-accent)'];
+
+/** Stable initials for a company with no scanned logo: first letters of the two significant words. */
+function initials(name: string): string {
+  const words = name
+    .replace(/[()]/g, ' ')
+    .split(/[\s-]+/)
+    .filter((w) => w && !STOP.has(w.toLowerCase()));
+  const pick = (words.length > 1 ? words.slice(0, 2) : words).map((w) => w[0]).join('');
+  return (pick || name.slice(0, 2)).toUpperCase();
+}
+
+/** Stable tone per company, so the same name always gets the same colour. */
+function tone(name: string): string {
+  let h = 0;
+  for (let i = 0; i < name.length; i += 1) h = (h * 31 + name.charCodeAt(i)) % 9973;
+  return TONES[h % TONES.length];
+}
+
+function Avatar({ party }: { party: Party }) {
+  const logo = party.logo ? PARTNERS.find((p) => p.id === party.logo) : undefined;
+  if (logo) {
+    const wide = logo.w / logo.h > 1.15;
+    return (
+      <span
+        className={`flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-line ${
+          wide ? 'w-auto px-2' : 'w-9'
+        }`}
+      >
+        <img
+          src={`/partners/${logo.file}`}
+          alt=""
+          width={logo.w}
+          height={logo.h}
+          loading="lazy"
+          decoding="async"
+          className={wide ? 'h-6 w-auto max-w-[54px] object-contain' : 'h-full w-full object-cover'}
+        />
+      </span>
+    );
+  }
+  return (
+    <span
+      aria-hidden
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white"
+      style={{ background: tone(party.name) }}
+    >
+      {initials(party.name)}
+    </span>
+  );
+}
+
+function PartyRow({ label, parties, empty }: { label: string; parties: Party[]; empty: string }) {
+  return (
+    <div className="border-b border-line py-2">
+      <dt className="text-[12px] text-muted">{label}</dt>
+      <dd className="mt-1.5 space-y-1.5">
+        {parties.length ? (
+          parties.map((p) => (
+            <span key={p.name} className="flex items-center gap-2">
+              <Avatar party={p} />
+              <span dir="ltr" className="text-[12px] font-medium leading-5 text-ink">
+                {p.name}
+              </span>
+            </span>
+          ))
+        ) : (
+          <span className="text-[12px] leading-5 text-muted">{empty}</span>
+        )}
+      </dd>
+    </div>
+  );
+}
+
 export function ProjectCard({ card, lang }: { card: ProjectCardData; lang: Lang }) {
-  const ar = lang === 'ar';
   const c = COZY.projects;
 
   return (
@@ -42,18 +117,8 @@ export function ProjectCard({ card, lang }: { card: ProjectCardData; lang: Lang 
             {T(card.name, lang)}
           </h3>
           <dl className="mt-3 border-t border-line">
-            <div className="flex items-baseline justify-between gap-3 border-b border-line py-2">
-              <dt className="shrink-0 text-[12px] text-muted">{T(c.contractor, lang)}</dt>
-              <dd className="text-end text-[12px] font-medium leading-5 text-ink">
-                {card.contractors.length ? <span dir="ltr">{card.contractors.join(' · ')}</span> : T(c.notStated, lang)}
-              </dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-3 border-b border-line py-2">
-              <dt className="shrink-0 text-[12px] text-muted">{T(c.consultant, lang)}</dt>
-              <dd className="text-end text-[12px] font-medium leading-5 text-ink">
-                {card.consultants.length ? <span dir="ltr">{card.consultants.join(' · ')}</span> : T(c.notStated, lang)}
-              </dd>
-            </div>
+            <PartyRow label={T(c.contractor, lang)} parties={card.contractors} empty={T(c.notStated, lang)} />
+            <PartyRow label={T(c.consultant, lang)} parties={card.consultants} empty={T(c.notStated, lang)} />
           </dl>
         </div>
       </Link>
