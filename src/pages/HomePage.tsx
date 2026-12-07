@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { CONTACT, HOME } from '../content.js';
 import { COZY } from '../site/cozy.js';
-import { PROJECTS } from '../site/projects';
 import { CONSULTANTS, CLIENTS, logoUrl } from '../site/partners';
 import { ProductArt } from '../components/ProductArt';
 import { ProductCard } from '../components/ProductCard';
+import { ProjectCard } from '../components/ProjectCard';
+import { HOME_PROJECT_CARDS } from '../site/projectCards';
 import { FAMILIES as ALL_FAMILIES } from '../site/products';
 import { Marquee } from '../components/motion';
 import { ProofStats } from '../components/ProofStats';
@@ -27,7 +28,6 @@ export function HomePage({ lang }: { lang: Lang }) {
     return () => mq.removeEventListener('change', on);
   }, []);
   const c = COZY;
-  const featured = PROJECTS.filter((p) => p.contractors.length > 0 && p.consultants.length > 0).slice(0, 7);
 
   return (
     <>
@@ -115,28 +115,13 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
           </Reveal>
 
-          <ul className="mt-8 border-t border-line">
-            {featured.map((p) => (
-              <li key={p.n} className="group border-b border-line">
-                <Link href="/projects" className="grid grid-cols-[auto_1fr] items-baseline gap-4 py-5 md:grid-cols-[64px_1.4fr_1fr_1fr] md:gap-8 md:py-6">
-                  <span className="tnum text-[13px] font-semibold text-muted transition-colors group-hover:text-accent">
-                    {String(p.n).padStart(2, '0')}
-                  </span>
-                  <span className="text-[17px] font-semibold leading-8 text-ink transition-transform duration-300 group-hover:-translate-x-1 md:text-[19px]">
-                    {T(p.name, lang)}
-                  </span>
-                  <span className="col-span-2 flex flex-wrap gap-x-2 text-[13px] leading-6 text-muted md:col-span-1 md:block">
-                    <span className="text-[11px] uppercase tracking-wide text-muted/70">{T(c.projects.contractor, lang)}: </span>
-                    <span dir="ltr">{p.contractors.join(' · ')}</span>
-                  </span>
-                  <span className="col-span-2 flex flex-wrap gap-x-2 text-[13px] leading-6 text-muted md:col-span-1 md:block">
-                    <span className="text-[11px] uppercase tracking-wide text-muted/70">{T(c.projects.consultant, lang)}: </span>
-                    <span dir="ltr">{p.consultants.join(' · ')}</span>
-                  </span>
-                </Link>
-              </li>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {HOME_PROJECT_CARDS.map((card, i) => (
+              <Reveal key={i} delay={i * 60}>
+                <ProjectCard card={card} lang={lang} />
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

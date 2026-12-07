@@ -41,7 +41,7 @@ export function Link({
   );
 }
 
-export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -64,7 +64,11 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`reveal ${shown ? 'is-in' : ''} ${className}`}>
+    <div
+      ref={ref}
+      className={`reveal ${shown ? 'is-in' : ''} ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </div>
   );
