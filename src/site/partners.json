@@ -1,0 +1,362 @@
+[
+ {
+  "id": "consultant_01_national_authority_for_tunnels",
+  "kind": "consultant",
+  "name": "الهيئة القومية للأنفاق / National Authority for Tunnels (وزارة النقل)",
+  "file": "consultant_01_national_authority_for_tunnels.webp",
+  "w": 360,
+  "h": 237
+ },
+ {
+  "id": "consultant_02_systra",
+  "kind": "consultant",
+  "name": "SYSTRA",
+  "file": "consultant_02_systra.webp",
+  "w": 360,
+  "h": 234
+ },
+ {
+  "id": "consultant_03_khatib_and_alami",
+  "kind": "consultant",
+  "name": "KHATIB & ALAMI",
+  "file": "consultant_03_khatib_and_alami.webp",
+  "w": 360,
+  "h": 197
+ },
+ {
+  "id": "consultant_04_dar_al_handasah",
+  "kind": "consultant",
+  "name": "dar al-handasah / shair and partners",
+  "file": "consultant_04_dar_al_handasah.webp",
+  "w": 360,
+  "h": 88
+ },
+ {
+  "id": "consultant_05_shaker_consultancy",
+  "kind": "consultant",
+  "name": "SHAKER CONSULTANCY GROUP",
+  "file": "consultant_05_shaker_consultancy.webp",
+  "w": 360,
+  "h": 139
+ },
+ {
+  "id": "consultant_06_ecg",
+  "kind": "consultant",
+  "name": "ECG / Engineering Consultants Group S.A.",
+  "file": "consultant_06_ecg.webp",
+  "w": 360,
+  "h": 121
+ },
+ {
+  "id": "consultant_07_ehaf",
+  "kind": "consultant",
+  "name": "EHAF CONSULTING ENGINEERS",
+  "file": "consultant_07_ehaf.webp",
+  "w": 360,
+  "h": 130
+ },
+ {
+  "id": "consultant_08_howeedy",
+  "kind": "consultant",
+  "name": "HOWEEDY (هويدي للاستشارات الهندسية)",
+  "file": "consultant_08_howeedy.webp",
+  "w": 360,
+  "h": 164
+ },
+ {
+  "id": "consultant_09_luwa",
+  "kind": "consultant",
+  "name": "Luwa",
+  "file": "consultant_09_luwa.webp",
+  "w": 360,
+  "h": 143
+ },
+ {
+  "id": "consultant_10_moharram_bakhoum",
+  "kind": "consultant",
+  "name": "MOHARRAM.BAKHOUM",
+  "file": "consultant_10_moharram_bakhoum.webp",
+  "w": 360,
+  "h": 105
+ },
+ {
+  "id": "consultant_11_el_raeid",
+  "kind": "consultant",
+  "name": "EL-RAEID (الرائد للاستشارات الهندسية)",
+  "file": "consultant_11_el_raeid.webp",
+  "w": 360,
+  "h": 206
+ },
+ {
+  "id": "consultant_12_cosmos_e",
+  "kind": "consultant",
+  "name": "COSMOS E",
+  "file": "consultant_12_cosmos_e.webp",
+  "w": 360,
+  "h": 162
+ },
+ {
+  "id": "consultant_13_sabbour_consulting",
+  "kind": "consultant",
+  "name": "SABBOUR CONSULTING",
+  "file": "consultant_13_sabbour_consulting.webp",
+  "w": 360,
+  "h": 135
+ },
+ {
+  "id": "consultant_14_perfect_consulting",
+  "kind": "consultant",
+  "name": "Perfect Consulting Engineering",
+  "file": "consultant_14_perfect_consulting.webp",
+  "w": 360,
+  "h": 217
+ },
+ {
+  "id": "consultant_15_el_afifi_house_of_expertise",
+  "kind": "consultant",
+  "name": "EL AFIFI / HOUSE OF EXPERTISE (بيت الخبرة)",
+  "file": "consultant_15_el_afifi_house_of_expertise.webp",
+  "w": 360,
+  "h": 186
+ },
+ {
+  "id": "consultant_16_diaa_consult",
+  "kind": "consultant",
+  "name": "DIAA CONSULT",
+  "file": "consultant_16_diaa_consult.webp",
+  "w": 360,
+  "h": 94
+ },
+ {
+  "id": "consultant_17_gira_consultant_group",
+  "kind": "consultant",
+  "name": "Gira Consultant Group",
+  "file": "consultant_17_gira_consultant_group.webp",
+  "w": 360,
+  "h": 218
+ },
+ {
+  "id": "consultant_18_rmc_realest_miller",
+  "kind": "consultant",
+  "name": "rmc / realest miller consulting",
+  "file": "consultant_18_rmc_realest_miller.webp",
+  "w": 360,
+  "h": 162
+ },
+ {
+  "id": "consultant_19_ihcg",
+  "kind": "consultant",
+  "name": "IHCG / A Design Consultancy Group",
+  "file": "consultant_19_ihcg.webp",
+  "w": 360,
+  "h": 129
+ },
+ {
+  "id": "consultant_20_hydro",
+  "kind": "consultant",
+  "name": "Hydro / هيدرو (Hydro, Envir., Infra str. Studies)",
+  "file": "consultant_20_hydro.webp",
+  "w": 360,
+  "h": 180
+ },
+ {
+  "id": "consultant_21_pce_precision_consulting",
+  "kind": "consultant",
+  "name": "PCE / Precision Consulting Engineering",
+  "file": "consultant_21_pce_precision_consulting.webp",
+  "w": 360,
+  "h": 163
+ },
+ {
+  "id": "client_01_arab_contractors",
+  "kind": "client",
+  "name": "المقاولون العرب / Arab Contractors",
+  "file": "client_01_arab_contractors.webp",
+  "w": 360,
+  "h": 254
+ },
+ {
+  "id": "client_02_unidentified_gold_emblem",
+  "kind": "client",
+  "name": "Armed Forces Engineering Authority (الهيئة الهندسية للقوات المسلحة)",
+  "file": "client_02_unidentified_gold_emblem.webp",
+  "w": 360,
+  "h": 245
+ },
+ {
+  "id": "client_03_almarasem",
+  "kind": "client",
+  "name": "ALMARASEM",
+  "file": "client_03_almarasem.webp",
+  "w": 360,
+  "h": 146
+ },
+ {
+  "id": "client_04_colas_rail",
+  "kind": "client",
+  "name": "COLAS RAIL",
+  "file": "client_04_colas_rail.webp",
+  "w": 360,
+  "h": 210
+ },
+ {
+  "id": "client_05_avic_intl",
+  "kind": "client",
+  "name": "AVIC INTL (中航国际)",
+  "file": "client_05_avic_intl.webp",
+  "w": 360,
+  "h": 135
+ },
+ {
+  "id": "client_06_hassan_allam",
+  "kind": "client",
+  "name": "HASSAN ALLAM / TRADING & ENGINEERING",
+  "file": "client_06_hassan_allam.webp",
+  "w": 360,
+  "h": 183
+ },
+ {
+  "id": "client_07_talaat_moustafa_group",
+  "kind": "client",
+  "name": "Talaat Moustafa Group",
+  "file": "client_07_talaat_moustafa_group.webp",
+  "w": 320,
+  "h": 400
+ },
+ {
+  "id": "client_08_elsewedy_electric",
+  "kind": "client",
+  "name": "ELSEWEDY ELECTRIC",
+  "file": "client_08_elsewedy_electric.webp",
+  "w": 360,
+  "h": 269
+ },
+ {
+  "id": "client_09_korra_energi",
+  "kind": "client",
+  "name": "KORRA ENERGI",
+  "file": "client_09_korra_energi.webp",
+  "w": 360,
+  "h": 194
+ },
+ {
+  "id": "client_10_cscec",
+  "kind": "client",
+  "name": "CSCEC",
+  "file": "client_10_cscec.webp",
+  "w": 360,
+  "h": 249
+ },
+ {
+  "id": "client_11_acud",
+  "kind": "client",
+  "name": "ACUD / Administrative Capital for Urban Development",
+  "file": "client_11_acud.webp",
+  "w": 360,
+  "h": 228
+ },
+ {
+  "id": "client_12_crec",
+  "kind": "client",
+  "name": "CREC (中国中铁)",
+  "file": "client_12_crec.webp",
+  "w": 360,
+  "h": 233
+ },
+ {
+  "id": "client_13_asgc",
+  "kind": "client",
+  "name": "ASGC (Al Shafar General Contracting)",
+  "file": "client_13_asgc.webp",
+  "w": 360,
+  "h": 138
+ },
+ {
+  "id": "client_14_rowad_modern_engineering",
+  "kind": "client",
+  "name": "ROWAD Modern Engineering",
+  "file": "client_14_rowad_modern_engineering.webp",
+  "w": 360,
+  "h": 121
+ },
+ {
+  "id": "client_15_gieco_gharably",
+  "kind": "client",
+  "name": "GIECO / Gharably Integrated Eng. Co.",
+  "file": "client_15_gieco_gharably.webp",
+  "w": 360,
+  "h": 210
+ },
+ {
+  "id": "client_16_absal",
+  "kind": "client",
+  "name": "ABSAL Trades and Contracting",
+  "file": "client_16_absal.webp",
+  "w": 360,
+  "h": 225
+ },
+ {
+  "id": "client_17_nextep_construction",
+  "kind": "client",
+  "name": "NeXTeP CONSTRUCTION",
+  "file": "client_17_nextep_construction.webp",
+  "w": 360,
+  "h": 120
+ },
+ {
+  "id": "client_18_orascom_construction",
+  "kind": "client",
+  "name": "ORASCOM Construction",
+  "file": "client_18_orascom_construction.webp",
+  "w": 360,
+  "h": 93
+ },
+ {
+  "id": "client_19_emco_tech",
+  "kind": "client",
+  "name": "EMCO TECH",
+  "file": "client_19_emco_tech.webp",
+  "w": 360,
+  "h": 224
+ },
+ {
+  "id": "client_20_siac_construction",
+  "kind": "client",
+  "name": "SIAC CONSTRUCTION",
+  "file": "client_20_siac_construction.webp",
+  "w": 360,
+  "h": 221
+ },
+ {
+  "id": "client_21_el_soadaa_group",
+  "kind": "client",
+  "name": "El Soadaa Group",
+  "file": "client_21_el_soadaa_group.webp",
+  "w": 360,
+  "h": 179
+ },
+ {
+  "id": "client_22_el_hazek_construction",
+  "kind": "client",
+  "name": "EL HAZEK Construction",
+  "file": "client_22_el_hazek_construction.webp",
+  "w": 360,
+  "h": 123
+ },
+ {
+  "id": "client_23_solera",
+  "kind": "client",
+  "name": "SOLERA",
+  "file": "client_23_solera.webp",
+  "w": 360,
+  "h": 107
+ },
+ {
+  "id": "client_24_dar_al_alamia",
+  "kind": "client",
+  "name": "DAR AL ALAMIA Construction",
+  "file": "client_24_dar_al_alamia.webp",
+  "w": 360,
+  "h": 140
+ }
+]

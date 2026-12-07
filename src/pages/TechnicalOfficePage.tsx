@@ -1,0 +1,157 @@
+import { CONTACT, HOME } from '../content.js';
+import { COZY } from '../site/cozy.js';
+import { Link, Reveal, T, type Lang } from '../components/ui';
+
+const CAPS = [
+  {
+    t: { ar: 'رسومات تصنيع', en: 'Shop drawings' },
+    d: { ar: 'رسم لكل قطعة بأبعادها ووصلة كل جزء، على جداول SMACNA.', en: 'A drawing for every piece, with its dimensions and joint, to the SMACNA tables.' },
+    li: [
+      { ar: 'تفصيل الوصلات والفلانشات', en: 'Joint and flange detail' },
+      { ar: 'أبعاد حسب الرسم المعتمد', en: 'Dimensions to the approved drawing' },
+      { ar: 'تسمية كل قطعة قبل الشحن', en: 'Every piece tagged before dispatch' },
+    ],
+    src: { ar: '', en: '' },
+  },
+  {
+    t: { ar: 'جداول تصنيع الدكتات', en: 'Duct construction sheets' },
+    d: { ar: 'Duct Construction Data Sheets للمستطيل المجلفن والدائري والأسود.', en: 'Duct construction data sheets for galvanized rectangular, round and black steel.' },
+    li: [
+      { ar: 'سماكة ووصلة لكل فئة ضغط', en: 'Gauge and joint for each pressure class' },
+      { ar: 'تقوية حسب أطول ضلع', en: 'Reinforcement by longest side' },
+    ],
+    src: { ar: '', en: '' },
+  },
+  {
+    t: { ar: 'اعتماد الخامات', en: 'Material approvals' },
+    d: { ar: 'شهادات ميل وشهادات منشأ من موردي الصاج، وقياس جلفنة من معمل مستقل.', en: 'Mill test certificates and certificates of origin from the steel suppliers, plus zinc-coating measurements from an independent lab.' },
+    li: [
+      { ar: 'Galva Metal · KAMA Coating', en: 'Galva Metal · KAMA Coating' },
+      { ar: 'قياس سماكة الجلفنة — جامعة القاهرة', en: 'Zinc thickness — Cairo University' },
+      { ar: 'شهادة منشأ لكل توريدة', en: 'Certificate of origin per delivery' },
+    ],
+    src: { ar: '', en: '' },
+  },
+  {
+    t: { ar: 'متابعة الاعتماد', en: 'Approval follow-up' },
+    d: { ar: 'بنمشي ورا الاعتماد مع الاستشاري لحد ما يرجع موافق عليه.', en: 'We follow the approval with the consultant until it comes back approved.' },
+    li: [
+      { ar: 'قائمة موردين معتمدة — EHAF', en: 'Approved vendor list — EHAF' },
+      { ar: 'خطاب اعتماد — ACE', en: 'Approval letter — ACE' },
+      { ar: 'مراجعات عبر المشاريع', en: 'Submittal returns across projects' },
+    ],
+    src: { ar: '', en: '' },
+  },
+];
+
+const FILES = [
+  { t: { ar: 'بروفايل الشركة', en: 'Company profile' }, file: 'aironix-company-profile.pdf' },
+  { t: { ar: 'كتالوج الدامبرز', en: 'Damper catalogue' }, file: 'aironix-dampers-catalogue.pdf' },
+  { t: { ar: 'جداول سماكات الصاج', en: 'Sheet-metal thickness schedules' }, file: 'aironix-smacna-thickness-schedules.pdf' },
+];
+
+const STANDARDS = ['SMACNA', 'ASHRAE', 'NFPA 90A', 'NFPA 96', 'AMCA 500-D'];
+
+export function TechnicalOfficePage({ lang }: { lang: Lang }) {
+  const ar = lang === 'ar';
+  return (
+    <>
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[300px]"
+          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(245,245,243,0) 72%)' }}
+        />
+        <div className="container-x relative pb-10 pt-8 md:pb-14 md:pt-12">
+          <nav className="t-cap mb-5 flex items-center gap-2 text-[13px]">
+            <Link href="/" className="link-line">{ar ? 'الرئيسية' : 'Home'}</Link>
+            <span className="text-line">/</span>
+            <span>{ar ? 'المكتب الفني' : 'Technical office'}</span>
+          </nav>
+          <h1 className="t-display max-w-[22ch]">
+            {ar ? 'المكتب الفني بيحوّل الرسم لدكتات معتمدة' : 'The technical office turns a drawing into approved ductwork'}
+          </h1>
+          <p className="t-body mt-5 max-w-[54ch] text-muted">
+            {ar
+              ? 'قبل أي قص: بنقرا الرسومات والجداول، بنعمل رسم تصنيع لكل قطعة، وبنطلّع ملف الاعتماد للاستشاري.'
+              : 'Before anything is cut, we read the drawings and schedules, make a shop drawing for every piece, and send the submittal file to the consultant.'}
+          </p>
+        </div>
+      </section>
+
+      <section className="pb-12 md:pb-16">
+        <div className="container-x grid gap-x-8 gap-y-8 sm:grid-cols-2">
+          {CAPS.map((c, i) => (
+            <div key={i} className="border-t border-line pt-5">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="t-h3">{T(c.t, lang)}</h2>
+              </div>
+              <p className="t-body mt-2 max-w-[46ch] text-muted">{T(c.d, lang)}</p>
+              <ul className="mt-3 space-y-1">
+                {c.li.map((l, j) => (
+                  <li key={j} className="flex items-baseline gap-2 text-[14px] leading-7 text-ink">
+                    <span aria-hidden className="text-accent">·</span>
+                    <span>{T(l, lang)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-white py-12 md:py-16">
+        <div className="container-x">
+          <h2 className="t-h2">{ar ? 'الملفات' : 'Files'}</h2>
+          <p className="t-body mt-3 max-w-[56ch] text-muted">
+            {ar
+              ? 'حمّل الملف المناسب للمراجعة الفنية.'
+              : 'Download the file you need for technical review.'}
+          </p>
+          <ul className="mt-7 border-t border-line">
+            {FILES.map((f, i) => (
+              <li key={i} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 border-b border-line py-4 md:grid-cols-[1.8fr_1fr_auto_auto] md:gap-8">
+                <span className="text-[15px] font-medium leading-7 text-ink">{T(f.t, lang)}</span>
+                <span className="tnum t-cap hidden text-[12px] md:block">PDF</span>
+                <a
+                  href={`/downloads/${f.file}`} download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-white"
+                >
+                  {T({ ar: 'حمّل الملف', en: 'Download PDF' }, lang)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-10 md:py-14">
+        <div className="container-x">
+          <p className="t-kicker">{ar ? 'المعايير اللي بنشتغل بيها' : 'Standards named in the profile'}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {STANDARDS.map((s) => (
+              <li key={s} className="tnum rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-ink" dir="ltr">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-deep py-12 text-white md:py-16">
+        <div className="container-x flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
+            <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">{T(COZY.closing.sub, lang)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">{T(HOME.hero.cta1, lang)}</Link>
+            <a href={CONTACT.phoneHref} className="tnum text-[15px] text-white/80 hover:text-white" dir="ltr">{CONTACT.phoneDisplay}</a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

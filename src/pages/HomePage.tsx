@@ -1,0 +1,289 @@
+import { useEffect, useState } from 'react';
+import { CONTACT, HOME } from '../content.js';
+import { COZY } from '../site/cozy.js';
+import { CONSULTANTS, logoUrl } from '../site/partners';
+import { QuoteForm } from '../components/QuoteForm';
+import { ProductCard } from '../components/ProductCard';
+import { ProjectCard } from '../components/ProjectCard';
+import { HOME_PROJECT_CARDS } from '../site/projectCards';
+import { FAMILIES as ALL_FAMILIES } from '../site/products';
+import { Marquee } from '../components/motion';
+import { ProofStats } from '../components/ProofStats';
+import { Link, Reveal, T, type Lang } from '../components/ui';
+
+const FEATURED = ['rectangular-duct', 'spiral-duct', 'black-steel-welded', 'volume-control-damper']
+  .map((s) => ALL_FAMILIES.find((f) => f.slug === s))
+  .filter((f): f is NonNullable<typeof f> => Boolean(f));
+
+export function HomePage({ lang }: { lang: Lang }) {
+  const ar = lang === 'ar';
+  const [still, setStill] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const conn = (navigator as any).connection;
+    const slow = Boolean(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+    setStill(mq.matches || slow);
+    const on = () => setStill(mq.matches || slow);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  const c = COZY;
+
+  return (
+    <>
+      {/* Hero — full-bleed stock footage, scrim, text over it */}
+      <section className="relative isolate flex min-h-[540px] items-end overflow-hidden bg-deep md:min-h-[680px]">
+        {!still && (
+          <video
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-[18%_32%] md:object-center"
+            poster="/video/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            onError={() => setStill(true)}
+          >
+            <source src="/video/hero-720.mp4" type="video/mp4" media="(max-width: 640px)" />
+            <source src="/video/hero-1440.mp4" type="video/mp4" />
+          </video>
+        )}
+        <img
+          src="/video/hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 -z-10 h-full w-full object-cover object-[18%_32%] md:object-center ${still ? '' : 'hidden'}`}
+        />
+        <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
+
+        <div className="container-x relative w-full pb-12 pt-24 md:pb-16 md:pt-32">
+          <p className="pill bg-white/12 text-white/85 ring-1 ring-white/20">{T(c.hero.kicker, lang)}</p>
+          <h1 className="mt-5 max-w-[19ch] text-[34px] font-semibold leading-[1.24] text-white md:text-[54px] md:leading-[1.14]">
+            {T(c.hero.title, lang)}
+          </h1>
+          <p className="mt-5 max-w-[46ch] text-[16px] leading-8 text-white/80 md:text-[17px]">{T(c.hero.sub, lang)}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link href="/#rfq" className="btn bg-white text-deep hover:bg-white/90">
+              {T(c.hero.cta1, lang)}
+            </Link>
+            <Link href="/#projects" className="btn border border-white/40 text-white hover:bg-white/10">
+              {T(c.hero.cta2, lang)}
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="pill bg-white/10 text-[12px] text-white/80">{T(c.hero.badge, lang)}</span>
+            <span className="text-[12px] leading-6 text-white/60">{T(c.hero.note, lang)}</span>
+          </div>
+        </div>
+
+      </section>
+
+      {/* Proof of volume — deep block */}
+      <section id="proof" className="relative isolate overflow-hidden bg-deep py-12 text-white md:py-16">
+        <div className="proof-bg" aria-hidden="true">
+          <div className="proof-grid" />
+          <div className="proof-glow" />
+        </div>
+        <div className="container-x relative z-10">
+          <Reveal>
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-end">
+              <div>
+                <p className="text-[13px] font-medium tracking-wide text-brand-soft">{T(c.proof.kicker, lang)}</p>
+                <h2 className="t-h2 mt-3 max-w-[22ch] text-white md:text-[30px] md:leading-[1.3]">{T(c.proof.title, lang)}</h2>
+              </div>
+              <p className="max-w-[46ch] text-[14px] leading-7 text-white/70">{T(c.proof.sub, lang)}</p>
+            </div>
+            <ProofStats stats={c.proof.stats} lang={lang} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Projects — editorial list */}
+      <section id="projects" className="py-16 md:py-24">
+        <div className="container-x">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="t-kicker">{T(c.projects.kicker, lang)}</p>
+                <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.projects.title, lang)}</h2>
+                <p className="mt-2 max-w-[46ch] text-[13px] leading-6 text-muted">{T(c.projects.sub, lang)}</p>
+              </div>
+              <Link href="/projects" className="btn btn-ghost btn-sm">
+                {T(c.projects.more, lang)}
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {HOME_PROJECT_CARDS.map((card, i) => (
+              <Reveal key={i} delay={i * 60}>
+                <ProjectCard card={card} lang={lang} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Logo marquee */}
+      <section className="bg-paper py-12 md:py-16">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="t-kicker">{T(c.logos.kicker, lang)}</p>
+              <h2 className="t-h3 mt-2 max-w-[32ch]">{T(c.logos.title, lang)}</h2>
+            </div>
+            <p className="t-cap max-w-[36ch] text-[12px]">{T(c.logos.sub, lang)}</p>
+          </div>
+        </div>
+        <div className="mt-6">
+          <Marquee speed={52}>
+            {CONSULTANTS.map((p) => (
+              <span key={p.id} className="grayscale-logos flex h-16 w-[132px] shrink-0 items-center justify-center rounded-xl bg-white px-3">
+                <img src={logoUrl(p)} alt={p.name} className="max-h-9 w-auto max-w-full object-contain" loading="lazy" />
+              </span>
+            ))}
+          </Marquee>
+
+        </div>
+      </section>
+
+      {/* Products — bento */}
+      <section id="products" className="py-16 md:py-24">
+        <div className="container-x">
+          <Reveal>
+            <p className="t-kicker">{T(c.products.kicker, lang)}</p>
+            <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.products.title, lang)}</h2>
+            <p className="t-body mt-4 max-w-[54ch] text-muted">{T(c.products.sub, lang)}</p>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED.map((f) => (
+              <Reveal key={f.slug}>
+                <ProductCard family={f} lang={lang} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href="/products" className="btn btn-ghost">{ar ? 'كل العائلات' : 'All families'}</Link>
+            <Link href="/specifications" className="link-underline text-[15px] font-medium">
+              {ar ? 'الجداول الفنية كاملة' : 'The full technical tables'}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Photos — blush block */}
+      <section className="bg-blush/70 py-16 md:py-24">
+        <div className="container-x">
+          <Reveal>
+            <p className="t-kicker text-accent">{T(c.photos.kicker, lang)}</p>
+            <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.photos.title, lang)}</h2>
+            <p className="t-body mt-4 max-w-[58ch] text-muted">{T(c.photos.sub, lang)}</p>
+          </Reveal>
+          <div className="mt-9 grid gap-4">
+            <Reveal>
+              <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)]">
+                <img
+                  src="/site/photo_03_rectangular_duct_plant_room.webp"
+                  alt={ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room'}
+                  className="photo-warm w-full rounded-xl object-cover"
+                  style={{ aspectRatio: '1686 / 460' }}
+                  loading="lazy"
+                />
+                <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                  {ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room — from the company profile'}
+                </figcaption>
+              </figure>
+            </Reveal>
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <Reveal>
+                <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:-rotate-[0.6deg]">
+                  <img
+                    src="/site/photo_01_installed_spiral_duct_run.webp"
+                    alt={ar ? 'مسار دكتات حلزونية على سقف غرفة الماكينات' : 'Spiral duct run on a plant-room ceiling'}
+                    className="photo-warm w-full rounded-xl object-cover"
+                    style={{ aspectRatio: '820 / 292' }}
+                    loading="lazy"
+                  />
+                  <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                    {ar ? 'مسار حلزوني على سقف غرفة الماكينات' : 'Spiral run on a plant-room ceiling'}
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <Reveal>
+                <figure className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_40px_-28px_rgba(23,33,31,.5)] md:rotate-[0.6deg]">
+                  <img
+                    src="/site/photo_02_installed_spiral_duct_plant_room.webp"
+                    alt={ar ? 'دكتات حلزونية مركَّبة في غرفة ماكينات' : 'Installed spiral duct run in a plant room'}
+                    className="photo-warm w-full rounded-xl object-cover"
+                    style={{ aspectRatio: '820 / 292' }}
+                    loading="lazy"
+                  />
+                  <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
+                    {ar ? 'دكتات حلزونية مركَّبة، مروحة ووصلة' : 'Installed spiral run — fan and connector'}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process — sage block */}
+      <section className="bg-paper py-16 md:py-24">
+        <div className="container-x">
+          <Reveal>
+            <p className="t-kicker">{T(c.process.kicker, lang)}</p>
+            <h2 className="t-h2 mt-3 max-w-[28ch]">{T(c.process.title, lang)}</h2>
+            <p className="t-body mt-4 max-w-[56ch] text-muted">{T(c.process.sub, lang)}</p>
+          </Reveal>
+          <ol className="mt-10 grid gap-6 md:grid-cols-4 md:gap-4">
+            {HOME.process.steps.map((s: any, i: number) => (
+              <Reveal key={s.no}>
+                <li className={`h-full ${i % 2 ? 'md:pt-10' : ''}`}>
+                  <span className="tnum text-[34px] font-semibold leading-none text-accent/80">{s.no}</span>
+                  <h3 className="mt-3 text-[16px] font-semibold text-ink">{T(s.name, lang)}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-muted">{T(s.body, lang)}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Quote — deep block */}
+      <section id="rfq" className="bg-deep py-16 text-white md:py-24">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-[13px] font-medium text-brand-soft">{T(HOME.quote.kicker, lang)}</p>
+            <h2 className="t-h2 mt-3 max-w-[22ch] text-white">{T(c.closing.title, lang)}</h2>
+            <p className="mt-4 max-w-[42ch] text-[15px] leading-7 text-white/70">{T(c.closing.sub, lang)}</p>
+            <dl className="mt-8">
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'الهاتف' : 'Phone'}</dt>
+                <dd>
+                  <a href={CONTACT.phoneHref} className="tnum text-[16px] text-white" dir="ltr">
+                    {CONTACT.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'الإيميل' : 'Email'}</dt>
+                <dd>
+                  <a href={`mailto:${CONTACT.email}`} className="text-[16px] text-white" dir="ltr">
+                    {CONTACT.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-white/20 py-4">
+                <dt className="text-[13px] text-white/60">{ar ? 'العنوان' : 'Address'}</dt>
+                <dd className="max-w-[32ch] text-end text-[13px] leading-6 text-white/80">{T(CONTACT.address, lang)}</dd>
+              </div>
+            </dl>
+          </div>
+          <QuoteForm lang={lang} />
+        </div>
+      </section>
+    </>
+  );
+}

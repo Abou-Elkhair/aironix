@@ -1,0 +1,108 @@
+import { CONTACT, HOME } from '../content.js';
+import { COZY } from '../site/cozy.js';
+import { Link, Reveal, T, type Lang } from '../components/ui';
+
+const SECTORS = [
+  { ar: 'مباني إدارية ومكاتب', en: 'Offices and commercial buildings' },
+  { ar: 'مصانع ومنشآت صناعية', en: 'Factories and industrial plants' },
+  { ar: 'أبراج سكنية ومجمعات', en: 'Residential towers and compounds' },
+  { ar: 'مستشفيات ورعاية صحية', en: 'Hospitals and healthcare' },
+  { ar: 'مدارس وجامعات', en: 'Schools and universities' },
+  { ar: 'مولات وتجزئة', en: 'Malls and retail' },
+  { ar: 'فنادق', en: 'Hotels' },
+];
+
+export function AboutPage({ lang }: { lang: Lang }) {
+  const ar = lang === 'ar';
+  return (
+    <>
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[300px]"
+          style={{ background: 'radial-gradient(55% 100% at 60% 0%, #DCEDE8 0%, rgba(245,245,243,0) 72%)' }}
+        />
+        <div className="container-x relative pb-10 pt-8 md:pb-14 md:pt-12">
+          <nav className="t-cap mb-5 flex items-center gap-2 text-[13px]">
+            <Link href="/" className="link-line">{ar ? 'الرئيسية' : 'Home'}</Link>
+            <span className="text-line">/</span>
+            <span>{ar ? 'الشركة' : 'Company'}</span>
+          </nav>
+          <h1 className="t-display max-w-[20ch]">{ar ? 'إيرونيكس، من 2021' : 'Aironix, since 2021'}</h1>
+          <p className="t-body mt-5 max-w-[54ch] text-muted">
+            {ar
+              ? 'مصنع دكتات هواء في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات، من الرسم للاعتماد للتسليم.'
+              : 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors, from drawing to approval to delivery.'}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-white">
+        <div className="container-x grid grid-cols-2 gap-x-6 gap-y-7 py-8 md:grid-cols-4 md:py-10">
+          {[
+            { k: { ar: 'التأسيس', en: 'Established' }, v: { ar: '2021', en: '2021' } },
+            { k: { ar: 'الموقع', en: 'Location' }, v: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' } },
+            { k: { ar: 'القطاعات', en: 'Sectors' }, v: { ar: '7 قطاعات', en: '7 sectors' } },
+            { k: { ar: 'المعايير', en: 'Slogan' }, v: { ar: 'SMACNA · ASHRAE', en: 'Every breath flows through us' } },
+          ].map((f, i) => (
+            <div key={i} className="border-t border-line pt-3">
+              <dt className="t-cap text-[12px]">{T(f.k, lang)}</dt>
+              <dd className="mt-1 text-[15px] font-medium leading-7 text-ink">{T(f.v, lang)}</dd>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-16">
+          <h2 className="t-h2">{ar ? 'بنشتغل في إيه' : 'What we build for'}</h2>
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {SECTORS.map((s, i) => (
+              <li key={i} className="border-b border-line pb-3 text-[15px] leading-7 text-ink">
+                {T(s, lang)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 md:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-16">
+          <div>
+            <h2 className="t-h2">{ar ? 'مهمتنا' : 'Mission and vision'}</h2>
+          </div>
+          <p className="t-h3 max-w-[46ch] font-medium leading-9">
+            {T({ ar: 'دكتات هواء بمواصفة عالمية، على مقاس كل مشروع، وجاهزة للاعتماد قبل التصنيع.', en: 'Sheet-metal ductwork sized to project drawings and submitted for review before fabrication.' }, lang)}
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-16">
+          <h2 className="t-h2">{ar ? 'الصور' : 'Photographs'}</h2>
+          <div>
+            <figure className="mb-5">
+              <img src="/site/photo_02_installed_spiral_duct_plant_room.webp" alt={ar ? 'دكتات حلزونية في غرفة الماكينات' : 'Spiral ductwork in a plant room'} className="w-full rounded-2xl" loading="lazy" />
+            </figure>
+            <Link href="/#rfq" className="link-underline mt-6 inline-block text-[15px] font-medium">
+              {ar ? 'كلّمنا على واتساب' : 'Message us on WhatsApp'}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-deep py-12 text-white md:py-16">
+        <div className="container-x flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
+            <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">{T(COZY.closing.sub, lang)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">{T(HOME.hero.cta1, lang)}</Link>
+            <a href={CONTACT.phoneHref} className="tnum text-[15px] text-white/80 hover:text-white" dir="ltr">{CONTACT.phoneDisplay}</a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
