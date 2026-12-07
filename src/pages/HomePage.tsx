@@ -342,16 +342,10 @@ function QuoteForm({ lang }: { lang: Lang }) {
         </label>
       </div>
       <button type="submit" className="btn mt-6 w-full bg-accent text-white hover:bg-[#b9502a] sm:w-auto">
-        {T(HOME.quote.submit, lang)}
+        {ar ? 'كمّل الطلب على واتساب' : 'Continue on WhatsApp'}
       </button>
       <p className="mt-3 text-[12px] text-white/60" role="status">
-        {sent ? T(HOME.quote.thanks, lang) : ''}
-      </p>
-      <p className="mt-2 text-[12px] text-white/60">
-        {ar ? 'أو ' : 'Or '}
-        <a href={`mailto:${CONTACT.email}`} className="text-white underline underline-offset-4">
-          {T(HOME.quote.mailAlt, lang)}
-        </a>
+        {sent && (ar ? 'اضغط إرسال في واتساب لتأكيد طلبك. تقدر ترفق الرسومات وجدول الكميات في المحادثة.' : 'Press Send in WhatsApp to confirm your enquiry. You can attach drawings and the BOQ in the chat.')}
       </p>
     </form>
   );
