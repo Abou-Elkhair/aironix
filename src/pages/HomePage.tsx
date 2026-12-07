@@ -76,13 +76,6 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <p className="absolute bottom-2 end-4 text-[10px] leading-4 text-white/45">
-          {ar ? 'خلفية: فيديو مخزّن مرخّص من ' : 'Background: licensed stock footage from '}
-          <a href="https://mixkit.co/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white/70">
-            Mixkit
-          </a>
-          {ar ? ' — مش مصنعنا.' : ' — not our factory.'}
-        </p>
       </section>
 
       {/* Proof of volume — deep block */}
