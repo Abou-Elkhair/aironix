@@ -1,19 +1,19 @@
 /* Copy for the cozy home direction. Bilingual, Arabic first. No figures that the profile does not support. */
 export const COZY = {
   hero: {
-    kicker: { ar: 'مصنع دكتات هواء — التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
+    kicker: { ar: 'مصنع دكتات صاج · التجمع الخامس، القاهرة الجديدة', en: 'Duct factory — Fifth Settlement, New Cairo' },
     title: {
-      ar: 'بنصنّع دكتات الهواء اللي بتشغّل مشاريع مصر',
+      ar: 'بنصنّع دكتات الصاج على مواصفة SMACNA',
       en: 'We make the ductwork that runs Egypt’s projects',
     },
     sub: {
-      ar: 'مصنع دكتات صاج في التجمع الخامس. بنشتغل مع مكاتب استشارية وشركات مقاولات على مشاريع العاصمة الإدارية والعلمين والمترو والمستشفيات، وبنسلّم بملف اعتماد وشهادات ميل لكل توريدة.',
+      ar: 'بنصنّع ونورّد دكتات مستطيلة ودائريّة، وكل توريدة بملف اعتماد وشهادات ميل قبل الشحن.',
       en: 'A sheet-metal duct factory in Fifth Settlement. We work with consultants and contractors on the New Capital, Alamein, the metro and hospital projects, and deliver with a submittal file and mill certificates.',
     },
     cta1: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
     cta2: { ar: 'شوف المشاريع', en: 'See the projects' },
     note: {
-      ar: 'مجلفن · أسود ملحوم · ستانلس · ألومنيوم',
+      ar: 'مجلفن · أسود ملحوم · ستانلس — مستطيل ودائري',
       en: 'Galvanized · welded black steel · stainless · aluminum · rectangular and round',
     },
     badge: { ar: 'من 2021', en: 'Since 2021' },
