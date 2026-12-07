@@ -21,11 +21,11 @@ export function ProductsPage({ lang }: { lang: Lang }) {
             <span>{ar ? 'المنتجات' : 'Products'}</span>
           </nav>
           <h1 className="t-display max-w-[22ch]">
-            {ar ? 'تمان عائلات، وكل واحدة بجدولها' : 'Eight families, each with its own tables'}
+            {ar ? '8 عائلات، وكل واحدة بجدولها' : 'Eight families, each with its own tables'}
           </h1>
           <p className="t-body mt-5 max-w-[54ch] text-muted">
             {ar
-              ? 'اختار العائلة واقرا السماكة والوصلة والتقوية قبل ما تطلب عرض. كل رقم على الكارت له جدول كامل في صفحة المواصفات، ومكتوب جنبه صفحة ملف الشركة.'
+              ? 'اختار العائلة واقرا السماكة والوصلة والتقوية قبل ما تطلب عرض. وكل رقم على الكارت له جدول كامل في صفحة المواصفات.'
               : 'Pick a family and read the gauge, joint and reinforcement before asking for a quote. Every figure on a card has a full table on the specifications page, with its profile page beside it.'}
           </p>
         </div>

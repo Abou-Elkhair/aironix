@@ -92,6 +92,9 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
       {blocks.length > 0 && (
         <section className="mt-10 bg-white py-12 md:mt-14 md:py-16">
           <div className="container-x space-y-12 md:space-y-16">
+            {family.tableLead && (
+              <p className="max-w-[62ch] text-[15px] leading-8 text-muted">{T(family.tableLead, lang)}</p>
+            )}
             {blocks.map((b: any) => (
               <div key={b.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
@@ -161,7 +164,7 @@ export function FamilyPage({ family, lang }: { family: Family; lang: Lang }) {
         <div className="container-x flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="t-h2 max-w-[24ch] text-white">{T(COZY.closing.title, lang)}</h2>
-            <p className="mt-3 max-w-[42ch] text-[14px] leading-7 text-white/70">{T(COZY.closing.sub, lang)}</p>
+            <p className="mt-3 max-w-[46ch] text-[14px] leading-7 text-white/70">{T(family.closing ?? COZY.closing.sub, lang)}</p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/#rfq" className="btn btn-primary bg-accent hover:bg-accent/90">

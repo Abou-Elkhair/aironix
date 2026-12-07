@@ -9,7 +9,7 @@ export type Lang = 'ar' | 'en';
 const LRI = '\u2066';
 const PDI = '\u2069';
 const isoNums = (s: string) => s.replace(/(\d+(?:[–—\-]\d+)+)/g, `${LRI}$1${PDI}`);
-export const T = (b: any, lang: Lang): string => isoNums(b && b[lang] ? b[lang] : '');
+export const T = (b: any, lang: Lang): string => isoNums(b ? b[lang] || b.ar || '' : '');
 
 export function Link({
   href,
