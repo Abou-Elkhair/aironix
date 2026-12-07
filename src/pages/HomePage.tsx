@@ -95,7 +95,6 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="max-w-[46ch] text-[14px] leading-7 text-white/70">{T(c.proof.sub, lang)}</p>
             </div>
             <ProofStats stats={c.proof.stats} lang={lang} />
-            <p className="mt-8 text-[12px] text-white/45">{T(c.proof.note, lang)}</p>
           </Reveal>
         </div>
       </section>
@@ -108,6 +107,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <div>
                 <p className="t-kicker">{T(c.projects.kicker, lang)}</p>
                 <h2 className="t-h2 mt-3 max-w-[26ch]">{T(c.projects.title, lang)}</h2>
+                <p className="mt-2 max-w-[46ch] text-[13px] leading-6 text-muted">{T(c.projects.sub, lang)}</p>
               </div>
               <Link href="/projects" className="btn btn-ghost btn-sm">
                 {T(c.projects.more, lang)}
@@ -214,7 +214,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   loading="lazy"
                 />
                 <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
-                  {ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات — من ملف الشركة' : 'Rectangular ductwork in a plant room — from the company profile'}
+                  {ar ? 'دكتات مستطيلة مركَّبة في غرفة ماكينات' : 'Rectangular ductwork in a plant room — from the company profile'}
                 </figcaption>
               </figure>
             </Reveal>
@@ -243,7 +243,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     loading="lazy"
                   />
                   <figcaption className="px-2 pb-1 pt-3 text-[12px] text-muted">
-                    {ar ? 'دكتات حلزونية مركَّبة — مروحة ووصلة' : 'Installed spiral run — fan and connector'}
+                    {ar ? 'دكتات حلزونية مركَّبة، مروحة ووصلة' : 'Installed spiral run — fan and connector'}
                   </figcaption>
                 </figure>
               </Reveal>

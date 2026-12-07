@@ -20,19 +20,19 @@ export const COZY = {
   },
   proof: {
     kicker: { ar: 'حجم الشغل', en: 'The volume of work' },
-    title: { ar: 'الأرقام دي من ملف الشركة، مش من عندنا', en: 'These numbers come from the company profile, not from us' },
+    title: { ar: '32 مشروع، و14 منهم بمستند اعتماد', en: 'These numbers come from the company profile, not from us' },
     sub: {
-      ar: 'كل رقم مكتوب جنبه رقم الصفحة اللي جاي منها. مفيش رقم مُقدَّر.',
+      ar: 'أرقام مشاريعنا، وجنب كل رقم صفحته في بروفايلنا.',
       en: 'Every figure shows the profile page it comes from. Nothing is estimated.',
     },
     stats: [
-      { n: '32', ar: 'مشروع في القائمة المرجعية', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
-      { n: '14', ar: 'مشروع باعتماد رسمي مستندي', en: 'projects with a formal approval document', src: { ar: 'ص 20–57', en: 'pp. 20–57' } },
-      { n: '21', ar: 'مكتب استشاري معتمد', en: 'accredited consultant offices', src: { ar: 'ص 15', en: 'p. 15' } },
+      { n: '32', ar: 'مشروع في قائمتنا', en: 'projects in the reference list', src: { ar: 'ص 8–13', en: 'pp. 8–13' } },
+      { n: '14', ar: 'مشروع بمستند اعتماد', en: 'projects with a formal approval document', src: { ar: 'ص 20–57', en: 'pp. 20–57' } },
+      { n: '21', ar: 'مكتب استشاري اشتغلنا معاه', en: 'accredited consultant offices', src: { ar: 'ص 15', en: 'p. 15' } },
       { n: '24', ar: 'شركة مقاولات ومطوّر', en: 'contractors and developers', src: { ar: 'ص 14', en: 'p. 14' } },
     ],
     note: {
-      ar: 'القوائم نفسها في ملف الشركة؛ عدد الصفحات مصدر كل رقم.',
+      ar: '',
       en: 'The lists are the profile’s own; the page numbers are each figure’s source.',
     },
   },
@@ -40,19 +40,19 @@ export const COZY = {
     kicker: { ar: 'المشاريع', en: 'Projects' },
     title: { ar: '32 مشروع، بأسماء المقاول والاستشاري', en: '32 projects, with the contractor and consultant named' },
     sub: {
-      ar: 'من القائمة المرجعية في الملف. النطاق مكتوب حيث يذكره الملف فقط.',
+      ar: 'مشاريع من قائمتنا، بالمقاول والاستشاري اللي اشتغلوا عليها.',
       en: 'From the reference list in the profile. Scope appears only where the profile states it.',
     },
-    more: { ar: 'الصفحة الكاملة للمشاريع', en: 'The full projects page' },
+    more: { ar: 'كل المشاريع', en: 'The full projects page' },
     contractor: { ar: 'المقاول', en: 'Contractor' },
     consultant: { ar: 'الاستشاري', en: 'Consultant' },
-    notStated: { ar: 'غير مذكور في الملف', en: 'Not stated in the profile' },
+    notStated: { ar: 'مش معلن', en: 'Not stated in the profile' },
   },
   logos: {
     kicker: { ar: 'بنشتغل مع', en: 'Who we work with' },
-    title: { ar: 'مكاتب استشارية وشركات مقاولات بنشتغل معاها', en: 'The consultants and contractors we work with' },
+    title: { ar: 'المكاتب والشركات اللي بنشتغل معاها', en: 'The consultants and contractors we work with' },
     sub: {
-      ar: 'لوجوهات من ملف الشركة. القائمة الكاملة في صفحة المشاريع.',
+      ar: 'مكاتب وشركات من مشاريعنا. القائمة الكاملة في صفحة المشاريع.',
       en: 'Logos from the profile. The full wall is on the projects page.',
     },
     consultants: { ar: 'استشاريون', en: 'Consultants' },
@@ -60,17 +60,17 @@ export const COZY = {
   },
   products: {
     kicker: { ar: 'المنتجات', en: 'Products' },
-    title: { ar: '8 عائلات، كل واحدة بجدولها الفني', en: '8 families, each with its technical table' },
+    title: { ar: '8 عائلات، وكل واحدة بجدولها', en: '8 families, each with its technical table' },
     sub: {
-      ar: 'اختار العائلة واقرا السماكات والوصلات قبل ما تطلب عرض.',
+      ar: 'اختار العائلة، واقرا السماكة والوصلة والتقوية قبل ما تطلب عرض.',
       en: 'Pick a family and read the gauges and joints before you ask for a quote.',
     },
   },
   photos: {
     kicker: { ar: 'من الموقع', en: 'On site' },
-    title: { ar: 'شغل مركَّب في غرف الماكينات', en: 'Installed work in plant rooms' },
+    title: { ar: 'شغل مركّب في غرف الماكينات', en: 'Installed work in plant rooms' },
     sub: {
-      ar: 'الصور الحقيقية الوحيدة في ملف الشركة، أبيض وأسود وبجودة محدودة.',
+      ar: 'صور من مشاريعنا المنفذة.',
       en: 'The only real photographs in the profile, black and white and low resolution.',
     },
     items: [
@@ -84,7 +84,7 @@ export const COZY = {
     kicker: { ar: 'التصنيع', en: 'How we build it' },
     title: { ar: 'من اللفة للاعتماد', en: 'From coil to approval' },
     sub: {
-      ar: 'الخطوات دي بنفس الأجهزة المذكورة في الملف. مفيش أرقام طاقة إنتاجية لأنه مش معلن.',
+      ar: 'أربع مراحل، وكل مرحلة بماكينتها.',
       en: 'These steps use the machines the profile names. No capacity figures, because none are stated.',
     },
   },

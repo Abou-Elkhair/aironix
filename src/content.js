@@ -130,7 +130,7 @@ export const HOME = {
         no: '01',
         name: { ar: 'القص', en: 'Cutting' },
         body: {
-          ar: 'Coil Line للقطاعات المستطيلة المستقيمة بعرض قياسي 1220 مم، وقص بلازما للوصلات (Fittings).',
+          ar: 'Coil Line للقطاعات المستطيلة بعرض 1220 مم، وقص بلازما للوصلات.',
           en: 'Coil Line for straight rectangular sections at a 1220 mm standard width, plasma cutting for fittings.',
         },
       },
@@ -138,7 +138,7 @@ export const HOME = {
         no: '02',
         name: { ar: 'التشكيل', en: 'Forming' },
         body: {
-          ar: 'ثني آلي وتشكيل على ماكينة Spiro Tubeformer للمواسير الحلزونية الدائرية.',
+          ar: 'ثني آلي، وSpiro Tubeformer للمواسير الحلزونية.',
           en: 'Automated bending, and a Spiro Tubeformer for spiral round duct.',
         },
       },
@@ -146,7 +146,7 @@ export const HOME = {
         no: '03',
         name: { ar: 'اللحام والإحكام', en: 'Welding and sealing' },
         body: {
-          ar: 'لحام دقيق لدكتات الصاج الأسود والستانلس، وحشوات معتمدة Superlite GP-150 للأنظمة المقاومة للحريق.',
+          ar: 'لحام للأسود والستانلس، وحشوة Superlite GP-150 للأنظمة المقاومة للحريق.',
           en: 'Precision welding for black steel and stainless, with approved Superlite GP-150 gasket for fire-rated systems.',
         },
       },
@@ -154,7 +154,7 @@ export const HOME = {
         no: '04',
         name: { ar: 'التتبّع والتسليم', en: 'Tracking and delivery' },
         body: {
-          ar: 'تقطيع وتوسيم الوصلات ببرنامج MEP، شهادات ميل لكل لفّة صاج، وملف Submittal يُعتمد قبل الشحن.',
+          ar: 'تقطيع وتوسيم ببرنامج MEP، شهادات ميل لكل لفّة، وملف اعتماد بيتعتمد قبل الشحن.',
           en: 'Nesting and tagging in MEP software, mill certificates per coil, and a submittal file approved before shipping.',
         },
       },
@@ -292,18 +292,18 @@ export const HOME = {
     kicker: { ar: 'عرض سعر', en: 'Request a quote' },
     title: { ar: 'ابعت المقاسات، وخد عرض على واتساب', en: 'Send the sizes, get the price on WhatsApp' },
     sub: {
-      ar: 'اكتب نوع الدكت والمقاسات والسماكة المطلوبة، وهيتبعت على واتساب المصنع مباشرة.',
+      ar: 'اكتب نوع الدكت والمقاسات والسماكة، والرسالة تروح للمصنع على طول.',
       en: 'Write the duct type, sizes and required gauge; it goes straight to the factory WhatsApp.',
     },
     fields: {
       name: { ar: 'الاسم', en: 'Name' },
-      company: { ar: 'الشركة / المشروع', en: 'Company / project' },
+      company: { ar: 'الشركة أو المشروع', en: 'Company / project' },
       phone: { ar: 'الموبايل', en: 'Phone' },
       note: { ar: 'نوع الدكت والمقاسات', en: 'Duct type and sizes' },
     },
     submit: { ar: 'إرسال على واتساب', en: 'Send on WhatsApp' },
     mailAlt: { ar: 'أو ابعت على الإيميل', en: 'Or send an email' },
-    thanks: { ar: 'واتساب اتفتح في تاب جديد.', en: 'WhatsApp opened in a new tab.' },
+    thanks: { ar: 'واتساب فتح في تاب جديد.', en: 'WhatsApp opened in a new tab.' },
   },
 };
 
