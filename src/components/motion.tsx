@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /** Counts up to the target once the element scrolls into view. Static under reduced motion. */
-export function CountUp({ to, className = '', suffix = '' }: { to: number; className?: string; suffix?: string }) {
+export function CountUp({ to, className = '', suffix = '', delay = 0 }: { to: number; className?: string; suffix?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [n, setN] = useState(0);
   const done = useRef(false);
@@ -18,10 +18,11 @@ export function CountUp({ to, className = '', suffix = '' }: { to: number; class
       (entries) => {
         if (!entries[0].isIntersecting || done.current) return;
         done.current = true;
-        const start = performance.now();
+        const startedAt = performance.now() + delay;
+        const start = startedAt;
         const dur = 900;
         const tick = (t: number) => {
-          const p = Math.min(1, (t - start) / dur);
+          const p = Math.max(0, Math.min(1, (t - start) / dur));
           const eased = 1 - Math.pow(1 - p, 3);
           setN(Math.round(to * eased));
           if (p < 1) requestAnimationFrame(tick);
@@ -33,7 +34,7 @@ export function CountUp({ to, className = '', suffix = '' }: { to: number; class
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [to]);
+  }, [to, delay]);
 
   return (
     <span ref={ref} className={className}>

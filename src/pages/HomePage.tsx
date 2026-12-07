@@ -6,7 +6,8 @@ import { CONSULTANTS, CLIENTS, logoUrl } from '../site/partners';
 import { ProductArt } from '../components/ProductArt';
 import { ProductCard } from '../components/ProductCard';
 import { FAMILIES as ALL_FAMILIES } from '../site/products';
-import { CountUp, Marquee } from '../components/motion';
+import { Marquee } from '../components/motion';
+import { ProofStats } from '../components/ProofStats';
 import { Link, Reveal, T, type Lang } from '../components/ui';
 
 const FEATURED = ['rectangular-duct', 'spiral-duct', 'black-steel-welded', 'volume-control-damper']
@@ -79,8 +80,12 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Proof of volume — deep block */}
-      <section id="proof" className="bg-deep py-14 text-white md:py-20">
-        <div className="container-x">
+      <section id="proof" className="relative isolate overflow-hidden bg-deep py-14 text-white md:py-20">
+        <div className="proof-bg" aria-hidden="true">
+          <div className="proof-grid" />
+          <div className="proof-glow" />
+        </div>
+        <div className="container-x relative z-10">
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-end">
               <div>
@@ -89,17 +94,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
               <p className="max-w-[46ch] text-[14px] leading-7 text-white/70">{T(c.proof.sub, lang)}</p>
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-              {c.proof.stats.map((s: any) => (
-                <div key={s.n} className="border-t border-white/20 pt-4">
-                  <dt className="tnum text-[46px] font-semibold leading-none text-white md:text-[62px]">
-                    <CountUp to={Number(s.n)} />
-                  </dt>
-                  <dd className="mt-3 text-[14px] leading-6 text-white/85">{T(s, lang)}</dd>
-                  <dd className="mt-1 text-[12px] text-white/45">{T(s.src, lang)}</dd>
-                </div>
-              ))}
-            </dl>
+            <ProofStats stats={c.proof.stats} lang={lang} />
             <p className="mt-8 text-[12px] text-white/45">{T(c.proof.note, lang)}</p>
           </Reveal>
         </div>
