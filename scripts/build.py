@@ -16,7 +16,8 @@ projects=[
 ('bashteel','محطة قطارات بشتيل','Bashteel Railway Station','نقل وبنية تحتية','Transport infrastructure','بشتيل','Bashteel','تهوية وتكييف المحطة','Station ventilation and air conditioning','Hassan Allam','Diaa Consulting','11'),
 ('control-authority','هيئة الرقابة الإدارية','Administrative Control Authority','مبانٍ إدارية','Public administration','العاصمة الإدارية الجديدة','New Administrative Capital','المبنى الإداري','Administrative building','Concord for Engineering and Contracting','ECG','8'),
 ('bank','بنك الاستثمار العربي','Arab Investment Bank','قطاع مصرفي','Banking','العاصمة الإدارية الجديدة','New Administrative Capital','مبنى البنك','Bank building','El Soadaa Group','EHAF','8'),
-('mivida','ميفيدا','MIVIDA','تطوير عقاري','Real estate','القاهرة الجديدة','New Cairo','مشروع ميفيدا','MIVIDA development','ASGC','RMC','9')]
+('mivida','ميفيدا','MIVIDA','تطوير عقاري','Real estate','القاهرة الجديدة','New Cairo','مشروع ميفيدا','MIVIDA development','ASGC','RMC','9'),
+('alamein-towers','أبراج العلمين الجديدة','New Alamein Towers','أبراج سكنية','Residential towers','العلمين الجديدة','New Alamein','تهوية وتكييف الأبراج','Tower ventilation and air conditioning','SIAC','ECG','10')]
 groups={'all':('الكل','All'),'duct':('مجاري الهواء','Ductwork'),'fitting':('وصلات وملحقات','Fittings'),'control':('التحكم والتوزيع','Air control')}
 wa='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.65"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.8 7.5l-4.4 1.1 1.2-4.3A8.6 8.6 0 1 1 20.5 11.7Z"/><path fill="white" stroke="none" d="M8.6 7c-.4 0-1.4.5-1.4 1.8 0 2.6 3.7 6.7 6.9 7.1 1.4.2 2.7-.7 2.7-1.8 0-.3-1.9-1.3-2.2-1.2-.3 0-.8.9-1.1.9-.9-.1-3-1.7-3.5-2.9-.2-.4.8-.8.7-1.3L9.7 7.3c-.1-.3-.7-.3-1.1-.3Z"/></svg>'
 for en in (False,True):
@@ -36,7 +37,22 @@ for en in (False,True):
  def card(p):
   key,group,kind,ar,eg,da,de,*_=p
   return f'<article class="card" data-group="{group}">{studio(kind)}<div class="card-content"><h3>{a(key,t(ar,eg),"")}</h3><p>{t(da,de)}</p>{a(key,t("استعرض المنتج ←","Explore product →"))}</div></article>'
- def projectrow(p):return f'<a class="row" href="{url(p[0])}"><strong>{t(p[1],p[2])}</strong><small>{t(p[3],p[4])} · {t(p[5],p[6])}</small><span class="arrow" aria-hidden="true">{t("←","→")}</span></a>'
+ photo_projects = ('bashteel','alamein-towers','suez')
+ def project_card(p):
+  key = p[0]
+  name = t(p[1],p[2])
+  visual = 'photo' if key in photo_projects else 'identity'
+  return f'''<article class="project-tile">
+   <a href="{url(key)}">
+    <div class="project-visual {visual}"><img loading="lazy" decoding="async" src="assets/projects/{key}.jpg" alt=""></div>
+    <div class="project-caption"><span class="sector">{t(p[3],p[4])}</span><h3>{name}</h3>
+    <div class="project-place"><span>{t(p[5],p[6])}</span><span class="project-arrow" aria-hidden="true">{t('←','→')}</span></div></div>
+   </a></article>'''
+ def consultants():
+  offices = [('ecg','ECG'),('ehaf','EHAF'),('dar','Dar Al-Handasah'),('khatib','Khatib & Alami'),('diaa','Diaa Consult'),('rmc','Raafat Miller Consulting'),('shaker','Shaker Consultancy Group'),('systra','SYSTRA')]
+  logos = ''.join(f'<li><img loading="lazy" decoding="async" src="assets/consultants/{slug}.jpg" alt="{name}"></li>' for slug,name in offices)
+  return section(heading(t('المكاتب الاستشارية','Consulting firms'),t('مكاتب استشارية مذكورة في بروفايل AIRONIX.','Consulting firms featured in the AIRONIX company profile.'))+f'<ul class="consultant-grid">{logos}</ul>','consultants')
+
  def contactband():return '<section class="contactband"><div class="wrap"><h2>'+t('عندك مخططات أو جدول كميات؟','Have drawings or a bill of quantities?')+'</h2>'+btn('quote',t('جهّز طلب التسعير','Prepare your enquiry'),'?item=boq')+'</div></section>'
  navitems=[('products',t('المنتجات','Products')),('manufacturing',t('التصنيع والجودة','Manufacturing')),('projects',t('المشروعات','Projects')),('about',t('عن الشركة','About'))]
  def page(key,title,desc,body,sectionkey=None):
@@ -50,9 +66,9 @@ for en in (False,True):
  selection='<div class="heading"><h2>'+t('من خطوط منتجاتنا','Explore our range')+'</h2>'+a('products',t('كل المنتجات ←','All products →'))+'</div><div class="cards">'+''.join(card(products[i]) for i in [0,3,4])+'</div>'
  prtitle=t('مشروعات وجهات مرجعية','Projects & references')
  refs=t('من المرافق الحكومية إلى البنوك والأبراج. استعرض مراجع بروفايل الشركة والجهات الواردة لكل مشروع.','Explore the company profile’s project references, from public facilities to banks and residential towers.')
- homeproj=heading(prtitle,refs)+'<div class="projects">'+''.join(projectrow(projects[i]) for i in [3,4,0])+'</div><p style="margin-top:20px">'+a('projects',t('كل المراجع ←','All references →'),'button outline')+'</p>'
+ homeproj=heading(prtitle,refs)+'<div class="project-grid">'+''.join(project_card(next(p for p in projects if p[0]==key)) for key in photo_projects)+'</div><p style="margin-top:20px">'+a('projects',t('كل المراجع ←','All references →'),'button outline')+'</p>'
  def processblock():return '<div class="split"><img loading="lazy" src="assets/duct-installation.jpg" alt="'+t('قطاعات دكت مستطيل من بروفايل الشركة','Rectangular duct sections shown in the company profile')+'"><article class="content"><h2>'+t('من اللوح إلى مجرى الهواء','From sheet to duct')+'</h2><p>'+t('تبدأ القطعة من مقاس محدد على الرسم. يلي القص تشكيل الحواف وتجميع المقطع، ثم مراجعة الأبعاد والوصلات قبل التوريد.','Each section starts with the dimensions on a drawing. Cutting, edge forming and assembly are followed by checks on the dimensions and joints before supply.')+'</p>'+a('manufacturing',t('استكشف التصنيع والجودة','Explore manufacturing & quality'))+'</article></div>'
- page('home',title,intro,hero+sectors+section(selection)+section(homeproj,'contrast')+section(processblock()))
+ page('home',title,intro,hero+sectors+section(selection)+section(homeproj,'contrast')+consultants()+section(processblock()))
  prodtitle=t('كتالوج المنتجات','Product catalogue')
  prodintro=t('اختر عائلة المنتج وحرّك النموذج لاستكشاف شكله، ثم شارك تفاصيل البند مع فريق التسعير.','Explore each product family, rotate the model, and share the item with our estimating team.')
  filters='<div class="filters" role="group" aria-label="'+t('عائلة المنتج','Product family')+'">'+''.join(f'<button class="chip" value="{key}" aria-pressed="{str(key=="all").lower()}">{t(*v)}</button>' for key,v in groups.items())+'</div>'
@@ -63,7 +79,7 @@ for en in (False,True):
   facts=spec([(t('العائلة','Family'),t(*groups[g])),(t('التكوين','Configuration'),t(sa,se)),(t('تحديد المقاس','Dimensions'),t('حسب رسومات المشروع','To project drawings'))])
   detail=f'<div class="detail">{studio(kind)}<article><p class="print-only">AIRONIX · {name}</p><h2>{t("بيانات المنتج","Product overview")}</h2>{facts}<div class="actions">{btn("quote",t("اطلب تسعير هذا البند","Quote this item"),"?item="+k)}<button class="button outline" onclick="window.print()">{t("طباعة ملخص المنتج","Print product brief")}</button></div></article></div>'
   page(k,name,desc,head(name,desc)+section(detail)+section(heading(t('منتجات ذات صلة','Related products'))+'<div class="cards">'+''.join(card(x) for x in sorted([x for x in products if x!=p],key=lambda x:x[1]!=g)[:2])+'</div>','tint'),'products')
- page('projects',prtitle,refs,head(prtitle,refs)+section('<div class="projects">'+''.join(projectrow(p) for p in projects)+'</div>'))
+ page('projects',prtitle,refs,head(prtitle,refs)+section('<div class="project-grid">'+''.join(project_card(p) for p in sorted(projects,key=lambda p:p[0] not in photo_projects))+'</div>')+consultants())
  for p in projects:
   k,ar,eg,sa,se,la,le,wa1,we,contractor,consultant,num=p
   n=t(ar,eg);desc=t('مرجع وارد في بروفايل الشركة، صفحة ','Reference listed in the company profile, page ')+num+'.'

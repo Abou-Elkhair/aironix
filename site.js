@@ -21,5 +21,5 @@
 })();
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  const reveal=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('waiting');reveal.unobserve(entry.target);}});});
- document.querySelectorAll('.heading,.card,.row,.split>article').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal','waiting');el.style.setProperty('--delay',(i%3)*.045+'s');reveal.observe(el);}});
+ document.querySelectorAll('.heading,.card,.project-tile,.row,.split>article').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal','waiting');el.style.setProperty('--delay',(i%3)*.045+'s');reveal.observe(el);}});
 }
