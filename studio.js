@@ -2,7 +2,6 @@
 (() => {
   const tau = Math.PI * 2;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const arabic = document.documentElement.lang === 'ar';
   const studios = [];
   const mix = (a,b,t) => a+(b-a)*t;
   function model(kind) {
@@ -64,13 +63,11 @@
   function schedule(){if(!raf&&!document.hidden&&studios.some(s=>s.visible&&s.playing&&!s.drag))raf=requestAnimationFrame(tick);}
   function tick(now){raf=0;for(const s of studios){if(!s.visible||!s.playing||s.drag)continue;if(!s.last)s.last=now;const dt=now-s.last;if(dt<40)continue;s.phase=(s.phase+Math.min(dt,100)/16000)%1;s.last=now;paint(s);}schedule();}
   document.querySelectorAll('.studio').forEach(el=>{
-    const canvas=el.querySelector('canvas'),btn=el.querySelector('button'),ctx=canvas.getContext('2d');if(!ctx)return;
+    const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
     const s={el,canvas,ctx,faces:model(el.dataset.model),phase:0,offset:0,tilt:0,last:0,visible:false,playing:!reduced.matches,drag:null};studios.push(s);
-    function label(){btn.textContent=s.playing?(arabic?'Ⅱ  إيقاف الدوران':'Ⅱ  Pause rotation'):(arabic?'▷  تشغيل الدوران':'▷  Rotate');btn.setAttribute('aria-pressed',String(s.playing));}
     function resize(){const box=el.getBoundingClientRect();if(!box.width)return;const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(box.width*ratio);canvas.height=Math.round(box.height*ratio);paint(s);el.querySelector('img').style.visibility='hidden';}
-    btn.hidden=false;label();new ResizeObserver(resize).observe(el);observer.observe(el);
-    btn.onclick=()=>{s.playing=!s.playing;s.last=0;label();schedule();};
-    reduced.addEventListener('change',()=>{s.playing=!reduced.matches;s.last=0;label();schedule();});
+    new ResizeObserver(resize).observe(el);observer.observe(el);
+    reduced.addEventListener('change',()=>{s.playing=!reduced.matches;s.last=0;schedule();});
     canvas.onpointerdown=e=>{s.drag=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
     canvas.onpointermove=e=>{if(!s.drag||s.drag[0]!==e.pointerId)return;s.offset+=(e.clientX-s.drag[1])*.015;s.tilt=Math.max(-.65,Math.min(.65,s.tilt+(e.clientY-s.drag[2])*.006));s.drag=[e.pointerId,e.clientX,e.clientY];paint(s);};
     canvas.onlostpointercapture=()=>{s.drag=null;s.last=0;schedule();};

@@ -15,7 +15,10 @@
  function persist(){const data={};fields.forEach(k=>data[k]=form.elements[k].value);try{sessionStorage.setItem('aironix-request',JSON.stringify(data));}catch{}panel.hidden=true;}
  form.addEventListener('input',persist);form.addEventListener('change',persist);
  form.onsubmit=e=>{e.preventDefault();const val=k=>form.elements[k].value.trim();const product=form.elements.item.selectedOptions[0].text;
- const txt=ar?['مرحبًا AIRONIX، أطلب عرض سعر.','الاسم: '+val('name'),'الشركة: '+val('company'),'الهاتف: '+val('phone'),'الطلب: '+product,val('notes')]:['Hello AIRONIX, I would like a quotation.','Name: '+val('name'),'Company: '+val('company'),'Phone: '+val('phone'),'Request: '+product,val('notes')];
+ const subject=val('item');
+ const projectEnquiry=['zed','suez','bashteel','control-authority','bank','mivida','alamein-towers','madinaty'].includes(subject);
+ const greeting=subject==='documents'?(ar?'أرغب في طلب مستند فني.':'I would like to request technical documentation.'):projectEnquiry?(ar?'لدي استفسار عن هذا المشروع.':'I have a question about this project.'):subject==='general'?(ar?'لدي استفسار لفريق AIRONIX.':'I have an enquiry for AIRONIX.'):(ar?'أرغب في عرض سعر.':'I would like a quote.');
+ const txt=ar?[greeting,'الاسم: '+val('name'),'الشركة: '+val('company'),'الهاتف: '+val('phone'),'الطلب: '+product,val('notes')]:[greeting,'Name: '+val('name'),'Company: '+val('company'),'Phone: '+val('phone'),'Request: '+product,val('notes')];
  message.textContent=txt.filter(Boolean).join('\n');send.href='https://wa.me/201123686360?text='+encodeURIComponent(message.textContent);panel.hidden=false;panel.focus();};
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(message.textContent);copy.textContent=ar?'تم النسخ':'Copied';}catch{const selection=getSelection(),range=document.createRange();range.selectNodeContents(message);selection.removeAllRanges();selection.addRange(range);}};
 })();
